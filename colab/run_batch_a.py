@@ -30,7 +30,6 @@ QWEN_GGUF_REPO = "unsloth/Qwen3-4B-Instruct-2507-GGUF"
 Q4 = "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
 Q8 = "Qwen3-4B-Instruct-2507-Q8_0.gguf"
 HF_BASE = "Qwen/Qwen3-4B-Instruct-2507"
-HF_FP8 = "Qwen/Qwen3-4B-Instruct-2507-FP8"
 HF_AWQ = "Eslzzyl/Qwen3-4B-Instruct-2507-AWQ"
 PORT = 8181
 NEEDLE_LENGTHS = "12000,24000,42000"  # about 9K, 18K, 32K true tokens
@@ -281,6 +280,10 @@ def run_job(job, results, logdir, dry, skip_existing, status):
                         shutil.copyfile(out, results / f"{extra}-{t}.json")
                 info = {"ok": ok, "seconds": round(time.time() - t0, 1), "file": out.name}
                 if not ok:
+                    if out.exists():
+                        # keep failed output out of the way so --skip-existing reruns the task
+                        out.replace(out.with_suffix(".json.failed"))
+                        info["file"] = out.name + ".failed"
                     info["stderr_tail"] = p.stderr.splitlines()[-15:]
                     jr["state"] = "partial"
                 jr["tasks"][t] = info
@@ -363,6 +366,8 @@ def main():
         run_job(j, results, logdir, a.dry_run, a.skip_existing, status)
     status["finished_unix"] = int(time.time())
     name = "exp-batch-a-dry-run-status.json" if a.dry_run else "exp-batch-a-gpu-status.json"
+    if (results / name).exists():  # keep the status of an earlier (interrupted) run
+        (results / name).replace(results / (name + "." + time.strftime("%Y%m%d-%H%M%S") + ".prev"))
     (results / name).write_text(json.dumps(status, indent=1))
     print(f"\nwrote {results / name}")
     failed = [j["job"] for j in status["jobs"] if not str(j.get("state", "")).startswith(("ok", "skipped"))]
