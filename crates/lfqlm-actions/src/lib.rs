@@ -64,10 +64,12 @@ impl Action {
         }
     }
 
-    pub fn encode(&self, format: Format) -> String {
+    /// Encode in `format`. Only the line format can fail: it rejects values
+    /// it cannot represent (see [`Action::to_line`]).
+    pub fn encode(&self, format: Format) -> Result<String, ParseError> {
         match format {
-            Format::VerboseJson => self.to_verbose_json(),
-            Format::CompactJson => self.to_compact_json(),
+            Format::VerboseJson => Ok(self.to_verbose_json()),
+            Format::CompactJson => Ok(self.to_compact_json()),
             Format::Line => self.to_line(),
         }
     }
@@ -124,14 +126,26 @@ impl Action {
     /// `click 42 left`. Free text (type text, url) is last on the line, with
     /// backslash escapes for `\`, newline and carriage return so an action is
     /// always exactly one line.
-    pub fn to_line(&self) -> String {
-        match self {
-            Action::Click { id, button } => format!("click {id} {button}"),
+    ///
+    /// Single-word fields (button, direction, key name) are written as-is, so
+    /// they must be non-empty and free of whitespace and control characters.
+    /// A url must be non-empty. Values that break these rules return an error
+    /// instead of producing a line that `from_line` would reject.
+    pub fn to_line(&self) -> Result<String, ParseError> {
+        Ok(match self {
+            Action::Click { id, button } => format!("click {id} {}", check_word("button", button)?),
             Action::Type { id, text } => format!("type {id} {}", escape(text)),
-            Action::Navigate { url } => format!("navigate {}", escape(url)),
-            Action::Scroll { direction, amount } => format!("scroll {direction} {amount}"),
-            Action::Key { name } => format!("key {name}"),
-        }
+            Action::Navigate { url } => {
+                if url.is_empty() {
+                    return err("navigate url must not be empty");
+                }
+                format!("navigate {}", escape(url))
+            }
+            Action::Scroll { direction, amount } => {
+                format!("scroll {} {amount}", check_word("direction", direction)?)
+            }
+            Action::Key { name } => format!("key {}", check_word("key name", name)?),
+        })
     }
 
     pub fn from_verbose_json(s: &str) -> Result<Action, ParseError> {
@@ -254,6 +268,16 @@ impl Action {
     }
 }
 
+fn check_word<'a>(field: &str, v: &'a str) -> Result<&'a str, ParseError> {
+    if v.is_empty() || v.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        err(format!(
+            "line format needs {field} to be one non-empty word without whitespace, got {v:?}"
+        ))
+    } else {
+        Ok(v)
+    }
+}
+
 fn escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
@@ -317,7 +341,7 @@ mod tests {
     fn round_trip_all_formats() {
         for a in samples() {
             for f in Format::ALL {
-                let s = a.encode(f);
+                let s = a.encode(f).unwrap();
                 assert_eq!(Action::decode(f, &s).unwrap(), a, "{} {s}", f.name());
             }
         }
@@ -330,7 +354,8 @@ mod tests {
                 id: 42,
                 button: "left".into()
             }
-            .to_line(),
+            .to_line()
+            .unwrap(),
             "click 42 left"
         );
         assert_eq!(
@@ -338,7 +363,8 @@ mod tests {
                 id: 7,
                 text: "hello world".into()
             }
-            .to_line(),
+            .to_line()
+            .unwrap(),
             "type 7 hello world"
         );
     }
@@ -362,7 +388,7 @@ mod tests {
             id: 1,
             text: "a\\b\nc\r\n d  e".into(),
         };
-        let line = a.to_line();
+        let line = a.to_line().unwrap();
         assert!(!line.contains('\n') && !line.contains('\r'));
         assert_eq!(Action::from_line(&line).unwrap(), a);
         let b = Action::Type {
@@ -370,8 +396,41 @@ mod tests {
             text: "quote \" and unicode \u{e9}\u{1f600}".into(),
         };
         for f in Format::ALL {
-            assert_eq!(Action::decode(f, &b.encode(f)).unwrap(), b);
+            assert_eq!(Action::decode(f, &b.encode(f).unwrap()).unwrap(), b);
         }
+    }
+
+    #[test]
+    fn line_rejects_unrepresentable_values_and_json_keeps_them() {
+        let bad = [
+            Action::Click {
+                id: 1,
+                button: "".into(),
+            },
+            Action::Key {
+                name: "Page Down".into(),
+            },
+            Action::Scroll {
+                direction: "up\n".into(),
+                amount: 1,
+            },
+            Action::Navigate { url: "".into() },
+        ];
+        for a in bad {
+            assert!(a.to_line().is_err(), "{a:?}");
+            for f in [Format::VerboseJson, Format::CompactJson] {
+                assert_eq!(Action::decode(f, &a.encode(f).unwrap()).unwrap(), a);
+            }
+        }
+    }
+
+    #[test]
+    fn line_accepts_empty_type_text_and_round_trips() {
+        let a = Action::Type {
+            id: 3,
+            text: "".into(),
+        };
+        assert_eq!(Action::from_line(&a.to_line().unwrap()).unwrap(), a);
     }
 
     #[test]
@@ -412,7 +471,7 @@ mod tests {
     #[test]
     fn line_is_smaller_than_json() {
         for a in samples() {
-            assert!(a.to_line().len() < a.to_compact_json().len());
+            assert!(a.to_line().unwrap().len() < a.to_compact_json().len());
             assert!(a.to_compact_json().len() < a.to_verbose_json().len());
         }
     }

@@ -50,3 +50,63 @@ fn falls_back_to_chunk_count_without_usage() {
 fn connection_error_is_reported() {
     assert!(run_once(&cfg("http://127.0.0.1:1".into(), None)).is_err());
 }
+
+#[test]
+fn http_error_status_is_reported() {
+    let srv = spawn(
+        "127.0.0.1:0",
+        MockConfig {
+            error_status: Some(503),
+            ..MockConfig::default()
+        },
+    )
+    .unwrap();
+    let err = run_once(&cfg(srv.base_url(), None)).err().unwrap();
+    assert!(err.contains("503"), "{err}");
+}
+
+#[test]
+fn truncated_stream_is_an_error() {
+    let srv = spawn(
+        "127.0.0.1:0",
+        MockConfig {
+            truncate: true,
+            ..MockConfig::default()
+        },
+    )
+    .unwrap();
+    let err = run_once(&cfg(srv.base_url(), None)).err().unwrap();
+    assert!(err.contains("[DONE]"), "{err}");
+}
+
+#[test]
+fn timeout_is_reported() {
+    let srv = spawn(
+        "127.0.0.1:0",
+        MockConfig {
+            first_token_delay: Duration::from_millis(1500),
+            ..MockConfig::default()
+        },
+    )
+    .unwrap();
+    let mut c = cfg(srv.base_url(), None);
+    c.timeout = Duration::from_millis(200);
+    assert!(run_once(&c).is_err());
+}
+
+#[test]
+fn usage_in_content_chunk_is_counted() {
+    let srv = spawn(
+        "127.0.0.1:0",
+        MockConfig {
+            usage_in_last_chunk: true,
+            tokens: ["a", "b", "c"].map(String::from).to_vec(),
+            ..MockConfig::default()
+        },
+    )
+    .unwrap();
+    let out = run_once(&cfg(srv.base_url(), None)).unwrap();
+    assert_eq!(out.text, "abc");
+    assert_eq!(out.metrics.completion_tokens, 3);
+    assert!(out.metrics.tokens_from_usage);
+}

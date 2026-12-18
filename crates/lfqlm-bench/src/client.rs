@@ -50,6 +50,7 @@ pub fn run_once(cfg: &RequestConfig) -> Result<RunOutput, String> {
     let mut chunks: u64 = 0;
     let mut usage: Option<u64> = None;
     let mut text = String::new();
+    let mut finished = false;
     for line in reader.lines() {
         let line = line.map_err(|e| format!("read failed: {e}"))?;
         let mut done = false;
@@ -68,8 +69,12 @@ pub fn run_once(cfg: &RequestConfig) -> Result<RunOutput, String> {
             }
         }
         if done {
+            finished = true;
             break;
         }
+    }
+    if !finished {
+        return Err("stream ended before [DONE]".into());
     }
     let total_ms = start.elapsed().as_secs_f64() * 1000.0;
     let ttft_ms = ttft.ok_or("no content received")?;

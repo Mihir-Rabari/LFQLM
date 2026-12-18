@@ -9,6 +9,7 @@ Experiments: E5 (prefix caching, GPU part), E6 (grammar-constrained decoding, GP
 - GPU type and VRAM: unknown, ask the user. For sizing: the Q4_K_M GGUF is 2.32 GiB, 16-bit weights are about 8 GB (4.02 B params x 2 bytes). KV cache is 144 KiB per token at 16-bit (see `licenses/MODELS.md`), so 32K tokens is 4.5 GiB and 64K tokens is 9 GiB for one sequence.
 - Disk: about 10 GB for the 16-bit HF checkpoint plus the GGUF.
 - Network: huggingface.co, pypi.org.
+- Check the `errors` field of every JSON report: `lfqlm-bench run` exits non-zero only when every measured run fails. A stream that ends before `[DONE]` now counts as a failed run.
 - Bring back: the raw JSON output of each `lfqlm-bench run` (small files) and the server logs, copied into `results/` and summarised in `EXPERIMENT_LOG.md`.
 
 ## Prepare on CPU first
@@ -21,7 +22,7 @@ Experiments: E5 (prefix caching, GPU part), E6 (grammar-constrained decoding, GP
 
 ## Commands
 
-The flags below come from memory of the tools and have not been run here. Check them against the installed versions with `--help` before the session.
+The flags below come from memory of the tools and have not been run here. In newer llama.cpp builds `-fa` takes a value (`-fa on`), and the GPU build may use a different tag than the pinned b6000, so check `llama-server --help` first. Check them against the installed versions with `--help` before the session.
 
 1. Set up the machine (GPU build of llama.cpp, vLLM in a venv):
    ```

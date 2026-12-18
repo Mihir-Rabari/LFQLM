@@ -23,7 +23,10 @@ pub fn run(iters: u32) -> Vec<FormatResult> {
     Format::ALL
         .iter()
         .map(|&f| {
-            let encoded: Vec<String> = acts.iter().map(|a| a.encode(f)).collect();
+            let encoded: Vec<String> = acts
+                .iter()
+                .map(|a| a.encode(f).expect("valid sample"))
+                .collect();
             let n = (iters as usize * acts.len()) as f64;
 
             let t = Instant::now();
@@ -37,7 +40,7 @@ pub fn run(iters: u32) -> Vec<FormatResult> {
             let t = Instant::now();
             for _ in 0..iters {
                 for a in &acts {
-                    black_box(black_box(a).encode(f));
+                    black_box(black_box(a).encode(f).expect("valid sample"));
                 }
             }
             let enc = t.elapsed().as_nanos() as f64 / n;
@@ -55,7 +58,10 @@ pub fn run(iters: u32) -> Vec<FormatResult> {
 }
 
 fn mean_bytes(acts: &[Action], f: Format) -> f64 {
-    acts.iter().map(|a| a.encode(f).len() as f64).sum::<f64>() / acts.len() as f64
+    acts.iter()
+        .map(|a| a.encode(f).expect("valid sample").len() as f64)
+        .sum::<f64>()
+        / acts.len() as f64
 }
 
 #[cfg(test)]

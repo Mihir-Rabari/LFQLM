@@ -18,6 +18,12 @@ pub struct MockConfig {
     pub tokens: Vec<String>,
     /// Send a final usage chunk.
     pub send_usage: bool,
+    /// Answer with this HTTP status (and no stream) instead of 200.
+    pub error_status: Option<u16>,
+    /// Close the connection after the tokens, without usage or `[DONE]`.
+    pub truncate: bool,
+    /// Put the usage object in the last content chunk instead of its own chunk.
+    pub usage_in_last_chunk: bool,
 }
 
 impl Default for MockConfig {
@@ -27,6 +33,9 @@ impl Default for MockConfig {
             token_delay: Duration::from_millis(5),
             tokens: ["click", " ", "42", " ", "left"].map(String::from).to_vec(),
             send_usage: true,
+            error_status: None,
+            truncate: false,
+            usage_in_last_chunk: false,
         }
     }
 }
@@ -95,6 +104,13 @@ fn handle(mut conn: TcpStream, cfg: &MockConfig) -> std::io::Result<()> {
         )?;
         return Ok(());
     }
+    if let Some(code) = cfg.error_status {
+        write!(
+            conn,
+            "HTTP/1.1 {code} Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+        )?;
+        return Ok(());
+    }
     conn.write_all(
         b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\n",
     )?;
@@ -103,11 +119,17 @@ fn handle(mut conn: TcpStream, cfg: &MockConfig) -> std::io::Result<()> {
         if i > 0 {
             thread::sleep(cfg.token_delay);
         }
-        let chunk = serde_json::json!({"choices": [{"delta": {"content": t}}]});
+        let mut chunk = serde_json::json!({"choices": [{"delta": {"content": t}}]});
+        if cfg.usage_in_last_chunk && i + 1 == cfg.tokens.len() {
+            chunk["usage"] = serde_json::json!({"completion_tokens": cfg.tokens.len()});
+        }
         write!(conn, "data: {chunk}\n\n")?;
         conn.flush()?;
     }
-    if cfg.send_usage {
+    if cfg.truncate {
+        return Ok(());
+    }
+    if cfg.send_usage && !cfg.usage_in_last_chunk {
         let u =
             serde_json::json!({"choices": [], "usage": {"completion_tokens": cfg.tokens.len()}});
         write!(conn, "data: {u}\n\n")?;

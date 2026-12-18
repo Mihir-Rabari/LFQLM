@@ -45,7 +45,7 @@ impl From<ActionFmt> for Format {
 enum Cmd {
     /// Stream chat completions from a server and report TTFT, tokens/s and latency percentiles.
     Run {
-        /// Server base URL, e.g. http://127.0.0.1:8080
+        /// Server base URL, e.g. http://127.0.0.1:8080. Plain http only (no TLS support).
         #[arg(long, default_value = "http://127.0.0.1:8080")]
         url: String,
         #[arg(long, default_value = "default")]

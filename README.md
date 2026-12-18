@@ -29,7 +29,7 @@ docs/GPU_BATCH_A.md               prepared GPU command list (not run)
 
 ## Key findings so far
 
-- Decode is memory-bandwidth bound, so the levers are fewer bytes per token, more tokens per pass, fewer output tokens, and cached prefixes.
+- Hypothesis (untested here): single-stream decode is memory-bandwidth bound, so the levers would be fewer bytes per token, more tokens per pass, fewer output tokens, and cached prefixes. The only supporting measurement is 11.0 vs 11.4 tok/s at 4 vs 8 threads on CPU (EXP-E2-1). The GPU batch should test it.
 - Qwen3-4B has 4,022,468,096 parameters, 8 KV heads, KV cache of 144 KiB per token at 16-bit.
 - On the Qwen tokenizer, `click 42 left` is 5 tokens against 23 for verbose JSON (hand-written samples, see action-format.md).
 - Gemma derivatives (including distillation from Gemma outputs) stay under the Gemma terms, so keep them separate from the Apache-2.0 Qwen line.

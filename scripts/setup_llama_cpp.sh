@@ -11,6 +11,8 @@ SRC="$WORK/llama.cpp-$TAG"
 mkdir -p "$WORK"
 if [ ! -d "$SRC" ]; then
   curl -fsSL "https://github.com/ggml-org/llama.cpp/archive/refs/tags/$TAG.tar.gz" -o "$WORK/llama-$TAG.tgz"
+  # GitHub does not guarantee stable hashes for generated archives, so the hash is printed for the log, not enforced.
+  sha256sum "$WORK/llama-$TAG.tgz"
   mkdir -p "$SRC"
   tar -xzf "$WORK/llama-$TAG.tgz" -C "$SRC" --strip-components=1
   rm "$WORK/llama-$TAG.tgz"

@@ -36,7 +36,7 @@ These are single hand-written examples, not a corpus. Ratios will shift with rea
 
 ## Recommendation
 
-1. Define the action set as a typed schema in the Rust `action-format` crate with several serializers: verbose JSON (compat baseline), compact JSON, and line format, all round-trip tested.
+1. Define the action set as a typed schema in the Rust `lfqlm-actions` crate (`crates/lfqlm-actions`). Note: the line format only represents non-empty single-word button, direction and key name values and a non-empty url, and its encoder rejects others. Key names with spaces (for example "Page Down") must be written without the space. The JSON formats have no such limit with several serializers: verbose JSON (compat baseline), compact JSON, and line format, all round-trip tested.
 2. Default target for the fast path: **line format with a constrained grammar**, with verb at the start so streaming execution can begin when the verb and first args arrive.
 3. Keep compact JSON as the fallback if the line format loses accuracy after fine-tuning.
 4. Run E1 and E3 in `../ROADMAP.md` to confirm with corpus token counts and an accuracy comparison before locking in. Token-ID vocabularies are deferred until the line format is measured.

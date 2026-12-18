@@ -20,7 +20,7 @@ Idea: a cheap proposer drafts k tokens, the 4B target verifies all k in one forw
 
 ## Applicability to LFQLM
 
-- **Prompt lookup / n-gram drafting**: zero training, and agent prompts contain the tool schemas, element ids and previous actions the model will copy. Cheapest first experiment (E2 in the roadmap).
+- **Prompt lookup / n-gram drafting**: zero training, and agent prompts contain the tool schemas, element ids and previous actions the model will copy. Cheapest first experiment (E4 in the roadmap).
 - **EAGLE-3 or Medusa head for Qwen3-4B-Instruct-2507**: needs training data (generate with the target on agent traces) and GPU time. Check for existing public EAGLE heads for Qwen3-4B on the Hub before training (not verified in this session).
 - **Draft model**: Qwen3 small sizes share a tokenizer family (the Qwen3 report [arXiv:2505.09388](https://arxiv.org/abs/2505.09388) lists the model family). A small same-tokenizer model as draft is a standard baseline; verify tokenizer equality before use.
 - **Constrained actions**: when the grammar forces a token (see constrained-decoding.md), that token needs no drafting at all, which is the cheapest "speculation".

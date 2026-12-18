@@ -2,7 +2,7 @@
 
 Verified on the date below by fetching the Hugging Face API/model cards and Google's Gemma pages. Re-verify before any release. This is engineering notes, not legal advice.
 
-Verification date: see `git log` for this file. Data source: `https://huggingface.co/api/models/<id>` (field `cardData.license`, `safetensors.total`) and `config.json`.
+Verification date: 2026-12-18 (sandbox clock; Hugging Face API and Google pages fetched that day). Data source: `https://huggingface.co/api/models/<id>` (field `cardData.license`, `safetensors.total`) and `config.json`.
 
 ## Summary
 
