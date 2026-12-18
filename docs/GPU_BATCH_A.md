@@ -47,7 +47,7 @@ Unknown. Nothing has been timed on a GPU. The notebook prints the seconds per ta
 Verified against current docs or APIs:
 - llama.cpp server README (master): `-fa on|off|auto`, `-ctk/-ctv` with `f16, q8_0, q4_0` (and others), `--grammar-file`, `-np`, `--cache-reuse`. The pinned b6000 build was checked earlier with `llama-server --help` (there `-fa` is a plain switch, which the runner uses).
 - llama.cpp b6000 release has no prebuilt Linux CUDA binary (assets: ubuntu-x64 CPU, ubuntu-vulkan, Windows CUDA), so the setup script builds from source with `-DGGML_CUDA=ON`.
-- vLLM docs (`docs.vllm.ai` latest, vLLM 0.35.0 is the newest on PyPI): `vllm serve` accepts `--max-model-len`, `--gpu-memory-utilization`, `--dtype` (incl. `half`), `--served-model-name`, `--quantization/-q`, `--kv-cache-dtype` (choices include `fp8`, `fp8_e4m3`, `fp8_e5m2`), `--enable-prefix-caching` and `--disable-prefix-caching`, `--structured-outputs-config`. Request-level grammar is `{"structured_outputs": {"grammar": ...}}`.
+- vLLM docs (`docs.vllm.ai` latest; the "0.35.0 is newest on PyPI" note was seen on the PyPI page at planning time and is not re-checked): `vllm serve` accepts `--max-model-len`, `--gpu-memory-utilization`, `--dtype` (incl. `half`), `--served-model-name`, `--quantization/-q`, `--kv-cache-dtype` (choices include `fp8`, `fp8_e4m3`, `fp8_e5m2`), `--enable-prefix-caching` and `--disable-prefix-caching`, `--structured-outputs-config`. Request-level grammar is `{"structured_outputs": {"grammar": ...}}`.
 - Hugging Face repos exist and are ungated: `Qwen/Qwen3-4B-Instruct-2507`, `Qwen/Qwen3-4B-Instruct-2507-FP8`, `Eslzzyl/Qwen3-4B-Instruct-2507-AWQ` (`quant_method` awq, 4 bit, gemm, Apache-2.0 per its card), `unsloth/Qwen3-4B-Instruct-2507-GGUF`, `unsloth/gemma-3-4b-it-GGUF` (Q4_K_M present).
 
 Still unverified:
@@ -72,7 +72,7 @@ Not tested: any real GPU run, the Colab runtime, `setup_colab.sh` (rustup, CUDA 
 - llama.cpp build fails on an old/new CUDA: pin another tag with `scripts/setup_llama_cpp.sh <tag>` and update `LLAMA_TAG` in `colab/run_batch_a.py`; newer builds take `-fa on`, so change the `-fa` entries too.
 - Out of memory on a T4 at 32K: run `python3 colab/run_batch_a.py --only llama-q4-kvq8_0,llama-q4-kvq4_0` and lower `LLAMA_CTX`/the needle lengths in `colab/run_batch_a.py`.
 - A vLLM job fails: its state and log tail are in `exp-batch-a-gpu-status.json`. Typical causes are an unsupported flag value or GPU; the llama.cpp jobs still produce E5, E6, E7 and E10 results.
-- Session lost: rerun cells 1 to 5; `--skip-existing` is not on by default in the notebook, add it to the cell 5 arguments to keep earlier files.
+- Session lost: rerun cells 1 to 5; cell 5 passes `--skip-existing`, so finished tasks are kept. Failed tasks are saved as `*.json.failed` and rerun.
 
 ## Needs (manual path, 24 GB GPU)
 

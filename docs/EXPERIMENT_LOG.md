@@ -305,7 +305,7 @@ Exact match by verb (correct / tasks), grammar vs unconstrained: click 16/18 vs 
 
 ### EXP-E3-2: larger action eval (185 tasks), Qwen3-4B Q4_K_M, three formats
 - Roadmap ID: E3.
-- Workload: `eval/actions-large.jsonl`, 185 tasks written by `scripts/gen_eval_large.py` (fixed seed): 102 click (22% right or middle button), 28 type, 27 key, 16 scroll, 12 navigate; 18 page layouts (4 to 5 elements with ids from 7 to 625), 4 to 5 wordings per verb. None of the 6 few-shot examples and none of the 40 original task strings is reused (`eval/actions.jsonl` is unchanged so EXP-E3-1 stays reproducible). Same system prompt and the same 6 few-shot turns as EXP-E3-1. Single run per format.
+- Workload: `eval/actions-large.jsonl`, 185 tasks written by `scripts/gen_eval_large.py` (fixed seed): 102 click (20 of them, 19.6%, use the right or middle button: 13 right, 7 middle; the generator draws them with probability 0.22), 28 type, 27 key, 16 scroll, 12 navigate; 18 page layouts (4 to 5 elements with ids from 7 to 625), 4 to 5 wordings per verb. None of the 6 few-shot examples and none of the 40 original task strings is reused (`eval/actions.jsonl` is unchanged so EXP-E3-1 stays reproducible). Same system prompt and the same 6 few-shot turns as EXP-E3-1. Single run per format.
 - Command: `lfqlm-bench eval --url http://127.0.0.1:8181 --eval-file eval/actions-large.jsonl --action-format <line|compact-json|verbose-json> --max-tokens 64` (script `.work/body_e3b.sh`).
 - Metrics (n=185; EXP-E3-1 n=40 in brackets):
 
