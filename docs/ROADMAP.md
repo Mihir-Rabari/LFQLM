@@ -31,6 +31,10 @@ The user will provide a GPU and wants limited GPU time fully used. Rules:
 | E12 | Token-ID action vocabulary (new special tokens) | Saves a few tokens per action beyond the line format | Small (see action-format.md) | Tokens per action vs E1 best; needs fine-tune | GPU batch, later |
 | E13 | Draft model (small same-tokenizer Qwen) vs E8 | Simpler than training heads | Tokens/s | Same as E8 | GPU batch |
 
+## CPU status
+
+Measured on the sandbox CPU, see `EXPERIMENT_LOG.md`: E1 (EXP-E1-1), E2 (EXP-E2-1, EXP-E2-2), E3 (EXP-E3-1), E4 (EXP-E4-1, `llama-lookup` only), E5 CPU part (EXP-E5-1), E6 CPU part (EXP-E6-1), E11 partial (EXP-E11-1: speed and E3 only; Gemma tokenizer counts open). Not run: E7 to E10, E12, E13 (GPU batches).
+
 ## Suggested GPU batches
 
 - **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download. Command list: `GPU_BATCH_A.md`.

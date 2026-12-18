@@ -41,3 +41,7 @@ These are single hand-written examples, not a corpus. Ratios will shift with rea
 3. Keep compact JSON as the fallback if the line format loses accuracy after fine-tuning.
 4. Run E1 and E3 in `../ROADMAP.md` to confirm with corpus token counts and an accuracy comparison before locking in. Token-ID vocabularies are deferred until the line format is measured.
 5. Streaming: parse and dispatch as tokens arrive rather than waiting for the end of generation.
+
+## Corpus measurement (EXP-E1-1)
+
+On a 55-action corpus (`scripts/count_action_tokens.py --corpus`, Qwen tokenizer, no end-of-turn token counted) the mean tokens per action were 17.07 for verbose JSON, 15.07 for compact JSON and 6.71 for the line format (0.39x), p95 25.6, 23.6 and 15.6. Details and caveats: `docs/EXPERIMENT_LOG.md`.

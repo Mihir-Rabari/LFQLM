@@ -7,16 +7,16 @@ LFQLM: Lightning Fast Qwen Live Model. Make ~4B models (Qwen3-4B-Instruct-2507 p
 1. `README.md` for status and layout.
 2. `docs/ROADMAP.md` for ranked experiments and the GPU working agreement.
 3. `docs/research/action-format.md` and `docs/licenses/MODELS.md`.
-4. `.agents/tasks/` for task and feature state (FEAT-001 research docs done, FEAT-002 Rust bench workspace done).
+4. `.agents/tasks/` for task and feature state (FEAT-001 research docs done, FEAT-002 Rust bench workspace done, `task-cpu-experiments` FEAT-001 to FEAT-008 CPU experiments done).
 
 ## Layout
 See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/` (`lfqlm-actions` codecs, `lfqlm-bench` CLI). GPU batch commands in `docs/GPU_BATCH_A.md`.
 
 ## Commands
-- Token counts: create a venv, `pip install "tokenizers<0.30"` (note: the newest `tokenizers` release on PyPI may not be the Hugging Face API), download the tokenizer JSON from the model repo, run `python3 scripts/count_action_tokens.py <tokenizer.json>`.
+- Token counts: create a venv, `pip install "tokenizers<0.30"` (note: the newest `tokenizers` release on PyPI may not be the Hugging Face API), download the tokenizer JSON from the model repo, run `python3 scripts/count_action_tokens.py <tokenizer.json> [--corpus [out.json]]`. The venv used so far is `.work/venv`.
 - Rust: `cargo build --release`, `cargo test`, `cargo clippy --all-targets`. The sandbox `~/.cargo` is read-only, so set `CARGO_HOME=$PWD/.work/cargo` (crates.io works with that).
-- Bench CLI: `target/release/lfqlm-bench {run,actions,mock} --help`. Test without a model: `lfqlm-bench mock &` then `lfqlm-bench run --url http://127.0.0.1:8099`.
-- Real model on CPU: `scripts/setup_llama_cpp.sh` (tag tarball, `git clone` of llama.cpp is blocked), `scripts/download_model.sh`, `LLAMA_PORT=8181 scripts/run_llama_server.sh` (port 8080 is occupied in the sandbox). Background processes die when a tool call ends, so start the server and run the benchmark in one script.
+- Bench CLI: `target/release/lfqlm-bench {run,trace,eval,actions,mock} --help` (`trace`: E5 cache replay; `eval`: action accuracy, optional `--grammar-file`). Test without a model: `lfqlm-bench mock &` then `lfqlm-bench run --url http://127.0.0.1:8099`.
+- Real model on CPU: `scripts/setup_llama_cpp.sh` (tag tarball, `git clone` of llama.cpp is blocked), `scripts/download_model.sh`, `LLAMA_PORT=8181 scripts/run_llama_server.sh <gguf> -t 8 -np 1` (port 8080 is occupied in the sandbox). Background processes die when a tool call ends, so start the server and run the benchmark in one script.
 - Network in the sandbox: huggingface.co, arxiv.org, pypi.org reachable; no GPU; 8 cores, 30 GB RAM. `/tmp` may not persist between commands, keep working files in a gitignored dir such as `.work/`.
 
 ## Rules
@@ -27,8 +27,13 @@ See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/
 - Keep Gemma-derived artifacts separate from the Apache-2.0 Qwen line (licence note in `docs/licenses/MODELS.md`).
 - Use the GPU only in prepared batches: prep on CPU, ask the user for the GPU with a concrete command list, run, log, release, repeat.
 
+## Handoff state
+- CPU phase done and logged in `docs/EXPERIMENT_LOG.md`: E1, E2 (Q4_K_M and Q8_0), E3, E4 (`llama-lookup`), E5, E6, E7 needle script dry run, E11 partial (Gemma 3 4B Q4_K_M from the ungated unsloth mirror, kept under `models/gemma/` and `results/gemma/`).
+- Raw results are in `results/`. Experiment servers were started by a throwaway script (`.work/run_exp.sh`, not committed): start `llama-server`, wait for `/health`, run the bench, kill the server, all in one tool call.
+- `llama-lookup` and `llama-cli` were built with `cmake --build .work/llama.cpp-b6000/build --target llama-lookup llama-cli`; `scripts/setup_llama_cpp.sh` only builds `llama-server` and `llama-bench`.
+- Needle script prompt lengths are nominal; true length is about 0.75x.
+
 ## Next steps
-1. E2 remainder: run Q8_0 against the Q4_K_M baseline in `docs/EXPERIMENT_LOG.md` (EXP-E2-1).
-2. E1 corpus token counts and E3 action accuracy over a varied eval set (EXP-E1b-1 is one prompt only).
-3. Add to `lfqlm-bench`: multi-turn trace mode (E5), then E4 and E6 on CPU (GBNF grammar for the line format).
-4. Finish the unchecked prep items in `docs/GPU_BATCH_A.md`, then ask the user for the GPU, stating GPU type and VRAM needed.
+1. Ask the user for a GPU for Batch A (`docs/GPU_BATCH_A.md`, ready): one NVIDIA GPU with at least 24 GB VRAM. Verify the vLLM flags with `vllm serve --help` first (not checked here).
+2. Open CPU items: Gemma tokenizer token counts for E1 (official tokenizer is gated; use an ungated mirror and say so), E5 and E6 on Gemma, prompt-lookup on real agent traces and with a draft model (`llama-server -md`), a larger eval set and a prompt that states the default button (E3 JSON failures were mostly a missing `button`).
+3. After Batch A: plan Batch B (E9 LoRA fine-tune to emit the line format, then re-run `lfqlm-bench eval`).

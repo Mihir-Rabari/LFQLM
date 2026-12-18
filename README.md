@@ -7,9 +7,9 @@ Goal: make ~4B open models (primary: Qwen3-4B-Instruct-2507, Apache-2.0; seconda
 ## Status
 
 - Research and licence notes: done (FEAT-001), see `docs/`.
-- Rust workspace with action codecs (`lfqlm-actions`) and a streaming benchmark CLI (`lfqlm-bench`): done (FEAT-002).
-- CPU baseline measured with llama.cpp on Qwen3-4B Q4_K_M, see `docs/EXPERIMENT_LOG.md`. No GPU experiments yet. No performance numbers are claimed anywhere without an entry in that log.
-- GPU experiments will run in prepared batches when the user provides a GPU (see `docs/ROADMAP.md`).
+- Rust workspace with action codecs (`lfqlm-actions`) and a benchmark CLI (`lfqlm-bench`: `run`, `trace`, `eval`, `actions`, `mock`): done (FEAT-002; trace, eval and grammar option added in task-cpu-experiments).
+- CPU experiments measured with llama.cpp on Qwen3-4B (Q4_K_M and Q8_0) and Gemma 3 4B: E1, E2, E3, E4, E5, E6, E11 partial. Numbers and caveats are in `docs/EXPERIMENT_LOG.md`; no number is claimed anywhere without an entry there.
+- GPU Batch A is prepared and ready (`docs/GPU_BATCH_A.md`): needs one NVIDIA GPU with at least 24 GB VRAM. No GPU experiments have been run.
 
 ## Layout
 
@@ -20,16 +20,24 @@ docs/research/                    cited research notes (index in README.md there
 docs/research/action-format.md    JSON vs compact action formats, measured token counts
 docs/ROADMAP.md                   ranked experiments and the GPU working agreement
 docs/EXPERIMENT_LOG.md            results template and log
-scripts/count_action_tokens.py    token counting for action formats
+scripts/count_action_tokens.py    token counting for action formats (samples and the 55-action corpus)
+scripts/needle.py                 needle-in-a-haystack check against a server
+eval/actions.jsonl                40-task action accuracy eval set
+traces/                           20-turn cache trace and prompt-lookup prompts
+grammars/line.gbnf                GBNF grammar for the line action format
 crates/lfqlm-actions              Action type, verbose JSON, compact JSON and line codecs
-crates/lfqlm-bench                CLI: run (HTTP benchmark), actions (codec bench), mock (fake server)
+crates/lfqlm-bench                CLI: run (HTTP benchmark), trace (cache replay), eval (action accuracy), actions (codec bench), mock (fake server)
 scripts/setup_llama_cpp.sh etc.   build llama.cpp, download GGUF, start server (weights are gitignored)
-docs/GPU_BATCH_A.md               prepared GPU command list (not run)
+docs/GPU_BATCH_A.md               prepared GPU command list (ready, not run)
 ```
 
-## Key findings so far
+## Key findings so far (all measured on CPU, see the log for caveats)
 
-- Hypothesis (untested here): single-stream decode is memory-bandwidth bound, so the levers would be fewer bytes per token, more tokens per pass, fewer output tokens, and cached prefixes. The only supporting measurement is 11.0 vs 11.4 tok/s at 4 vs 8 threads on CPU (EXP-E2-1). The GPU batch should test it.
+- Prefix cache (E5): on a 20-turn trace with a ~1000 token stable prefix, mean TTFT for turns 2 to 20 was 785 ms with the cache and 20084 ms without (25.6x), because only about 36 new tokens are processed per turn.
+- Action format (E1): on a 55-action corpus the line format needs 6.71 tokens per action against 17.07 for verbose JSON (0.39x, p95 15.6 vs 25.6).
+- Action accuracy (E3, 40 tasks, one run): Qwen3-4B exact match 95% line, 72.5% compact JSON, 85% verbose JSON; the JSON failures are mostly a missing `button` field. Gemma 3 4B scored 77.5% line and 90% verbose JSON, so the ranking is not model independent.
+- Decode speed (E2): Q4_K_M 11.5 tok/s, Q8_0 9.3 tok/s at 8 threads. Q8_0 is 1.71x larger but only 1.23x slower per token.
+- Constrained decoding (E6): the line GBNF grammar gave 100% parseable output (97.5% without) at 792 ms vs 778 ms mean latency per action.
+- Prompt lookup (E4): 2.4x decode speed when the output copies the prompt, no gain on free text. Not available in `llama-server` b6000.
 - Qwen3-4B has 4,022,468,096 parameters, 8 KV heads, KV cache of 144 KiB per token at 16-bit.
-- On the Qwen tokenizer, `click 42 left` is 5 tokens against 23 for verbose JSON (hand-written samples, see action-format.md).
 - Gemma derivatives (including distillation from Gemma outputs) stay under the Gemma terms, so keep them separate from the Apache-2.0 Qwen line.
