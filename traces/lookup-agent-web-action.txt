@@ -1,0 +1,109 @@
+<|im_start|>system
+You are a careful agent. Use tools to act and quote ids, urls and code exactly as they appear in tool results.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "browser_snapshot", "description": "Return the accessibility tree of the current page with element ids.", "parameters": {}}}
+{"type": "function", "function": {"name": "browser_click", "description": "Click an element.", "parameters": {"element_id": "int"}}}
+{"type": "function", "function": {"name": "browser_type", "description": "Type text into an element.", "parameters": {"element_id": "int", "text": "string"}}}
+{"type": "function", "function": {"name": "browser_navigate", "description": "Open a url.", "parameters": {"url": "string"}}}
+{"type": "function", "function": {"name": "edit_file", "description": "Replace old_str with new_str in a file.", "parameters": {"path": "string", "old_str": "string", "new_str": "string"}}}
+{"type": "function", "function": {"name": "read_file", "description": "Read a file.", "parameters": {"path": "string"}}}
+{"type": "function", "function": {"name": "http_get", "description": "GET a url and return the body.", "parameters": {"url": "string"}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+Find the laptops under $900 on the first two result pages of example-shop.test and give me name, price and link for each.<|im_end|>
+<|im_start|>assistant
+I will open the shop first.
+<tool_call>
+{"name": "browser_navigate", "arguments": {"url": "https://example-shop.test/laptops?page=1"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+Navigated to https://example-shop.test/laptops?page=1
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "browser_snapshot", "arguments": {}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+[40] heading Laptops, page 1 of 4
+[41] searchbox Search laptops
+[42] link Kestrel Go 12 (32 GB RAM, 512 GB SSD) $1559.99 href=/p/57024/kestrel-go-12
+[43] button Add to cart (Kestrel Go 12)
+[44] link Orbit Pro 14 (8 GB RAM, 256 GB SSD) $709.99 href=/p/33097/orbit-pro-14
+[45] button Add to cart (Orbit Pro 14)
+[46] link Orbit Air 13 (8 GB RAM, 512 GB SSD) $1739.99 href=/p/87217/orbit-air-13
+[47] button Add to cart (Orbit Air 13)
+[48] link Kestrel Air 13 (32 GB RAM, 512 GB SSD) $869.99 href=/p/64912/kestrel-air-13
+[49] button Add to cart (Kestrel Air 13)
+[50] link Lumen Pro 14 (32 GB RAM, 1024 GB SSD) $1809.99 href=/p/90949/lumen-pro-14
+[51] button Add to cart (Lumen Pro 14)
+[52] link Aero Book 16 (16 GB RAM, 512 GB SSD) $1499.99 href=/p/62175/aero-book-16
+[53] button Add to cart (Aero Book 16)
+[54] link Nimbus Book 16 (8 GB RAM, 256 GB SSD) $1519.99 href=/p/18158/nimbus-book-16
+[55] button Add to cart (Nimbus Book 16)
+[56] link Orbit Book 16 (16 GB RAM, 1024 GB SSD) $909.99 href=/p/24408/orbit-book-16
+[57] button Add to cart (Orbit Book 16)
+[58] link Aero Air 13 (8 GB RAM, 1024 GB SSD) $499.99 href=/p/84289/aero-air-13
+[59] button Add to cart (Aero Air 13)
+[60] link Nimbus Slim 15 (8 GB RAM, 1024 GB SSD) $559.99 href=/p/19216/nimbus-slim-15
+[61] button Add to cart (Nimbus Slim 15)
+[62] link Strata Pro 14 (32 GB RAM, 512 GB SSD) $1139.99 href=/p/55533/strata-pro-14
+[63] button Add to cart (Strata Pro 14)
+[64] link Next page href=/laptops?page=2
+</tool_response><|im_end|>
+<|im_start|>assistant
+Page 1 captured. Going to page 2.
+<tool_call>
+{"name": "browser_click", "arguments": {"element_id": 64}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+Navigated to https://example-shop.test/laptops?page=2
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "browser_snapshot", "arguments": {}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+[40] heading Laptops, page 2 of 4
+[41] searchbox Search laptops
+[42] link Pixel Air 13 (16 GB RAM, 512 GB SSD) $789.99 href=/p/73972/pixel-air-13
+[43] button Add to cart (Pixel Air 13)
+[44] link Pixel Slim 15 (8 GB RAM, 1024 GB SSD) $709.99 href=/p/28889/pixel-slim-15
+[45] button Add to cart (Pixel Slim 15)
+[46] link Lumen Go 12 (32 GB RAM, 256 GB SSD) $1169.99 href=/p/72733/lumen-go-12
+[47] button Add to cart (Lumen Go 12)
+[48] link Aero Pro 14 (8 GB RAM, 1024 GB SSD) $1849.99 href=/p/57415/aero-pro-14
+[49] button Add to cart (Aero Pro 14)
+[50] link Aero Edge 14 (8 GB RAM, 1024 GB SSD) $1259.99 href=/p/94268/aero-edge-14
+[51] button Add to cart (Aero Edge 14)
+[52] link Kestrel Edge 14 (16 GB RAM, 256 GB SSD) $1429.99 href=/p/31894/kestrel-edge-14
+[53] button Add to cart (Kestrel Edge 14)
+[54] link Lumen Go 12 (8 GB RAM, 256 GB SSD) $1069.99 href=/p/90377/lumen-go-12
+[55] button Add to cart (Lumen Go 12)
+[56] link Strata Go 12 (32 GB RAM, 512 GB SSD) $1079.99 href=/p/36203/strata-go-12
+[57] button Add to cart (Strata Go 12)
+[58] link Lumen Go 12 (16 GB RAM, 512 GB SSD) $569.99 href=/p/13661/lumen-go-12
+[59] button Add to cart (Lumen Go 12)
+[60] link Kestrel Pro 14 (32 GB RAM, 512 GB SSD) $1379.99 href=/p/68619/kestrel-pro-14
+[61] button Add to cart (Kestrel Pro 14)
+[62] link Lumen Air 13 (8 GB RAM, 512 GB SSD) $1059.99 href=/p/23389/lumen-air-13
+[63] button Add to cart (Lumen Air 13)
+[64] link Next page href=/laptops?page=3
+</tool_response><|im_end|>
+<|im_start|>user
+Add the cheapest Aero laptop from the second page to the cart.<|im_end|>
+<|im_start|>assistant

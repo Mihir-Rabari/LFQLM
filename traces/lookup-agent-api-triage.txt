@@ -1,0 +1,166 @@
+<|im_start|>system
+You are a careful agent. Use tools to act and quote ids, urls and code exactly as they appear in tool results.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "browser_snapshot", "description": "Return the accessibility tree of the current page with element ids.", "parameters": {}}}
+{"type": "function", "function": {"name": "browser_click", "description": "Click an element.", "parameters": {"element_id": "int"}}}
+{"type": "function", "function": {"name": "browser_type", "description": "Type text into an element.", "parameters": {"element_id": "int", "text": "string"}}}
+{"type": "function", "function": {"name": "browser_navigate", "description": "Open a url.", "parameters": {"url": "string"}}}
+{"type": "function", "function": {"name": "edit_file", "description": "Replace old_str with new_str in a file.", "parameters": {"path": "string", "old_str": "string", "new_str": "string"}}}
+{"type": "function", "function": {"name": "read_file", "description": "Read a file.", "parameters": {"path": "string"}}}
+{"type": "function", "function": {"name": "http_get", "description": "GET a url and return the body.", "parameters": {"url": "string"}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+Fetch the issues from https://tracker.example.com/api/acme/app/issues and give me a triage list of the open bugs with id, title and url.<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "http_get", "arguments": {"url": "https://tracker.example.com/api/acme/app/issues"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+[
+ {
+  "id": 4101,
+  "title": "Crash when saving empty form",
+  "state": "open",
+  "labels": [
+   "ui",
+   "p1"
+  ],
+  "assignee": "maria",
+  "url": "https://tracker.example.com/acme/app/issues/4101"
+ },
+ {
+  "id": 4110,
+  "title": "Typo in settings page",
+  "state": "closed",
+  "labels": [
+   "perf",
+   "bug"
+  ],
+  "assignee": "maria",
+  "url": "https://tracker.example.com/acme/app/issues/4110"
+ },
+ {
+  "id": 4117,
+  "title": "Slow search on large accounts",
+  "state": "closed",
+  "labels": [
+   "ui",
+   "p1"
+  ],
+  "assignee": "chen",
+  "url": "https://tracker.example.com/acme/app/issues/4117"
+ },
+ {
+  "id": 4124,
+  "title": "Export CSV drops last row",
+  "state": "closed",
+  "labels": [
+   "perf",
+   "bug"
+  ],
+  "assignee": null,
+  "url": "https://tracker.example.com/acme/app/issues/4124"
+ },
+ {
+  "id": 4131,
+  "title": "Dark mode flickers on load",
+  "state": "open",
+  "labels": [
+   "backend",
+   "bug"
+  ],
+  "assignee": "chen",
+  "url": "https://tracker.example.com/acme/app/issues/4131"
+ },
+ {
+  "id": 4136,
+  "title": "Webhook retries forever",
+  "state": "open",
+  "labels": [
+   "bug",
+   "ui"
+  ],
+  "assignee": null,
+  "url": "https://tracker.example.com/acme/app/issues/4136"
+ },
+ {
+  "id": 4143,
+  "title": "Password reset email delayed",
+  "state": "closed",
+  "labels": [
+   "p2",
+   "p1"
+  ],
+  "assignee": "olu",
+  "url": "https://tracker.example.com/acme/app/issues/4143"
+ },
+ {
+  "id": 4150,
+  "title": "Wrong timezone in reports",
+  "state": "closed",
+  "labels": [
+   "p2",
+   "ui"
+  ],
+  "assignee": "maria",
+  "url": "https://tracker.example.com/acme/app/issues/4150"
+ },
+ {
+  "id": 4156,
+  "title": "Avatar upload fails for PNG over 2 MB",
+  "state": "closed",
+  "labels": [
+   "backend",
+   "bug"
+  ],
+  "assignee": "chen",
+  "url": "https://tracker.example.com/acme/app/issues/4156"
+ },
+ {
+  "id": 4166,
+  "title": "Pagination skips page 3",
+  "state": "open",
+  "labels": [
+   "ui",
+   "bug"
+  ],
+  "assignee": "olu",
+  "url": "https://tracker.example.com/acme/app/issues/4166"
+ },
+ {
+  "id": 4171,
+  "title": "OAuth callback returns 500",
+  "state": "open",
+  "labels": [
+   "p2",
+   "ui"
+  ],
+  "assignee": "olu",
+  "url": "https://tracker.example.com/acme/app/issues/4171"
+ },
+ {
+  "id": 4179,
+  "title": "Tooltip overlaps menu",
+  "state": "closed",
+  "labels": [
+   "p1",
+   "ui"
+  ],
+  "assignee": "maria",
+  "url": "https://tracker.example.com/acme/app/issues/4179"
+ }
+]
+</tool_response><|im_end|>
+<|im_start|>assistant

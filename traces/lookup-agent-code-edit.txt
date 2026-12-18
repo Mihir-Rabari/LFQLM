@@ -1,0 +1,92 @@
+<|im_start|>system
+You are a careful agent. Use tools to act and quote ids, urls and code exactly as they appear in tool results.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "browser_snapshot", "description": "Return the accessibility tree of the current page with element ids.", "parameters": {}}}
+{"type": "function", "function": {"name": "browser_click", "description": "Click an element.", "parameters": {"element_id": "int"}}}
+{"type": "function", "function": {"name": "browser_type", "description": "Type text into an element.", "parameters": {"element_id": "int", "text": "string"}}}
+{"type": "function", "function": {"name": "browser_navigate", "description": "Open a url.", "parameters": {"url": "string"}}}
+{"type": "function", "function": {"name": "edit_file", "description": "Replace old_str with new_str in a file.", "parameters": {"path": "string", "old_str": "string", "new_str": "string"}}}
+{"type": "function", "function": {"name": "read_file", "description": "Read a file.", "parameters": {"path": "string"}}}
+{"type": "function", "function": {"name": "http_get", "description": "GET a url and return the body.", "parameters": {"url": "string"}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+In inventory.py, make low_stock return items sorted by quantity (lowest first) and make the log message include the item name. Use edit_file.<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "read_file", "arguments": {"path": "inventory.py"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+import json
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+log = logging.getLogger("inventory")
+
+
+@dataclass
+class Item:
+    sku: str
+    name: str
+    quantity: int
+    price_cents: int
+
+
+def load_items(path: Path) -> list[Item]:
+    with path.open() as f:
+        raw = json.load(f)
+    items = []
+    for row in raw["items"]:
+        items.append(Item(row["sku"], row["name"], int(row["quantity"]), int(row["price_cents"])))
+    return items
+
+
+def total_value(items: list[Item]) -> int:
+    total = 0
+    for item in items:
+        total += item.quantity * item.price_cents
+    return total
+
+
+def low_stock(items: list[Item], threshold: int = 5) -> list[Item]:
+    result = []
+    for item in items:
+        if item.quantity < threshold:
+            log.warning("low stock for %s: %d left", item.sku, item.quantity)
+            result.append(item)
+    return result
+
+
+def format_report(items: list[Item]) -> str:
+    lines = ["sku        name                 qty   value"]
+    for item in items:
+        value = item.quantity * item.price_cents / 100
+        lines.append(f"{item.sku:<10} {item.name:<20} {item.quantity:>4} {value:>8.2f}")
+    lines.append(f"total value: {total_value(items) / 100:.2f}")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    items = load_items(Path("inventory.json"))
+    print(format_report(items))
+    for item in low_stock(items):
+        print("reorder", item.sku)
+
+
+if __name__ == "__main__":
+    main()
+
+</tool_response><|im_end|>
+<|im_start|>assistant
