@@ -15,6 +15,7 @@ formats of crates/lfqlm-actions and prints mean and p95 tokens per action per
 format (E1). Encoders mirror `Action::to_verbose_json`, `to_compact_json` and
 `to_line` (key order as in Rust, serde_json `preserve_order`, no spaces).
 
+Special tokens (BOS) are not added, so Gemma counts are comparable with Qwen.
 The tokenizer file is not committed. Output feeds docs/research/action-format.md.
 """
 import json
@@ -105,7 +106,7 @@ def corpus_report(tok) -> dict:
     by_verb = {}
     for a in CORPUS:
         for f, text in encode(a).items():
-            n = len(tok.encode(text).ids)
+            n = len(tok.encode(text, add_special_tokens=False).ids)
             per[f].append(n)
             by_verb.setdefault(a[0], {}).setdefault(f, []).append(n)
     out = {"actions": len(CORPUS), "formats": {}, "by_verb": {}}
@@ -130,10 +131,10 @@ def main() -> None:
                 json.dump(rep, fh, indent=1)
         return
     for action, variants in SAMPLES.items():
-        base = len(tok.encode(variants["json_verbose"]).ids)
+        base = len(tok.encode(variants["json_verbose"], add_special_tokens=False).ids)
         print(f"[{action}]")
         for name, text in variants.items():
-            n = len(tok.encode(text).ids)
+            n = len(tok.encode(text, add_special_tokens=False).ids)
             print(f"  {name:16s} {n:3d} tokens  ({n / base:5.2f}x of json_verbose)  {text!r}")
 
 

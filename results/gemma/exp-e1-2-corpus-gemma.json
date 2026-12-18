@@ -1,0 +1,55 @@
+{
+ "actions": 55,
+ "formats": {
+  "verbose_json": {
+   "mean": 17.58,
+   "p95": 25.9,
+   "max": 34,
+   "mean_vs_verbose": 1.0
+  },
+  "compact_json": {
+   "mean": 15.58,
+   "p95": 23.9,
+   "max": 32,
+   "mean_vs_verbose": 0.886
+  },
+  "line": {
+   "mean": 7.24,
+   "p95": 16.3,
+   "max": 25,
+   "mean_vs_verbose": 0.412
+  }
+ },
+ "by_verb": {
+  "click": {
+   "n": 15,
+   "verbose_json": 15.93,
+   "compact_json": 13.93,
+   "line": 4.93
+  },
+  "type": {
+   "n": 15,
+   "verbose_json": 19.73,
+   "compact_json": 17.73,
+   "line": 8.8
+  },
+  "navigate": {
+   "n": 10,
+   "verbose_json": 23.2,
+   "compact_json": 21.2,
+   "line": 14.2
+  },
+  "scroll": {
+   "n": 8,
+   "verbose_json": 15.12,
+   "compact_json": 13.12,
+   "line": 4.12
+  },
+  "key": {
+   "n": 7,
+   "verbose_json": 11.29,
+   "compact_json": 9.29,
+   "line": 2.43
+  }
+ }
+}
