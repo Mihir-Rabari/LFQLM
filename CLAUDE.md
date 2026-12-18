@@ -28,12 +28,13 @@ See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/
 - Use the GPU only in prepared batches: prep on CPU, ask the user for the GPU with a concrete command list, run, log, release, repeat.
 
 ## Handoff state
-- CPU phase done and logged in `docs/EXPERIMENT_LOG.md`: E1, E2 (Q4_K_M and Q8_0), E3, E4 (`llama-lookup`), E5, E6, E7 needle script dry run, E11 partial (Gemma 3 4B Q4_K_M from the ungated unsloth mirror, kept under `models/gemma/` and `results/gemma/`).
+- CPU phase done and logged in `docs/EXPERIMENT_LOG.md`: E1, E2 (Q4_K_M and Q8_0), E3, E4 (`llama-lookup`, output verified equal to baseline in EXP-E4-2), E5 (cache hits measured in EXP-E5-2), E6, E7 CPU needle runs at up to 5.9K tokens with f16 and q8_0 KV (EXP-E7-2; the real E7 needs the GPU), E11 (Gemma tokenizer counts in EXP-E1-2; Gemma 3 4B Q4_K_M from the ungated unsloth mirror, kept under `models/gemma/` and `results/gemma/`).
 - Raw results are in `results/`. Experiment servers were started by a throwaway script (`.work/run_exp.sh`, not committed): start `llama-server`, wait for `/health`, run the bench, kill the server, all in one tool call.
 - `llama-lookup` and `llama-cli` were built with `cmake --build .work/llama.cpp-b6000/build --target llama-lookup llama-cli`; `scripts/setup_llama_cpp.sh` only builds `llama-server` and `llama-bench`.
+- `lfqlm-bench` reports `cached_tokens` as `usage.prompt_tokens - timings.prompt_n` because llama-server b6000 does not send `timings.cache_n`.
 - Needle script prompt lengths are nominal; true length is about 0.75x.
 
 ## Next steps
 1. Ask the user for a GPU for Batch A (`docs/GPU_BATCH_A.md`, ready): one NVIDIA GPU with at least 24 GB VRAM. Verify the vLLM flags with `vllm serve --help` first (not checked here).
-2. Open CPU items: Gemma tokenizer token counts for E1 (official tokenizer is gated; use an ungated mirror and say so), E5 and E6 on Gemma, prompt-lookup on real agent traces and with a draft model (`llama-server -md`), a larger eval set and a prompt that states the default button (E3 JSON failures were mostly a missing `button`).
+2. Open CPU items: E5 and E6 on Gemma, prompt-lookup on real agent traces and with a draft model (`llama-server -md`), a larger eval set and a prompt that states the default button (E3 JSON failures were mostly a missing `button`).
 3. After Batch A: plan Batch B (E9 LoRA fine-tune to emit the line format, then re-run `lfqlm-bench eval`).

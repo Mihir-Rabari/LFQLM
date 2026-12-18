@@ -170,7 +170,7 @@ Line and verbose JSON actions parsed in 10 of 10 runs for both quants, 6 and 17 
 
 Draft acceptance (reported by the tool): copy 90.6% at draft-max 8 and 66.2% at 16; free 0% at both. As a second baseline, `llama-cli` with the copy prompt decoded at 9.53 tok/s (`results/exp-e4-1-llama-cli-baseline.txt`).
 - Raw results file: `results/exp-e4-1-lookup.json` (parsed from the tool's stderr), `results/exp-e4-1-llama-cli-baseline.txt`.
-- Observations: when the output copies prompt text, prompt lookup gave 2.4x (draft-max 8) and 2.3x (draft-max 16) over the draft-max 1 baseline, which matches the plain decode speed of the server (11.5 tok/s). On free text there was no gain and a loss of up to 2% (within run-to-run spread). The tool prints the draft candidates on stdout, so the generated text was not compared with the baseline. Greedy verification should give the same output, but that was not checked here. The `n_drafted` counter of the draft-max 1 runs (74) looks odd for a baseline and was not investigated; the decode speed matches plain decoding. Only a log-copy task was tried, not a real agent trace.
+- Observations: when the output copies prompt text, prompt lookup gave 2.4x (draft-max 8) and 2.3x (draft-max 16) over the draft-max 1 baseline, which matches the plain decode speed of the server (11.5 tok/s). On free text there was no gain and a loss of up to 2% (within run-to-run spread). The generated text was not compared in this entry; see EXP-E4-2 (identical). The `n_drafted` counter of the draft-max 1 runs (74) looks odd for a baseline and was not investigated; the decode speed matches plain decoding. Only a log-copy task was tried, not a real agent trace.
 - Conclusion / next step: promising only for outputs that copy from the prompt (quoting page text, repeating ids and urls). For short action lines the gain is bounded by the few tokens produced. Not available in `llama-server` b6000.
 
 ### EXP-E5-1: prefix cache, TTFT per turn on a 20-turn trace (Qwen3-4B Q4_K_M)
@@ -186,7 +186,7 @@ Draft acceptance (reported by the tool): copy 90.6% at draft-max 8 and 66.2% at 
 
 Mean TTFT ratio cold / warm: 25.6x. Turn 1: 13778 ms warm pass vs 13637 ms cold pass (both process all 995 tokens). The server log shows the warm pass evaluated 29 to 44 new prompt tokens per turn (mean 35.9) and the cold pass the whole prompt (1029 to 1770 tokens, about 72 tokens/s on this CPU).
 - Raw results files: `results/exp-e5-1-trace.json` (per turn numbers), `results/exp-e5-1-server-prompt-eval.txt` (server log lines).
-- Observations: cold TTFT grows with prompt length at the CPU prefill rate, warm TTFT stays under 1 s. The cache hit count is not in the stream for llama-server b6000, so `cached_tokens` is null in the JSON; the evidence is the server log. One run, one trace. The warm TTFT includes prefill of about 36 new tokens plus the first decode step.
+- Observations: cold TTFT grows with prompt length at the CPU prefill rate, warm TTFT stays under 1 s. `cached_tokens` is null in this run's JSON because the client read `timings.cache_n`, which b6000 does not send; the evidence here is the server log. EXP-E5-2 re-runs it with the cache hit count in the response. One run, one trace. The warm TTFT includes prefill of about 36 new tokens plus the first decode step.
 - Conclusion / next step: the hypothesis holds strongly on CPU. Keeping the prefix byte-stable is the main lever for multi-turn agents. The GPU part (vLLM prefix caching) is in Batch A.
 
 ### EXP-E7-0: needle-in-a-haystack dry run on CPU (script check, not the E7 measurement)
@@ -214,5 +214,60 @@ Mean TTFT ratio cold / warm: 25.6x. Turn 1: 13778 ms warm pass vs 13637 ms cold 
 | Eval parse rate, line / compact / verbose | 85% / 77.5% / 95% | 97.5% / 75% / 87.5% |
 
 - Raw results files: `results/gemma/exp-e11-1-*.json`.
-- Observations: raw decode speed is equal to Qwen on this CPU. Line format accuracy is lower on Gemma (77.5%): many outputs drop the button (`click 13`), plus `click 1 contextmenu`, one wrong id and `navigate 44` for a click task. Gemma was best on verbose JSON. Single runs, n=40, so the ranking between formats is weak evidence. Gemma tokenizer token counts (E1) were not run because the official tokenizer is gated.
-- Conclusion / next step: the line format advantage in accuracy is not model independent. The Gemma tokenizer counts are open.
+- Observations: raw decode speed is equal to Qwen on this CPU. Line format accuracy is lower on Gemma (77.5%): many outputs drop the button (`click 13`), plus `click 1 contextmenu`, one wrong id and `navigate 44` for a click task. Gemma was best on verbose JSON. Single runs, n=40, so the ranking between formats is weak evidence. Gemma tokenizer counts are in EXP-E1-2.
+- Conclusion / next step: the line format advantage in accuracy is not model independent. 
+
+## Follow-up batch (E4 output check, E5 cache counts, E11 tokenizer counts, E7 CPU run)
+
+Same hardware and software as the CPU batch above (8 vCPUs, llama.cpp b6000 CPU build, `-t 8 -np 1`, Qwen3-4B-Instruct-2507 Q4_K_M, temperature 0). Dates are the sandbox clock.
+
+### EXP-E4-2: does prompt lookup change the output text? (llama-lookup, Qwen3-4B Q4_K_M)
+- Roadmap ID: E4 (correctness check for EXP-E4-1).
+- Method: stdout of the 20 runs in EXP-E4-1 (`traces/lookup-copy.txt` and `traces/lookup-free.txt`, `-n 160`, draft-max 1, 8, 16, 2 runs each), with the tool's ` - draft candidate: token=N` debug lines removed, compared with the draft-max 1 run. Plus a new pair of runs on the copy prompt with `-n 400` so the model ended on its own: draft-max 1 and 8, `--temp 0 --top-k 1 --seed 1`.
+- Metrics:
+  - free prompt: all 5 other runs are byte-identical to draft-max 1 (816 characters).
+  - copy prompt, `-n 160`: the draft-max 1 text is a strict prefix of every draft-max 8 and 16 text. The longer outputs only continue past the 160 token limit, because `llama-lookup` accepts a whole draft batch and can overshoot `-n` (draft-max 8 decoded 166 tokens, draft-max 1 stopped at 160). The text up to the limit is the same.
+  - copy prompt, `-n 400`, natural end: both runs decoded 179 tokens and the texts are byte-identical (3517 characters, same sha256). Decode speed 11.62 tok/s (draft-max 1) vs 27.25 tok/s (draft-max 8), 2.35x; acceptance 88.5% at draft-max 8.
+- Raw results file: `results/exp-e4-2-output-equality.json` (character counts, equality flags, sha256 of the full-length texts).
+- Observations: at temperature 0 the prompt-lookup output equals the baseline output on both prompts, so the 2.4x of EXP-E4-1 is a speed-up at equal output on this log-copy task. The `n_drafted` oddity for draft-max 1 in EXP-E4-1 was not investigated. One prompt for copy and one for free text, one model.
+- Conclusion / next step: the speed claim holds for exact-copy outputs. Not tested on real agent traces.
+
+### EXP-E5-2: prefix cache with measured cache hits (20-turn trace, Qwen3-4B Q4_K_M)
+- Roadmap ID: E5 (CPU part), repeat of EXP-E5-1 with cache hit counts.
+- Git commit of the bench code: d19b436.
+- Finding: llama-server b6000 does not send `timings.cache_n`. Its streamed final chunk (with `stream_options.include_usage`) carries `usage.prompt_tokens` (whole prompt) and `timings.prompt_n` (prompt tokens it evaluated). The bench now reports `cached_tokens = prompt_tokens - timings.prompt_n` (and uses `cache_n` if a newer server sends it). Check with a manual request pair: first request `prompt_n` 56 of 56, an identical second request `prompt_n` 1 of 56 (the last token is always re-evaluated). Non-streaming responses carry the same `usage` and `timings` fields.
+- Command: `lfqlm-bench trace --url http://127.0.0.1:8181 --trace traces/browser-20turn.json --max-tokens 16 --output json`, `-c 4096`.
+- Metrics (turns 2 to 20, n=19):
+  - warm pass: `cached_tokens` 1000 to 1736, prompt 1029 to 1770; new (uncached) tokens per turn 29 to 44, mean 35.9; 97.4% of prompt tokens served from the cache. Turn 1: 0 cached of 995.
+  - cold pass (`cache_prompt: false`): `cached_tokens` 0 on all 20 turns.
+  - TTFT mean ms: warm 809 (p50 888, p95 938, min 496, max 952), cold 20034 (p50 19849, p95 26033, min 13972, max 26283), ratio 24.8x. EXP-E5-1 gave 785 and 20084 (25.6x), so the two runs agree.
+- Raw results file: `results/exp-e5-2-trace.json`.
+- Observations: the per-turn new-token counts now come from the API response and match what the server log showed in EXP-E5-1 (29 to 44). Warm TTFT includes about 36 tokens of prefill plus the first decode step. One run, one trace.
+- Conclusion / next step: cache hits are now measured, not inferred from the log. Not run on Gemma.
+
+### EXP-E1-2: action token counts on the Gemma 3 tokenizer (same 55-action corpus as EXP-E1-1)
+- Roadmap ID: E1 / E11.
+- Tokenizer: `unsloth/gemma-3-4b-it` `tokenizer.json` (repo revision bf46152c47f5dd20b896357cb51abc4c03b8ee8c, file sha256 4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795, not gated). It is an ungated mirror, not the official `google/gemma-3-4b-it` repo (gated).
+- Check against the model: all 165 texts (55 actions x 3 formats) were also tokenized by `llama-server /tokenize` on the Gemma 3 4B Q4_K_M GGUF (`add_special: false`). The token count matched the HF tokenizer on all 165. The BOS token is not counted (the script now passes `add_special_tokens=False`; the Qwen corpus result is unchanged by this).
+- Command: `.work/venv/bin/python scripts/count_action_tokens.py .work/gemma_tokenizer.json --corpus results/gemma/exp-e1-2-corpus-gemma.json`
+- Metrics (tokens per action; Qwen from EXP-E1-1 in brackets):
+
+| Format | mean | p95 | max | mean vs verbose JSON |
+|---|---|---|---|---|
+| verbose JSON | 17.58 (17.07) | 25.9 (25.6) | 34 (31) | 1.00x |
+| compact JSON | 15.58 (15.07) | 23.9 (23.6) | 32 (29) | 0.886x (0.88x) |
+| line | 7.24 (6.71) | 16.3 (15.6) | 25 (22) | 0.412x (0.39x) |
+
+By verb on Gemma, mean tokens verbose / compact / line: click 15.93 / 13.93 / 4.93, type 19.73 / 17.73 / 8.80, navigate 23.20 / 21.20 / 14.20, scroll 15.12 / 13.12 / 4.12, key 11.29 / 9.29 / 2.43.
+- Raw results file: `results/gemma/exp-e1-2-corpus-gemma.json`.
+- Observations: the line format needs 58.8% fewer tokens than verbose JSON on Gemma, against 60.7% on Qwen. Gemma uses about 0.5 more tokens per action in every format (0.51 verbose, 0.51 compact, 0.53 line), and navigate urls cost 2.6 tokens more. The hypothesis (more than 50% fewer) holds on both tokenizers. Same hand-written corpus, not real traces.
+- Conclusion / next step: format choice does not depend on which of the two tokenizers is used.
+
+### EXP-E7-2: needle-in-a-haystack on CPU, f16 against q8_0 KV (limited, NOT the E7 measurement)
+- Roadmap ID: E7 (CPU-sized part only). The planned test is 9K to 32K true tokens, 3 depths, on the GPU (`docs/GPU_BATCH_A.md`); that has not been run.
+- Setup: `-c 8192`. Variant f16: default KV. Variant q8_0: `-fa -ctk q8_0 -ctv q8_0`. KV buffer printed by the server: 1152 MiB (f16) and 612 MiB (q8_0), 0.53x.
+- Command: `python3 scripts/needle.py --url http://127.0.0.1:8181 --lengths 2048,8192 --depths 0.1,0.5,0.9 --timeout 1200 --out results/exp-e7-2-needle-cpu-<f16|q8>.json`
+- Metrics: both variants passed 6 of 6 (same needles, true prompt lengths 1521 to 1531 and 5879 to 5896 tokens, depths 0.1, 0.5, 0.9). Request time: f16 22.7 s (about 1.5K tokens) and 127.9 to 130.5 s (about 5.9K); q8_0 33.7 to 34.0 s and 384 to 389 s, so q8_0 KV with `-fa` made CPU prefill 1.5x slower at 1.5K and 3.0x slower at 5.9K tokens.
+- Raw results files: `results/exp-e7-2-needle-cpu-f16.json`, `results/exp-e7-2-needle-cpu-q8.json`.
+- Observations and limits: 18 requests in total across both variants, one needle type (a short passcode) and one run per cell. Contexts are at most 5.9K true tokens, far below the 32K to 64K that motivates E7. A 100% pass rate at this length gives little power to see a quality loss from KV quantisation. The CPU slow-down comes from the CPU flash-attention path with a quantised cache and says nothing about GPU speed. No accuracy eval (E3) was run with quantised KV.
+- Conclusion / next step: q8_0 KV halves KV memory and did not break retrieval at 5.9K tokens on CPU. The real E7 (long context, speed, accuracy) stays in GPU Batch A.
