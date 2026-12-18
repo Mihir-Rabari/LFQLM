@@ -1,0 +1,23 @@
+# GBNF grammar for the line action format (crates/lfqlm-actions, Action::from_line).
+# One action per output, no trailing newline. llama.cpp: --grammar-file or the
+# request field "grammar" (lfqlm-bench: --grammar-file).
+#
+# Stricter than the codec in two places, on purpose: button and direction are
+# limited to the values the eval prompt lists (the codec accepts any word), and
+# numbers are limited to 9 digits (the codec accepts up to u32 max).
+root      ::= click | type | navigate | scroll | key
+click     ::= "click " num " " button
+type      ::= "type " num " " text
+navigate  ::= "navigate " text1
+scroll    ::= "scroll " direction " " num
+key       ::= "key " word
+button    ::= "left" | "right" | "middle"
+direction ::= "up" | "down" | "left" | "right"
+num       ::= "0" | [1-9] [0-9]{0,8}
+# single word: printable, no space or control characters
+word      ::= [^\x00-\x20\x7f]+
+# free text: any character except newline, carriage return and a bare backslash;
+# a backslash must start the escapes \\ \n \r (see escape() in lfqlm-actions)
+tchar     ::= [^\x00-\x1f\x7f\\] | "\\" [\\nr]
+text      ::= tchar*
+text1     ::= tchar+

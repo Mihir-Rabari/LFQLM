@@ -5,6 +5,7 @@ use lfqlm_bench::client::{run_once, RequestConfig};
 use lfqlm_bench::metrics::summarize;
 use lfqlm_bench::mock::{self, MockConfig};
 use lfqlm_bench::report::{to_markdown, Report};
+use lfqlm_bench::{eval, trace};
 use std::time::Duration;
 
 #[derive(Parser)]
@@ -67,7 +68,42 @@ enum Cmd {
         action_format: Option<ActionFmt>,
         #[arg(long, default_value_t = 120)]
         timeout_s: u64,
+        /// GBNF grammar file, sent as the llama.cpp `grammar` request field.
+        #[arg(long)]
+        grammar_file: Option<String>,
         #[arg(long, value_enum, default_value_t = Out::Markdown)]
+        output: Out,
+    },
+    /// Replay a multi-turn trace twice (prompt cache on, then off) and report TTFT per turn.
+    Trace {
+        #[arg(long, default_value = "http://127.0.0.1:8080")]
+        url: String,
+        /// Trace JSON file: {"system": "...", "turns": ["...", ...]}.
+        #[arg(long)]
+        trace: String,
+        #[arg(long, default_value_t = 16)]
+        max_tokens: u32,
+        #[arg(long, default_value_t = 300)]
+        timeout_s: u64,
+        #[arg(long, value_enum, default_value_t = Out::Markdown)]
+        output: Out,
+    },
+    /// Score action accuracy on a JSONL eval set with few-shot prompts (exact match).
+    Eval {
+        #[arg(long, default_value = "http://127.0.0.1:8080")]
+        url: String,
+        #[arg(long, default_value = "eval/actions.jsonl")]
+        eval_file: String,
+        #[arg(long, value_enum)]
+        action_format: ActionFmt,
+        #[arg(long, default_value_t = 64)]
+        max_tokens: u32,
+        /// GBNF grammar file (llama.cpp `grammar` field).
+        #[arg(long)]
+        grammar_file: Option<String>,
+        #[arg(long, default_value_t = 120)]
+        timeout_s: u64,
+        #[arg(long, value_enum, default_value_t = Out::Json)]
         output: Out,
     },
     /// Compare byte size and parse speed of verbose JSON, compact JSON and line formats.
@@ -99,6 +135,15 @@ fn action_prompt(f: Format) -> String {
     )
 }
 
+fn die(msg: &str) -> ! {
+    eprintln!("error: {msg}");
+    std::process::exit(2)
+}
+
+fn read_or_exit(path: &str) -> String {
+    std::fs::read_to_string(path).unwrap_or_else(|e| die(&format!("cannot read {path}: {e}")))
+}
+
 fn main() {
     let cli = Cli::parse();
     match cli.cmd {
@@ -112,18 +157,18 @@ fn main() {
             warmup,
             action_format,
             timeout_s,
+            grammar_file,
             output,
         } => {
             let fmt: Option<Format> = action_format.map(Into::into);
             let prompt = fmt.map(action_prompt).unwrap_or(prompt);
             let cfg = RequestConfig {
-                base_url: url.clone(),
                 model: model.clone(),
-                prompt: prompt.clone(),
-                max_tokens,
                 temperature,
                 action_format: fmt,
                 timeout: Duration::from_secs(timeout_s),
+                grammar: grammar_file.map(|p| read_or_exit(&p)),
+                ..RequestConfig::new(&url, &prompt, max_tokens)
             };
             for _ in 0..warmup {
                 if let Err(e) = run_once(&cfg) {
@@ -163,6 +208,68 @@ fn main() {
                 ),
             }
             if ok.is_empty() {
+                std::process::exit(1);
+            }
+        }
+        Cmd::Trace {
+            url,
+            trace: path,
+            max_tokens,
+            timeout_s,
+            output,
+        } => {
+            let tr = trace::parse_trace(&read_or_exit(&path)).unwrap_or_else(|e| die(&e));
+            let base = RequestConfig {
+                timeout: Duration::from_secs(timeout_s),
+                ..RequestConfig::new(&url, "", max_tokens)
+            };
+            let (warm, replies) =
+                trace::run_pass(&base, &tr, true, None).unwrap_or_else(|e| die(&e));
+            let (cold, _) =
+                trace::run_pass(&base, &tr, false, Some(&replies)).unwrap_or_else(|e| die(&e));
+            let report = trace::make_report(&url, max_tokens, warm, cold);
+            match output {
+                Out::Markdown => print!("{}", trace::to_markdown(&report)),
+                Out::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&report).expect("serialize")
+                ),
+            }
+        }
+        Cmd::Eval {
+            url,
+            eval_file,
+            action_format,
+            max_tokens,
+            grammar_file,
+            timeout_s,
+            output,
+        } => {
+            let tasks = eval::parse_tasks(&read_or_exit(&eval_file)).unwrap_or_else(|e| die(&e));
+            let base = RequestConfig {
+                timeout: Duration::from_secs(timeout_s),
+                grammar: grammar_file.map(|p| read_or_exit(&p)),
+                ..RequestConfig::new(&url, "", max_tokens)
+            };
+            let report = eval::run_eval(&base, action_format.into(), &tasks, true);
+            match output {
+                Out::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&report).expect("serialize")
+                ),
+                Out::Markdown => println!(
+                    "format {}, grammar {}: valid {:.1}%, exact {:.1}% over {} tasks ({} request errors), mean tokens {:.1}, mean latency {:.0} ms",
+                    report.format,
+                    report.grammar,
+                    report.valid_rate * 100.0,
+                    report.exact_rate * 100.0,
+                    report.tasks,
+                    report.request_errors,
+                    report.completion_tokens.as_ref().map_or(0.0, |s| s.mean),
+                    report.total_ms.as_ref().map_or(0.0, |s| s.mean),
+                ),
+            }
+            if report.results.is_empty() {
                 std::process::exit(1);
             }
         }

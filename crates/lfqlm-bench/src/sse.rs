@@ -51,6 +51,22 @@ pub fn parse_line(line: &str) -> Vec<Event> {
     out
 }
 
+/// Prompt-side numbers from a chunk: `(prompt_tokens, cached_tokens)`.
+/// `prompt_tokens` is the OpenAI `usage.prompt_tokens`; `cached_tokens` is
+/// llama.cpp's `timings.cache_n` (prompt tokens reused from the slot cache).
+pub fn parse_prompt_info(line: &str) -> (Option<u64>, Option<u64>) {
+    let Some(data) = line.trim_end_matches(['\r', '\n']).strip_prefix("data:") else {
+        return (None, None);
+    };
+    let Ok(v) = serde_json::from_str::<Value>(data.trim()) else {
+        return (None, None);
+    };
+    (
+        v.pointer("/usage/prompt_tokens").and_then(Value::as_u64),
+        v.pointer("/timings/cache_n").and_then(Value::as_u64),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -88,5 +104,15 @@ mod tests {
         assert_eq!(parse_line(role), vec![Event::Ignore]);
         let empty = r#"data: {"choices":[{"delta":{"content":""}}]}"#;
         assert_eq!(parse_line(empty), vec![Event::Ignore]);
+    }
+
+    #[test]
+    fn prompt_info() {
+        let l = r#"data: {"choices":[],"usage":{"completion_tokens":2,"prompt_tokens":90},"timings":{"cache_n":64,"prompt_n":26}}"#;
+        assert_eq!(parse_prompt_info(l), (Some(90), Some(64)));
+        assert_eq!(parse_prompt_info("data: [DONE]"), (None, None));
+        assert_eq!(parse_prompt_info(": x"), (None, None));
+        let no_timings = r#"data: {"usage":{"prompt_tokens":5}}"#;
+        assert_eq!(parse_prompt_info(no_timings), (Some(5), None));
     }
 }

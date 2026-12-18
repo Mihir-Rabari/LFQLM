@@ -5,13 +5,11 @@ use std::time::Duration;
 
 fn cfg(url: String, fmt: Option<Format>) -> RequestConfig {
     RequestConfig {
-        base_url: url,
         model: "m".into(),
-        prompt: "p".into(),
-        max_tokens: 16,
         temperature: 0.0,
         action_format: fmt,
         timeout: Duration::from_secs(10),
+        ..RequestConfig::new(&url, "p", 16)
     }
 }
 
@@ -109,4 +107,36 @@ fn usage_in_content_chunk_is_counted() {
     assert_eq!(out.text, "abc");
     assert_eq!(out.metrics.completion_tokens, 3);
     assert!(out.metrics.tokens_from_usage);
+}
+
+#[test]
+fn trace_replay_runs_both_passes_against_mock() {
+    use lfqlm_bench::trace::{make_report, parse_trace, run_pass};
+    let srv = spawn("127.0.0.1:0", MockConfig::default()).unwrap();
+    let tr = parse_trace(r#"{"system":"s","turns":["a","b","c"]}"#).unwrap();
+    let base = cfg(srv.base_url(), None);
+    let (warm, replies) = run_pass(&base, &tr, true, None).unwrap();
+    assert_eq!(warm.len(), 3);
+    assert_eq!(replies, vec!["click 42 left"; 3]);
+    let (cold, _) = run_pass(&base, &tr, false, Some(&replies)).unwrap();
+    assert_eq!(cold.len(), 3);
+    let r = make_report("mock", 16, warm, cold);
+    assert!(r.ttft_speedup_mean.is_some());
+}
+
+#[test]
+fn eval_runs_against_mock() {
+    use lfqlm_bench::eval::{parse_tasks, run_eval};
+    let srv = spawn("127.0.0.1:0", MockConfig::default()).unwrap();
+    // the mock always answers `click 42 left`
+    let tasks = parse_tasks(
+        "{\"page\":\"[42] button\",\"task\":\"t\",\"expected\":\"click 42 left\"}\n\
+         {\"page\":\"[1] button\",\"task\":\"u\",\"expected\":\"click 1 left\"}\n",
+    )
+    .unwrap();
+    let r = run_eval(&cfg(srv.base_url(), None), Format::Line, &tasks, false);
+    assert_eq!(r.tasks, 2);
+    assert_eq!(r.valid_rate, 1.0);
+    assert_eq!(r.exact_rate, 0.5);
+    assert_eq!(r.by_verb["click"], (1, 2));
 }

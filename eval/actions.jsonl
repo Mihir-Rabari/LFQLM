@@ -1,0 +1,40 @@
+{"page": "[1] link Home\n[2] link Pricing\n[3] button Sign in\n[4] input Search\n[5] button Search", "task": "Open the sign in form.", "expected": "click 3 left"}
+{"page": "[1] link Home\n[2] link Pricing\n[3] button Sign in\n[4] input Search\n[5] button Search", "task": "Go to the pricing page by clicking its link.", "expected": "click 2 left"}
+{"page": "[1] link Home\n[2] link Pricing\n[3] button Sign in\n[4] input Search\n[5] button Search", "task": "Type 'wireless mouse' into the search box.", "expected": "type 4 wireless mouse"}
+{"page": "[1] link Home\n[2] link Pricing\n[3] button Sign in\n[4] input Search\n[5] button Search", "task": "Open the Home link in a context menu.", "expected": "click 1 right"}
+{"page": "[1] link Home\n[2] link Pricing\n[3] button Sign in\n[4] input Search\n[5] button Search", "task": "Submit the search.", "expected": "click 5 left"}
+{"page": "[10] input Email\n[11] input Password\n[12] checkbox Remember me\n[13] button Log in\n[14] link Forgot password", "task": "Enter the email alice@example.com.", "expected": "type 10 alice@example.com"}
+{"page": "[10] input Email\n[11] input Password\n[12] checkbox Remember me\n[13] button Log in\n[14] link Forgot password", "task": "Enter the password hunter2.", "expected": "type 11 hunter2"}
+{"page": "[10] input Email\n[11] input Password\n[12] checkbox Remember me\n[13] button Log in\n[14] link Forgot password", "task": "Tick the remember me box.", "expected": "click 12 left"}
+{"page": "[10] input Email\n[11] input Password\n[12] checkbox Remember me\n[13] button Log in\n[14] link Forgot password", "task": "Press the log in button.", "expected": "click 13 left"}
+{"page": "[10] input Email\n[11] input Password\n[12] checkbox Remember me\n[13] button Log in\n[14] link Forgot password", "task": "I forgot my password, open the recovery link.", "expected": "click 14 left"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Add the item to the cart.", "expected": "click 21 left"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Open the reviews.", "expected": "click 24 left"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Open the product photo in a new tab with a middle click.", "expected": "click 23 middle"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Buy the item immediately.", "expected": "click 25 left"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Scroll down by 5 to read the description.", "expected": "scroll down 5"}
+{"page": "[21] button Add to cart\n[22] select Size\n[23] image Product photo\n[24] link Reviews\n[25] button Buy now", "task": "Scroll back up by 2.", "expected": "scroll up 2"}
+{"page": "[31] input Address bar\n[32] button Go\n[33] link News", "task": "Navigate to https://news.ycombinator.com.", "expected": "navigate https://news.ycombinator.com"}
+{"page": "[31] input Address bar\n[32] button Go\n[33] link News", "task": "Open the website https://www.wikipedia.org.", "expected": "navigate https://www.wikipedia.org"}
+{"page": "[31] input Address bar\n[32] button Go\n[33] link News", "task": "Go to https://example.com/docs/intro.", "expected": "navigate https://example.com/docs/intro"}
+{"page": "[31] input Address bar\n[32] button Go\n[33] link News", "task": "Open https://github.com/ggml-org/llama.cpp.", "expected": "navigate https://github.com/ggml-org/llama.cpp"}
+{"page": "[31] input Address bar\n[32] button Go\n[33] link News", "task": "Click the News link.", "expected": "click 33 left"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Write 'see you at noon' in the message box.", "expected": "type 41 see you at noon"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Send the message.", "expected": "click 42 left"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Write 'thanks a lot' in the message box.", "expected": "type 41 thanks a lot"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Go back to the inbox.", "expected": "click 44 left"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Press the Escape key to close the dialog.", "expected": "key Escape"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Press Enter.", "expected": "key Enter"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Press the Tab key to move focus.", "expected": "key Tab"}
+{"page": "[41] textarea Message\n[42] button Send\n[43] button Attach file\n[44] link Inbox", "task": "Press the Backspace key.", "expected": "key Backspace"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Go to the next page of results.", "expected": "click 52 left"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Go to the previous page of results.", "expected": "click 53 left"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Scroll down 10 to see more rows.", "expected": "scroll down 10"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Scroll right by 4 to see more columns.", "expected": "scroll right 4"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Export the results as CSV.", "expected": "click 54 left"}
+{"page": "[51] table Results\n[52] button Next page\n[53] button Previous page\n[54] link Export CSV", "task": "Scroll left by 1.", "expected": "scroll left 1"}
+{"page": "[61] input First name\n[62] input Last name\n[63] input City\n[64] button Submit", "task": "Fill the first name with Maria.", "expected": "type 61 Maria"}
+{"page": "[61] input First name\n[62] input Last name\n[63] input City\n[64] button Submit", "task": "Fill the last name with Garcia.", "expected": "type 62 Garcia"}
+{"page": "[61] input First name\n[62] input Last name\n[63] input City\n[64] button Submit", "task": "Fill the city with Berlin.", "expected": "type 63 Berlin"}
+{"page": "[61] input First name\n[62] input Last name\n[63] input City\n[64] button Submit", "task": "Submit the form.", "expected": "click 64 left"}
+{"page": "[61] input First name\n[62] input Last name\n[63] input City\n[64] button Submit", "task": "Press the Page Down key.", "expected": "key PageDown"}
