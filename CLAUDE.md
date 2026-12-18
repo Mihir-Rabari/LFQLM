@@ -10,7 +10,7 @@ LFQLM: Lightning Fast Qwen Live Model. Make ~4B models (Qwen3-4B-Instruct-2507 p
 4. `.agents/tasks/` for task and feature state (FEAT-001 research docs done, FEAT-002 Rust bench workspace done, `task-cpu-experiments` FEAT-001 to FEAT-008 CPU experiments done).
 
 ## Layout
-See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/` (`lfqlm-actions` codecs, `lfqlm-bench` CLI). GPU batch commands in `docs/GPU_BATCH_A.md`.
+See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/` (`lfqlm-actions` codecs, `lfqlm-bench` CLI). GPU batch commands in `docs/GPU_BATCH_A.md`, Colab notebook and runner in `colab/` (`python3 colab/make_notebook.py` regenerates the notebook; `python3 colab/run_batch_a.py --plan-only --gpu T4` and `--dry-run` work on CPU).
 
 ## Commands
 - Token counts: create a venv, `pip install "tokenizers<0.30"` (note: the newest `tokenizers` release on PyPI may not be the Hugging Face API), download the tokenizer JSON from the model repo, run `python3 scripts/count_action_tokens.py <tokenizer.json> [--corpus [out.json]]`. The venv used so far is `.work/venv`.
@@ -36,6 +36,6 @@ See `README.md`. Docs in `docs/`, scripts in `scripts/`, Rust crates in `crates/
 - Needle script prompt lengths are nominal; true length is about 0.75x.
 
 ## Next steps
-1. Ask the user for a GPU for Batch A (`docs/GPU_BATCH_A.md`, ready): one NVIDIA GPU with at least 24 GB VRAM. Verify the vLLM flags with `vllm serve --help` first (not checked here).
+1. Batch A on GPU (`docs/GPU_BATCH_A.md`): the user plans Google Colab. The agent cannot operate Colab; the user opens `colab/lfqlm_gpu_batch_a.ipynb` (needs the commits pushed to GitHub) and sends back the results zip or a pushed `colab-results-*` branch. Log results in `docs/EXPERIMENT_LOG.md` only when they arrive. Unverified flags are listed in the doc.
 2. Open CPU items: prompt lookup on logs of a real agent and with a draft model (`llama-server -md`, small same-tokenizer Qwen3 GGUF), a prompt that states the default button (all JSON failures in EXP-E3-2 are a missing `button`), E3 on Gemma with the 185-task set. Done: E5 and E6 on Gemma, larger eval set (`eval/actions-large.jsonl`).
 3. After Batch A: plan Batch B (E9 LoRA fine-tune to emit the line format, then re-run `lfqlm-bench eval`).

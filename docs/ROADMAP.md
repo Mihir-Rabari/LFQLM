@@ -37,7 +37,7 @@ Measured on the sandbox CPU, see `EXPERIMENT_LOG.md`: E1 (EXP-E1-1 Qwen, EXP-E1-
 
 ## Suggested GPU batches
 
-- **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download. Command list: `GPU_BATCH_A.md`.
+- **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download. Command list and Colab path (notebook in `colab/`, plan per GPU from T4 to H100): `GPU_BATCH_A.md`.
 - **Batch B**: E9 fine-tune (needs traces from earlier phases) then re-run E3.
 - **Batch C**: E8 / E13 speculation with the fine-tuned model.
 

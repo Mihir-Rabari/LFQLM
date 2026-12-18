@@ -365,3 +365,6 @@ Draft acceptance (n_accept / n_drafted) at draft-max 8 / 16: web-answer 196/427 
 - Output check on the copy prompt against draft-max 0: identical at draft-max 1; at draft-max 8 and 16 identical up to the `-n 160` limit and different only in the 2 to 8 characters that the final draft batch adds beyond it.
 - Raw results file: `results/exp-e4-3-copy-draft0.json`.
 - Conclusion: explained. The 74 drafted tokens are real drafts (one per step with a 97% hit rate), not a counter bug. The "baseline" in EXP-E4-1 was a 1-token speculation run that happened to equal the server's decode speed (11.5 tok/s). The server figure itself differs between sessions (here 9.8 for a 1.5K-token context, 9.0 to 10.4 on the agent prompts), so speed-ups are only valid within one run set.
+
+### Note: Colab path for GPU Batch A prepared (not measured)
+- A Colab notebook and runner were added under `colab/` (see `docs/GPU_BATCH_A.md`). They were dry-run on CPU against the mock server only. Nothing here is a GPU measurement.

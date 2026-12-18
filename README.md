@@ -9,7 +9,7 @@ Goal: make ~4B open models (primary: Qwen3-4B-Instruct-2507, Apache-2.0; seconda
 - Research and licence notes: done (FEAT-001), see `docs/`.
 - Rust workspace with action codecs (`lfqlm-actions`) and a benchmark CLI (`lfqlm-bench`: `run`, `trace`, `eval`, `actions`, `mock`): done (FEAT-002; trace, eval and grammar option added in task-cpu-experiments).
 - CPU experiments measured with llama.cpp on Qwen3-4B (Q4_K_M and Q8_0) and Gemma 3 4B: E1 (both tokenizers), E2, E3, E4, E5, E6, E11 (speed, accuracy, tokens), plus a limited E7 CPU run. Numbers and caveats are in `docs/EXPERIMENT_LOG.md`; no number is claimed anywhere without an entry there.
-- GPU Batch A is prepared and ready (`docs/GPU_BATCH_A.md`): needs one NVIDIA GPU with at least 24 GB VRAM. No GPU experiments have been run.
+- GPU Batch A is prepared (`docs/GPU_BATCH_A.md`). Two paths: a Google Colab notebook (`colab/lfqlm_gpu_batch_a.ipynb`, T4 free tier up to H100, run plan chosen per GPU) or a manual 24 GB GPU. The Colab path was only tested on CPU against the mock server. No GPU experiments have been run.
 
 ## Layout
 
@@ -29,7 +29,8 @@ grammars/line.gbnf                GBNF grammar for the line action format
 crates/lfqlm-actions              Action type, verbose JSON, compact JSON and line codecs
 crates/lfqlm-bench                CLI: run (HTTP benchmark), trace (cache replay), eval (action accuracy), actions (codec bench), mock (fake server)
 scripts/setup_llama_cpp.sh etc.   build llama.cpp, download GGUF, start server (weights are gitignored)
-docs/GPU_BATCH_A.md               prepared GPU command list (ready, not run)
+docs/GPU_BATCH_A.md               prepared GPU command list and Colab steps (ready, not run)
+colab/                            Colab notebook, runner, setup and optional push scripts
 ```
 
 ## Key findings so far (all measured on CPU, see the log for caveats)
