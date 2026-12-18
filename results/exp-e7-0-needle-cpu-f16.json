@@ -1,0 +1,59 @@
+{
+ "pass_rate": 1.0,
+ "runs": [
+  {
+   "target_tokens": 1024,
+   "depth": 0.1,
+   "prompt_tokens": 788,
+   "expected": "3201-SAGE",
+   "answer": "3201-SAGE",
+   "pass": true,
+   "seconds": 11.2
+  },
+  {
+   "target_tokens": 1024,
+   "depth": 0.5,
+   "prompt_tokens": 775,
+   "expected": "2070-KELP",
+   "answer": "2070-KELP",
+   "pass": true,
+   "seconds": 11.2
+  },
+  {
+   "target_tokens": 1024,
+   "depth": 0.9,
+   "prompt_tokens": 774,
+   "expected": "5383-KELP",
+   "answer": "5383-KELP",
+   "pass": true,
+   "seconds": 11.1
+  },
+  {
+   "target_tokens": 3072,
+   "depth": 0.1,
+   "prompt_tokens": 2268,
+   "expected": "4209-REED",
+   "answer": "4209-REED",
+   "pass": true,
+   "seconds": 37.1
+  },
+  {
+   "target_tokens": 3072,
+   "depth": 0.5,
+   "prompt_tokens": 2254,
+   "expected": "7411-MOSS",
+   "answer": "7411-MOSS",
+   "pass": true,
+   "seconds": 36.5
+  },
+  {
+   "target_tokens": 3072,
+   "depth": 0.9,
+   "prompt_tokens": 2218,
+   "expected": "8836-KELP",
+   "answer": "8836-KELP",
+   "pass": true,
+   "seconds": 35.9
+  }
+ ]
+}
