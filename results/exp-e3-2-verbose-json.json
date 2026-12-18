@@ -1,0 +1,1907 @@
+{
+  "target": "http://127.0.0.1:8181",
+  "format": "verbose_json",
+  "grammar": false,
+  "tasks": 185,
+  "request_errors": 0,
+  "valid_rate": 0.7945945945945946,
+  "exact_rate": 0.7837837837837838,
+  "completion_tokens": {
+    "n": 185,
+    "mean": 17.10810810810811,
+    "min": 12.0,
+    "p50": 17.0,
+    "p95": 26.799999999999983,
+    "max": 36.0
+  },
+  "total_ms": {
+    "n": 185,
+    "mean": 2292.3249022594605,
+    "min": 1347.442945,
+    "p50": 2267.782607,
+    "p95": 3186.2720015999976,
+    "max": 4398.62021
+  },
+  "ttft_ms": {
+    "n": 185,
+    "mean": 805.8174379675675,
+    "min": 99.998665,
+    "p50": 820.6518120000001,
+    "p95": 923.4534373999998,
+    "max": 1259.3954469999999
+  },
+  "by_verb": {
+    "click": [
+      63,
+      102
+    ],
+    "key": [
+      26,
+      27
+    ],
+    "navigate": [
+      12,
+      12
+    ],
+    "scroll": [
+      16,
+      16
+    ],
+    "type": [
+      28,
+      28
+    ]
+  },
+  "results": [
+    {
+      "task": "Right-click Manage booking.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":41,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":41,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 99.998665,
+      "total_ms": 1538.232105
+    },
+    {
+      "task": "Take me to Sent.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":11,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":11}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 786.507745,
+      "total_ms": 1888.9216869999998
+    },
+    {
+      "task": "Check the box labelled Same billing address.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":623,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":623}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 837.548168,
+      "total_ms": 2087.981433
+    },
+    {
+      "task": "Scroll right 3 units.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":3}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":3}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 774.811203,
+      "total_ms": 2146.032745
+    },
+    {
+      "task": "Browse to https://docs.python.org/3/library/json.html.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://docs.python.org/3/library/json.html\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://docs.python.org/3/library/json.html\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 21,
+      "ttft_ms": 859.191139,
+      "total_ms": 2681.866598
+    },
+    {
+      "task": "Focus the Category selector.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":96,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":96}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 785.697449,
+      "total_ms": 1871.045845
+    },
+    {
+      "task": "Middle-click Next track.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":145,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":145,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 840.6091270000001,
+      "total_ms": 2381.722162
+    },
+    {
+      "task": "Take me to Blog.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":103,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":103}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 842.2695140000001,
+      "total_ms": 2024.4723040000001
+    },
+    {
+      "task": "Now press the left arrow key (ArrowLeft).",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowLeft\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowLeft\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 946.606657,
+      "total_ms": 2147.188294
+    },
+    {
+      "task": "Put 42 in Search mail.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":14,\"text\":\"42\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":14,\"text\":\"42\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 764.1717580000001,
+      "total_ms": 2360.148798
+    },
+    {
+      "task": "Follow the Blog link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":102,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":102}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 813.790509,
+      "total_ms": 1991.4629029999999
+    },
+    {
+      "task": "Fill in Search products with monthly report.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":258,\"text\":\"monthly report\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":258,\"text\":\"monthly report\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 839.686337,
+      "total_ms": 2584.7083890000004
+    },
+    {
+      "task": "Go to Courses.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":729,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":729}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 815.4630149999999,
+      "total_ms": 1989.282518
+    },
+    {
+      "task": "Enter 42 in the Volume field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":146,\"text\":\"42\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":146,\"text\":\"42\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 843.0511469999999,
+      "total_ms": 2486.233083
+    },
+    {
+      "task": "Move the page down by 1.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":1}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":1}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 819.166379,
+      "total_ms": 2172.972884
+    },
+    {
+      "task": "Open the Country dropdown.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":624,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":624}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 821.462476,
+      "total_ms": 2006.2257140000002
+    },
+    {
+      "task": "Open the context menu for Wishlist.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":314,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":314,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 867.658702,
+      "total_ms": 2378.985446
+    },
+    {
+      "task": "Press Find flights.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":38,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":38,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 786.459364,
+      "total_ms": 2245.816133
+    },
+    {
+      "task": "Right-click Save draft.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":98,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":98,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 789.740674,
+      "total_ms": 2232.9534510000003
+    },
+    {
+      "task": "Open the context menu for Wishlist.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":315,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":315,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 824.368714,
+      "total_ms": 2363.474127
+    },
+    {
+      "task": "Enter release notes in the Username field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":207,\"text\":\"release notes\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":207,\"text\":\"release notes\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 872.280475,
+      "total_ms": 2594.080149
+    },
+    {
+      "task": "Fill in Comment with SW1A 1AA.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":58,\"text\":\"SW1A 1AA\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":58,\"text\":\"SW1A 1AA\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 22,
+      "ttft_ms": 802.135974,
+      "total_ms": 2708.5821189999997
+    },
+    {
+      "task": "Hit the Previous button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":69,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":69,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 820.529589,
+      "total_ms": 2293.7427970000003
+    },
+    {
+      "task": "Hit the Download PDF button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":67,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":67,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 231.65444399999998,
+      "total_ms": 1660.606319
+    },
+    {
+      "task": "Go to Certificates.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":730,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":730}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 829.0825090000001,
+      "total_ms": 2101.372242
+    },
+    {
+      "task": "I want to use Find flights.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":39,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":39,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 832.47025,
+      "total_ms": 2275.76562
+    },
+    {
+      "task": "Open Dark mode in a new tab with the middle button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":109,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":109,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 868.343175,
+      "total_ms": 2418.720638
+    },
+    {
+      "task": "Visit https://www.rust-lang.org/.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.rust-lang.org/\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.rust-lang.org/\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 364.89440099999996,
+      "total_ms": 2003.955232
+    },
+    {
+      "task": "Go to Report.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":64,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":64}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 802.010795,
+      "total_ms": 1888.059396
+    },
+    {
+      "task": "Follow the Privacy policy link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":18,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":18}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 765.214341,
+      "total_ms": 1912.0495850000002
+    },
+    {
+      "task": "Press F5 to refresh.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"F5\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"F5\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 830.855371,
+      "total_ms": 1912.1819209999999
+    },
+    {
+      "task": "Go to Orders.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":312,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":312}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 747.887547,
+      "total_ms": 1937.554155
+    },
+    {
+      "task": "Go right 1 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":1}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":1}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 826.438927,
+      "total_ms": 2221.896939
+    },
+    {
+      "task": "Open the Docs page.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":101,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":101}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 802.286425,
+      "total_ms": 1975.3693230000001
+    },
+    {
+      "task": "Type 4111 1111 1111 1111 into Description.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":95,\"text\":\"4111 1111 1111 1111\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":95,\"text\":\"4111 1111 1111 1111\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 35,
+      "ttft_ms": 1163.715968,
+      "total_ms": 4367.588476
+    },
+    {
+      "task": "Put +1 555 0100 in Query.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":338,\"text\":\"+1 555 0100\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":338,\"text\":\"+1 555 0100\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 28,
+      "ttft_ms": 840.071988,
+      "total_ms": 3285.821081
+    },
+    {
+      "task": "Take me to Overview.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":870,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":870}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 835.0743349999999,
+      "total_ms": 2054.4456339999997
+    },
+    {
+      "task": "Press Enroll.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":734,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":734,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 813.39049,
+      "total_ms": 2475.852198
+    },
+    {
+      "task": "Open Compose in a new tab with the middle button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":11,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":11,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 823.516374,
+      "total_ms": 2267.782607
+    },
+    {
+      "task": "Set Volume to release notes.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":147,\"text\":\"release notes\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":147,\"text\":\"release notes\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 812.169806,
+      "total_ms": 2418.512011
+    },
+    {
+      "task": "Go to Settings.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":415,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":415}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 833.409772,
+      "total_ms": 2073.682269
+    },
+    {
+      "task": "Go up 12 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":12}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":12}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 839.8036639999999,
+      "total_ms": 2284.670153
+    },
+    {
+      "task": "Enter Acme Corp in the To field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":34,\"text\":\"Acme Corp\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":34,\"text\":\"Acme Corp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 861.625218,
+      "total_ms": 2550.41706
+    },
+    {
+      "task": "Now press Home.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Home\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Home\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 828.1678999999999,
+      "total_ms": 1829.961413
+    },
+    {
+      "task": "Go to Sale.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":255,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":255}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 758.666966,
+      "total_ms": 1931.797076
+    },
+    {
+      "task": "Open the Category dropdown.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":95,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":95}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 739.078553,
+      "total_ms": 1865.02715
+    },
+    {
+      "task": "Press the left arrow key (ArrowLeft).",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowLeft\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowLeft\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 862.93352,
+      "total_ms": 2041.542792
+    },
+    {
+      "task": "Open the Country dropdown.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":622,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":622}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 831.4733659999999,
+      "total_ms": 2124.9340939999997
+    },
+    {
+      "task": "Scroll up 15 units.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":15}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":15}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 814.539012,
+      "total_ms": 2260.176652
+    },
+    {
+      "task": "Take me to Inbox.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":7,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":7}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 12,
+      "ttft_ms": 783.492348,
+      "total_ms": 1791.963441
+    },
+    {
+      "task": "I want to use Go.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":339,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":339,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 850.135169,
+      "total_ms": 2418.841306
+    },
+    {
+      "task": "Right-click Pause.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":144,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":144,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 795.844917,
+      "total_ms": 2416.7100960000002
+    },
+    {
+      "task": "Then hit Backspace once.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 848.560435,
+      "total_ms": 1954.1574269999999
+    },
+    {
+      "task": "Type john.smith@mail.org into Display name.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":422,\"text\":\"john.smith@mail.org\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":422,\"text\":\"john.smith@mail.org\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 22,
+      "ttft_ms": 786.601596,
+      "total_ms": 2672.4436640000004
+    },
+    {
+      "task": "Click Request demo.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":509,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":509,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 781.518551,
+      "total_ms": 2375.1173240000003
+    },
+    {
+      "task": "Hit the Enter key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 820.6518120000001,
+      "total_ms": 1820.1234550000001
+    },
+    {
+      "task": "Now press ArrowUp.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowUp\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowUp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 240.66205399999998,
+      "total_ms": 1347.442945
+    },
+    {
+      "task": "Press Like.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":60,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":60,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 772.634711,
+      "total_ms": 2281.601455
+    },
+    {
+      "task": "I want to use Previous.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":73,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":73,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 787.368489,
+      "total_ms": 2224.2718489999997
+    },
+    {
+      "task": "Browse to https://huggingface.co/models?sort=trending.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://huggingface.co/models?sort=trending\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://huggingface.co/models?sort=trending\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 22,
+      "ttft_ms": 819.6739709999999,
+      "total_ms": 2813.9307320000003
+    },
+    {
+      "task": "Put Tokyo in Street.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":620,\"text\":\"Tokyo\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":620,\"text\":\"Tokyo\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 832.566982,
+      "total_ms": 2535.730416
+    },
+    {
+      "task": "Set Display name to Tokyo.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":421,\"text\":\"Tokyo\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":421,\"text\":\"Tokyo\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 845.8369730000001,
+      "total_ms": 2765.243849
+    },
+    {
+      "task": "Now press Tab to go to the next field.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 838.1025159999999,
+      "total_ms": 1832.20808
+    },
+    {
+      "task": "Now press F5 to refresh.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"F5\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"F5\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 812.938244,
+      "total_ms": 1905.2294029999998
+    },
+    {
+      "task": "Follow the Docs link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":101,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":101}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 841.2081380000001,
+      "total_ms": 2035.747922
+    },
+    {
+      "task": "Hit the Manage options button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":21,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":21,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 803.006416,
+      "total_ms": 2281.2358480000003
+    },
+    {
+      "task": "Put 4111 1111 1111 1111 in Description.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":94,\"text\":\"4111 1111 1111 1111\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":94,\"text\":\"4111 1111 1111 1111\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 35,
+      "ttft_ms": 1175.8358520000002,
+      "total_ms": 4235.216059
+    },
+    {
+      "task": "Press Place order.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":629,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":629,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 821.624029,
+      "total_ms": 2403.452357
+    },
+    {
+      "task": "Right-click Like.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":60,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":60,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 769.448299,
+      "total_ms": 2260.622508
+    },
+    {
+      "task": "Go up 8 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":8}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":8}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 823.297211,
+      "total_ms": 2192.531868
+    },
+    {
+      "task": "Load https://en.wikipedia.org/wiki/Llama in the browser.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://en.wikipedia.org/wiki/Llama\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://en.wikipedia.org/wiki/Llama\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 871.201703,
+      "total_ms": 2470.925999
+    },
+    {
+      "task": "Now press the PageUp key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageUp\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageUp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 747.757285,
+      "total_ms": 1830.88049
+    },
+    {
+      "task": "Hit Backspace once.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 828.6373609999999,
+      "total_ms": 1998.282533
+    },
+    {
+      "task": "Take the browser to https://mail.example.com/inbox.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://mail.example.com/inbox\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://mail.example.com/inbox\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 899.348963,
+      "total_ms": 2436.432055
+    },
+    {
+      "task": "Press ArrowUp.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowUp\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowUp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 854.0128380000001,
+      "total_ms": 1950.7348140000001
+    },
+    {
+      "task": "Fill in Company with 4111 1111 1111 1111.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":506,\"text\":\"4111 1111 1111 1111\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":506,\"text\":\"4111 1111 1111 1111\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 36,
+      "ttft_ms": 1228.274183,
+      "total_ms": 4398.62021
+    },
+    {
+      "task": "I want to use Next.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":68,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":68,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 809.855584,
+      "total_ms": 2333.2247329999996
+    },
+    {
+      "task": "Press Save draft.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":99,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":99,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 819.730276,
+      "total_ms": 2237.146757
+    },
+    {
+      "task": "Load https://example.org/a/b?x=1&y=2 in the browser.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://example.org/a/b?x=1&y=2\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://example.org/a/b?x=1&y=2\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 25,
+      "ttft_ms": 879.777249,
+      "total_ms": 3064.583668
+    },
+    {
+      "task": "Press the End key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"End\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"End\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 778.0052939999999,
+      "total_ms": 1800.589357
+    },
+    {
+      "task": "Fill in Search mail with +1 555 0100.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":13,\"text\":\"+1 555 0100\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":13,\"text\":\"+1 555 0100\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 27,
+      "ttft_ms": 824.028875,
+      "total_ms": 3259.923865
+    },
+    {
+      "task": "Open the context menu for Men.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":253,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":253,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 822.280359,
+      "total_ms": 2352.9505529999997
+    },
+    {
+      "task": "Open the Help center page.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":736,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":736}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 819.8501540000001,
+      "total_ms": 2045.937887
+    },
+    {
+      "task": "Load https://crates.io/crates/clap in the browser.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://crates.io/crates/clap\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://crates.io/crates/clap\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 20,
+      "ttft_ms": 819.588945,
+      "total_ms": 2542.540906
+    },
+    {
+      "task": "Open the context menu for Inbox.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":7,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":7,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 782.407697,
+      "total_ms": 2259.4412249999996
+    },
+    {
+      "task": "Go to Billing.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":417,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":417}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 825.755719,
+      "total_ms": 2023.3351879999998
+    },
+    {
+      "task": "Click Place order.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":625,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":625,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 808.474232,
+      "total_ms": 2319.214269
+    },
+    {
+      "task": "Navigate to https://store.example.net/p/1234#reviews.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://store.example.net/p/1234#reviews\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://store.example.net/p/1234#reviews\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 24,
+      "ttft_ms": 925.6187809999999,
+      "total_ms": 2995.99534
+    },
+    {
+      "task": "Go left 25 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":25}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":25}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 809.097687,
+      "total_ms": 2250.66232
+    },
+    {
+      "task": "Go right 2 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":2}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":2}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 914.7920630000001,
+      "total_ms": 2297.707254
+    },
+    {
+      "task": "Set Search docs to blue jeans.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":107,\"text\":\"blue jeans\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":107,\"text\":\"blue jeans\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 843.262543,
+      "total_ms": 2453.1894460000003
+    },
+    {
+      "task": "Open the News page.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":336,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":336}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 821.627522,
+      "total_ms": 2020.8653600000002
+    },
+    {
+      "task": "Set Phone to release notes.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":505,\"text\":\"release notes\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":505,\"text\":\"release notes\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 837.477157,
+      "total_ms": 2472.860762
+    },
+    {
+      "task": "Put +1 555 0100 in Query.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":338,\"text\":\"+1 555 0100\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":338,\"text\":\"+1 555 0100\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 28,
+      "ttft_ms": 879.451822,
+      "total_ms": 3429.5975580000004
+    },
+    {
+      "task": "Now press the right arrow key (ArrowRight).",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowRight\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowRight\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 804.680555,
+      "total_ms": 1881.077463
+    },
+    {
+      "task": "Click Continue.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":210,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":210,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 817.510654,
+      "total_ms": 2413.492749
+    },
+    {
+      "task": "Open the Playlist page.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":148,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":148}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 817.213817,
+      "total_ms": 1991.3353410000002
+    },
+    {
+      "task": "I want to use Post.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":59,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":59,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 792.41208,
+      "total_ms": 2308.332327
+    },
+    {
+      "task": "Press the ArrowDown key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowDown\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowDown\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 825.0876470000001,
+      "total_ms": 1940.4158
+    },
+    {
+      "task": "Focus the Quantity selector.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":316,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":316}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 803.215447,
+      "total_ms": 1974.2234870000002
+    },
+    {
+      "task": "Open the Images page.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":334,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":334}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 803.351504,
+      "total_ms": 2027.234146
+    },
+    {
+      "task": "Go down 5 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":5}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":5}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 830.2239529999999,
+      "total_ms": 2172.620577
+    },
+    {
+      "task": "Press Tab to go to the next field.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 790.2229,
+      "total_ms": 1864.758112
+    },
+    {
+      "task": "Click Publish.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":98,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":98,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 799.230452,
+      "total_ms": 2227.1342569999997
+    },
+    {
+      "task": "Put 42 in Comment.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":58,\"text\":\"42\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":58,\"text\":\"42\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 777.971882,
+      "total_ms": 2288.9009069999997
+    },
+    {
+      "task": "Follow the Report link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":63,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":63}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 234.54167,
+      "total_ms": 1369.5914380000002
+    },
+    {
+      "task": "Press Cart.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":257,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":257,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 808.925336,
+      "total_ms": 2335.0061370000003
+    },
+    {
+      "task": "Browse to https://arxiv.org/abs/2302.01318.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://arxiv.org/abs/2302.01318\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://arxiv.org/abs/2302.01318\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 29,
+      "ttft_ms": 1259.3954469999999,
+      "total_ms": 3868.5830929999997
+    },
+    {
+      "task": "Press Escape.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 817.31,
+      "total_ms": 1803.182963
+    },
+    {
+      "task": "Press Checkout.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":316,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":316,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 795.185988,
+      "total_ms": 2372.288111
+    },
+    {
+      "task": "Hit the Save changes button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":418,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":418,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 843.624866,
+      "total_ms": 2382.4747789999997
+    },
+    {
+      "task": "Move the page down by 12.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":12}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":12}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 905.243378,
+      "total_ms": 2403.706113
+    },
+    {
+      "task": "Scroll left 12 units.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":12}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":12}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 999.392234,
+      "total_ms": 2465.981723
+    },
+    {
+      "task": "Press the right arrow key (ArrowRight).",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowRight\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowRight\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 276.832413,
+      "total_ms": 1372.519533
+    },
+    {
+      "task": "Navigate to https://news.ycombinator.com/newest.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://news.ycombinator.com/newest\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://news.ycombinator.com/newest\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 21,
+      "ttft_ms": 910.759694,
+      "total_ms": 2767.050468
+    },
+    {
+      "task": "Click Cart.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":257,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":257,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 825.489457,
+      "total_ms": 2399.024173
+    },
+    {
+      "task": "Hit the Reject all button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":15,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":15,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 690.367451,
+      "total_ms": 2233.530183
+    },
+    {
+      "task": "Move the page down by 3.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":3}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":3}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 830.409414,
+      "total_ms": 2184.08675
+    },
+    {
+      "task": "Go to Create account.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":216,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":216}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 827.832398,
+      "total_ms": 2026.6734519999998
+    },
+    {
+      "task": "Put 4111 1111 1111 1111 in Expiry.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":19,\"text\":\"4111 1111 1111 1111\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":19,\"text\":\"4111 1111 1111 1111\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 35,
+      "ttft_ms": 1186.5164260000001,
+      "total_ms": 4273.332529
+    },
+    {
+      "task": "Click Resume.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":733,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":733,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 861.015949,
+      "total_ms": 2415.593242
+    },
+    {
+      "task": "Open Compose in a new tab with the middle button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":13,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":13,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 825.0492830000001,
+      "total_ms": 2256.677557
+    },
+    {
+      "task": "Press Reject all.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":15,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":15,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 781.7400759999999,
+      "total_ms": 2238.93064
+    },
+    {
+      "task": "Follow the News link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":337,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":337}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 790.402287,
+      "total_ms": 2069.879322
+    },
+    {
+      "task": "Take me to Sale.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":256,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":256}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 781.781936,
+      "total_ms": 2018.816996
+    },
+    {
+      "task": "Press the Delete key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Delete\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Delete\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 791.955796,
+      "total_ms": 1801.9383289999998
+    },
+    {
+      "task": "Check the box labelled Stay signed in.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":209,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":209}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 861.541605,
+      "total_ms": 2045.203425
+    },
+    {
+      "task": "Follow the Manage booking link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":40,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":40}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 842.803267,
+      "total_ms": 1933.6345179999998
+    },
+    {
+      "task": "I want to use Remove item.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":319,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":319,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 802.587257,
+      "total_ms": 2388.427365
+    },
+    {
+      "task": "Scroll up 25 units.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":25}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":25}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 805.912988,
+      "total_ms": 2336.6021039999996
+    },
+    {
+      "task": "Go to Men.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":253,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":253}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 864.219563,
+      "total_ms": 2034.0710780000002
+    },
+    {
+      "task": "Take me to Back to cart.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 830.4721189999999,
+      "total_ms": 2282.2950450000003
+    },
+    {
+      "task": "I want to use Get started.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":104,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":104,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 830.535971,
+      "total_ms": 2392.914534
+    },
+    {
+      "task": "Go to Pull requests.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":872,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":872}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 870.238534,
+      "total_ms": 2039.6475239999997
+    },
+    {
+      "task": "Follow the Privacy policy link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":17,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":17}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 777.099895,
+      "total_ms": 1866.011129
+    },
+    {
+      "task": "Go to Playlist.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":148,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":148}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 816.821144,
+      "total_ms": 1983.159449
+    },
+    {
+      "task": "Press Star.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":876,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":876,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 800.628532,
+      "total_ms": 2349.347547
+    },
+    {
+      "task": "Go up 15 on the page.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":15}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":15}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 774.031128,
+      "total_ms": 2286.076451
+    },
+    {
+      "task": "Click Request demo.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":510,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":510,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 829.29811,
+      "total_ms": 2397.99754
+    },
+    {
+      "task": "Middle-click Pay now.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":22,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":22,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 839.980877,
+      "total_ms": 2297.1973289999996
+    },
+    {
+      "task": "Press Next.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":70,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":70,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 768.9128450000001,
+      "total_ms": 2205.2609740000003
+    },
+    {
+      "task": "Press Download PDF.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":67,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":67,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 221.810961,
+      "total_ms": 1690.373527
+    },
+    {
+      "task": "Enter Lena in the Filter field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":71,\"text\":\"Lena\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":71,\"text\":\"Lena\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 718.402119,
+      "total_ms": 2345.208092
+    },
+    {
+      "task": "Now press the Delete key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Delete\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Delete\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 862.793621,
+      "total_ms": 1878.472188
+    },
+    {
+      "task": "Now press the ArrowDown key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowDown\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"ArrowDown\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 841.090561,
+      "total_ms": 1931.2268989999998
+    },
+    {
+      "task": "Now press the Page Down key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageDown\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Page Down\"}}",
+      "valid": true,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 800.893663,
+      "total_ms": 1901.053819
+    },
+    {
+      "task": "Check the box labelled Same billing address.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":627,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":627}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 858.4619730000001,
+      "total_ms": 2061.831788
+    },
+    {
+      "task": "Fill in CVC with +1 555 0100.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":24,\"text\":\"+1 555 0100\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":24,\"text\":\"+1 555 0100\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 26,
+      "ttft_ms": 962.776959,
+      "total_ms": 3216.694085
+    },
+    {
+      "task": "Enter Hello there in the Filter field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":76,\"text\":\"Hello there\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":76,\"text\":\"Hello there\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 803.674309,
+      "total_ms": 2388.089962
+    },
+    {
+      "task": "Press the PageUp key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageUp\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageUp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 13,
+      "ttft_ms": 833.323056,
+      "total_ms": 1915.201041
+    },
+    {
+      "task": "I want to use Pause.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":143,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":143,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 810.788454,
+      "total_ms": 2362.624474
+    },
+    {
+      "task": "Open the context menu for Pay now.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 818.352421,
+      "total_ms": 2361.311272
+    },
+    {
+      "task": "Enter 4111 1111 1111 1111 in the Passcode field.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":208,\"text\":\"4111 1111 1111 1111\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":208,\"text\":\"4111 1111 1111 1111\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 36,
+      "ttft_ms": 1246.108935,
+      "total_ms": 4392.413363000001
+    },
+    {
+      "task": "Press Play.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":141,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":141,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 826.0141130000001,
+      "total_ms": 2358.595551
+    },
+    {
+      "task": "Press Home.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Home\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Home\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 727.086868,
+      "total_ms": 1774.3885260000002
+    },
+    {
+      "task": "Hit the Star button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":875,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":875,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 876.0011330000001,
+      "total_ms": 2452.5061309999996
+    },
+    {
+      "task": "Open Maps in a new tab with the middle button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":333,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":333,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 863.9485139999999,
+      "total_ms": 2416.038772
+    },
+    {
+      "task": "Scroll right by 8 to see the rest.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":8}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":8}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 790.0041,
+      "total_ms": 2162.767754
+    },
+    {
+      "task": "Hit the Post button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":59,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":59,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 400.993197,
+      "total_ms": 1863.360223
+    },
+    {
+      "task": "Fill in From with great product, fast delivery.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":33,\"text\":\"great product, fast delivery\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":33,\"text\":\"great product, fast delivery\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 21,
+      "ttft_ms": 844.514345,
+      "total_ms": 2702.5493960000003
+    },
+    {
+      "task": "I want to use Go.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":340,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":340,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 856.8330960000001,
+      "total_ms": 2403.720319
+    },
+    {
+      "task": "Go to Help center.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":734,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":734}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 858.9153899999999,
+      "total_ms": 2013.2439720000002
+    },
+    {
+      "task": "Right-click Drafts.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":8,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":8,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 790.025384,
+      "total_ms": 2148.865313
+    },
+    {
+      "task": "Hit the Manage options button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":20,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":20,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 732.201926,
+      "total_ms": 2281.617929
+    },
+    {
+      "task": "Hit the Publish button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":97,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":97,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 792.020306,
+      "total_ms": 2472.976995
+    },
+    {
+      "task": "Right-click Pull requests.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":873,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":873,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 787.5908059999999,
+      "total_ms": 2329.829265
+    },
+    {
+      "task": "Open the context menu for Create account.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":211,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":211,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 851.532268,
+      "total_ms": 2433.037297
+    },
+    {
+      "task": "Go to Contact sales.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":511,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":511}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 14,
+      "ttft_ms": 797.496141,
+      "total_ms": 1946.766172
+    },
+    {
+      "task": "Now press the End key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"End\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"End\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 896.565638,
+      "total_ms": 1879.233196
+    },
+    {
+      "task": "Set Search products to s3cret-pass.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":260,\"text\":\"s3cret-pass\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":260,\"text\":\"s3cret-pass\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 21,
+      "ttft_ms": 810.48626,
+      "total_ms": 2701.5629529999997
+    },
+    {
+      "task": "I want to use Continue.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":213,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":213,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 827.274351,
+      "total_ms": 2373.216765
+    },
+    {
+      "task": "Visit https://localhost:8080/admin.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://localhost:8080/admin\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://localhost:8080/admin\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 20,
+      "ttft_ms": 820.4105040000001,
+      "total_ms": 2572.4177470000004
+    },
+    {
+      "task": "Navigate to https://www.bbc.com/news.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.bbc.com/news\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.bbc.com/news\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 866.499149,
+      "total_ms": 2506.217528
+    },
+    {
+      "task": "Follow the Settings link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":415,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":415,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 795.130452,
+      "total_ms": 2360.9538909999997
+    },
+    {
+      "task": "Type john.smith@mail.org into Street.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":620,\"text\":\"john.smith@mail.org\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":620,\"text\":\"john.smith@mail.org\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 22,
+      "ttft_ms": 847.137019,
+      "total_ms": 2746.491287
+    },
+    {
+      "task": "Click Fork.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":875,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":875,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 756.607387,
+      "total_ms": 2334.026578
+    },
+    {
+      "task": "Scroll right by 1 to see the rest.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":1}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":1}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 863.13929,
+      "total_ms": 2291.4826000000003
+    },
+    {
+      "task": "Put 2026-03-14 in Search docs.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":106,\"text\":\"2026-03-14\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":106,\"text\":\"2026-03-14\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 27,
+      "ttft_ms": 466.793354,
+      "total_ms": 2895.902363
+    },
+    {
+      "task": "Now press Escape.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 766.405196,
+      "total_ms": 1791.379157
+    },
+    {
+      "task": "Middle-click Stay signed in.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":210,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":210,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 794.169979,
+      "total_ms": 2330.107302
+    },
+    {
+      "task": "Press Cancel.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":421,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":422,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": false,
+      "completion_tokens": 18,
+      "ttft_ms": 834.770666,
+      "total_ms": 2473.527085
+    },
+    {
+      "task": "Hit the Save changes button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":418,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":418,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 436.48157799999996,
+      "total_ms": 2001.1074299999998
+    },
+    {
+      "task": "Right-click Contact sales.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":510,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":510,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 851.871473,
+      "total_ms": 2429.667153
+    },
+    {
+      "task": "Take me to Back to cart.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":26,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":26,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 829.7294549999999,
+      "total_ms": 2317.3235019999997
+    },
+    {
+      "task": "Then hit the Enter key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 705.820527,
+      "total_ms": 1759.1492739999999
+    }
+  ]
+}

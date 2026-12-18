@@ -1,0 +1,185 @@
+{"page": "[33] input From\n[35] input To\n[37] input Date\n[39] button Find flights\n[41] link Manage booking", "task": "Right-click Manage booking.", "expected": "click 41 right"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[11] link Sent\n[13] button Compose\n[14] input Search mail", "task": "Take me to Sent.", "expected": "click 11 left"}
+{"page": "[620] input Street\n[621] input ZIP code\n[622] select Country\n[623] checkbox Same billing address\n[625] button Place order", "task": "Check the box labelled Same billing address.", "expected": "click 623 left"}
+{"page": "[66] table Invoices\n[68] button Download PDF\n[71] button Next\n[72] button Previous\n[73] input Filter", "task": "Scroll right 3 units.", "expected": "scroll right 3"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Browse to https://docs.python.org/3/library/json.html.", "expected": "navigate https://docs.python.org/3/library/json.html"}
+{"page": "[92] input Title\n[95] textarea Description\n[96] select Category\n[97] button Publish\n[98] button Save draft", "task": "Focus the Category selector.", "expected": "click 96 left"}
+{"page": "[141] button Play\n[144] button Pause\n[145] button Next track\n[146] input Volume\n[148] link Playlist", "task": "Middle-click Next track.", "expected": "click 145 middle"}
+{"page": "[101] link Docs\n[103] link Blog\n[104] button Get started\n[107] input Search docs\n[108] button Dark mode", "task": "Take me to Blog.", "expected": "click 103 left"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Now press the left arrow key (ArrowLeft).", "expected": "key ArrowLeft"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[11] link Sent\n[13] button Compose\n[14] input Search mail", "task": "Put 42 in Search mail.", "expected": "type 14 42"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[109] button Dark mode", "task": "Follow the Blog link.", "expected": "click 102 left"}
+{"page": "[253] link Men\n[255] link Women\n[256] link Sale\n[257] button Cart\n[258] input Search products", "task": "Fill in Search products with monthly report.", "expected": "type 258 monthly report"}
+{"page": "[729] link Courses\n[731] link Certificates\n[734] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Go to Courses.", "expected": "click 729 left"}
+{"page": "[141] button Play\n[144] button Pause\n[145] button Next track\n[146] input Volume\n[148] link Playlist", "task": "Enter 42 in the Volume field.", "expected": "type 146 42"}
+{"page": "[312] link Orders\n[313] link Wishlist\n[314] button Checkout\n[315] select Quantity\n[316] button Remove item", "task": "Move the page down by 1.", "expected": "scroll down 1"}
+{"page": "[620] input Street\n[623] input ZIP code\n[624] select Country\n[627] checkbox Same billing address\n[629] button Place order", "task": "Open the Country dropdown.", "expected": "click 624 left"}
+{"page": "[312] link Orders\n[314] link Wishlist\n[315] button Checkout\n[316] select Quantity\n[319] button Remove item", "task": "Open the context menu for Wishlist.", "expected": "click 314 right"}
+{"page": "[33] input From\n[34] input To\n[37] input Date\n[38] button Find flights\n[40] link Manage booking", "task": "Press Find flights.", "expected": "click 38 left"}
+{"page": "[92] input Title\n[95] textarea Description\n[96] select Category\n[97] button Publish\n[98] button Save draft", "task": "Right-click Save draft.", "expected": "click 98 right"}
+{"page": "[312] link Orders\n[315] link Wishlist\n[316] button Checkout\n[318] select Quantity\n[319] button Remove item", "task": "Open the context menu for Wishlist.", "expected": "click 315 right"}
+{"page": "[207] input Username\n[208] input Passcode\n[210] checkbox Stay signed in\n[213] button Continue\n[216] link Create account", "task": "Enter release notes in the Username field.", "expected": "type 207 release notes"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[64] link Report", "task": "Fill in Comment with SW1A 1AA.", "expected": "type 58 SW1A 1AA"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[68] button Next\n[69] button Previous\n[71] input Filter", "task": "Hit the Previous button.", "expected": "click 69 left"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[68] button Next\n[69] button Previous\n[71] input Filter", "task": "Hit the Download PDF button.", "expected": "click 67 left"}
+{"page": "[729] link Courses\n[730] link Certificates\n[732] button Enroll\n[733] button Resume\n[734] link Help center", "task": "Go to Certificates.", "expected": "click 730 left"}
+{"page": "[33] input From\n[35] input To\n[37] input Date\n[39] button Find flights\n[41] link Manage booking", "task": "I want to use Find flights.", "expected": "click 39 left"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[109] button Dark mode", "task": "Open Dark mode in a new tab with the middle button.", "expected": "click 109 middle"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[107] button Dark mode", "task": "Visit https://www.rust-lang.org/.", "expected": "navigate https://www.rust-lang.org/"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[64] link Report", "task": "Go to Report.", "expected": "click 64 left"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[18] link Privacy policy\n[21] button Manage options", "task": "Follow the Privacy policy link.", "expected": "click 18 left"}
+{"page": "[505] input Phone\n[506] input Company\n[509] input Job title\n[510] button Request demo\n[512] link Contact sales", "task": "Press F5 to refresh.", "expected": "key F5"}
+{"page": "[312] link Orders\n[315] link Wishlist\n[316] button Checkout\n[318] select Quantity\n[319] button Remove item", "task": "Go to Orders.", "expected": "click 312 left"}
+{"page": "[620] input Street\n[623] input ZIP code\n[625] select Country\n[626] checkbox Same billing address\n[628] button Place order", "task": "Go right 1 on the page.", "expected": "scroll right 1"}
+{"page": "[101] link Docs\n[103] link Blog\n[104] button Get started\n[107] input Search docs\n[108] button Dark mode", "task": "Open the Docs page.", "expected": "click 101 left"}
+{"page": "[92] input Title\n[95] textarea Description\n[96] select Category\n[97] button Publish\n[98] button Save draft", "task": "Type 4111 1111 1111 1111 into Description.", "expected": "type 95 4111 1111 1111 1111"}
+{"page": "[333] link Maps\n[334] link Images\n[336] link News\n[338] input Query\n[339] button Go", "task": "Put +1 555 0100 in Query.", "expected": "type 338 +1 555 0100"}
+{"page": "[870] link Overview\n[872] link Issues\n[873] link Pull requests\n[874] button Fork\n[875] button Star", "task": "Take me to Overview.", "expected": "click 870 left"}
+{"page": "[729] link Courses\n[731] link Certificates\n[734] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Press Enroll.", "expected": "click 734 left"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[9] link Sent\n[11] button Compose\n[13] input Search mail", "task": "Open Compose in a new tab with the middle button.", "expected": "click 11 middle"}
+{"page": "[141] button Play\n[143] button Pause\n[144] button Next track\n[147] input Volume\n[148] link Playlist", "task": "Set Volume to release notes.", "expected": "type 147 release notes"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[419] button Cancel\n[421] input Display name", "task": "Go to Settings.", "expected": "click 415 left"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Go up 12 on the page.", "expected": "scroll up 12"}
+{"page": "[33] input From\n[34] input To\n[37] input Date\n[38] button Find flights\n[40] link Manage booking", "task": "Enter Acme Corp in the To field.", "expected": "type 34 Acme Corp"}
+{"page": "[505] input Phone\n[506] input Company\n[509] input Job title\n[510] button Request demo\n[512] link Contact sales", "task": "Now press Home.", "expected": "key Home"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[257] button Cart\n[260] input Search products", "task": "Go to Sale.", "expected": "click 255 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[98] button Publish\n[99] button Save draft", "task": "Open the Category dropdown.", "expected": "click 95 left"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Press the left arrow key (ArrowLeft).", "expected": "key ArrowLeft"}
+{"page": "[620] input Street\n[621] input ZIP code\n[622] select Country\n[623] checkbox Same billing address\n[625] button Place order", "task": "Open the Country dropdown.", "expected": "click 622 left"}
+{"page": "[729] link Courses\n[731] link Certificates\n[732] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Scroll up 15 units.", "expected": "scroll up 15"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[9] link Sent\n[11] button Compose\n[13] input Search mail", "task": "Take me to Inbox.", "expected": "click 7 left"}
+{"page": "[333] link Maps\n[334] link Images\n[336] link News\n[338] input Query\n[339] button Go", "task": "I want to use Go.", "expected": "click 339 left"}
+{"page": "[141] button Play\n[144] button Pause\n[145] button Next track\n[146] input Volume\n[148] link Playlist", "task": "Right-click Pause.", "expected": "click 144 right"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Then hit Backspace once.", "expected": "key Backspace"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[421] button Cancel\n[422] input Display name", "task": "Type john.smith@mail.org into Display name.", "expected": "type 422 john.smith@mail.org"}
+{"page": "[505] input Phone\n[506] input Company\n[508] input Job title\n[509] button Request demo\n[510] link Contact sales", "task": "Click Request demo.", "expected": "click 509 left"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Hit the Enter key.", "expected": "key Enter"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Now press ArrowUp.", "expected": "key ArrowUp"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[63] link Report", "task": "Press Like.", "expected": "click 60 left"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[70] button Next\n[73] button Previous\n[76] input Filter", "task": "I want to use Previous.", "expected": "click 73 left"}
+{"page": "[33] input From\n[35] input To\n[38] input Date\n[39] button Find flights\n[41] link Manage booking", "task": "Browse to https://huggingface.co/models?sort=trending.", "expected": "navigate https://huggingface.co/models?sort=trending"}
+{"page": "[620] input Street\n[623] input ZIP code\n[624] select Country\n[627] checkbox Same billing address\n[629] button Place order", "task": "Put Tokyo in Street.", "expected": "type 620 Tokyo"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[419] button Cancel\n[421] input Display name", "task": "Set Display name to Tokyo.", "expected": "type 421 Tokyo"}
+{"page": "[505] input Phone\n[506] input Company\n[509] input Job title\n[510] button Request demo\n[512] link Contact sales", "task": "Now press Tab to go to the next field.", "expected": "key Tab"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Now press F5 to refresh.", "expected": "key F5"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[109] button Dark mode", "task": "Follow the Docs link.", "expected": "click 101 left"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[18] link Privacy policy\n[21] button Manage options", "task": "Hit the Manage options button.", "expected": "click 21 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[98] button Publish\n[99] button Save draft", "task": "Put 4111 1111 1111 1111 in Description.", "expected": "type 94 4111 1111 1111 1111"}
+{"page": "[620] input Street\n[623] input ZIP code\n[624] select Country\n[627] checkbox Same billing address\n[629] button Place order", "task": "Press Place order.", "expected": "click 629 left"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[64] link Report", "task": "Right-click Like.", "expected": "click 60 right"}
+{"page": "[870] link Overview\n[871] link Issues\n[872] link Pull requests\n[875] button Fork\n[876] button Star", "task": "Go up 8 on the page.", "expected": "scroll up 8"}
+{"page": "[312] link Orders\n[313] link Wishlist\n[314] button Checkout\n[315] select Quantity\n[316] button Remove item", "task": "Load https://en.wikipedia.org/wiki/Llama in the browser.", "expected": "navigate https://en.wikipedia.org/wiki/Llama"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Now press the PageUp key.", "expected": "key PageUp"}
+{"page": "[729] link Courses\n[731] link Certificates\n[732] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Hit Backspace once.", "expected": "key Backspace"}
+{"page": "[870] link Overview\n[871] link Issues\n[872] link Pull requests\n[875] button Fork\n[876] button Star", "task": "Take the browser to https://mail.example.com/inbox.", "expected": "navigate https://mail.example.com/inbox"}
+{"page": "[729] link Courses\n[731] link Certificates\n[732] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Press ArrowUp.", "expected": "key ArrowUp"}
+{"page": "[505] input Phone\n[506] input Company\n[508] input Job title\n[509] button Request demo\n[510] link Contact sales", "task": "Fill in Company with 4111 1111 1111 1111.", "expected": "type 506 4111 1111 1111 1111"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[68] button Next\n[69] button Previous\n[71] input Filter", "task": "I want to use Next.", "expected": "click 68 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[98] button Publish\n[99] button Save draft", "task": "Press Save draft.", "expected": "click 99 left"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[63] link Share\n[65] link Report", "task": "Load https://example.org/a/b?x=1&y=2 in the browser.", "expected": "navigate https://example.org/a/b?x=1&y=2"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Press the End key.", "expected": "key End"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[9] link Sent\n[11] button Compose\n[13] input Search mail", "task": "Fill in Search mail with +1 555 0100.", "expected": "type 13 +1 555 0100"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[257] button Cart\n[260] input Search products", "task": "Open the context menu for Men.", "expected": "click 253 right"}
+{"page": "[729] link Courses\n[731] link Certificates\n[734] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Open the Help center page.", "expected": "click 736 left"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Load https://crates.io/crates/clap in the browser.", "expected": "navigate https://crates.io/crates/clap"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[11] link Sent\n[13] button Compose\n[14] input Search mail", "task": "Open the context menu for Inbox.", "expected": "click 7 right"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[419] button Cancel\n[421] input Display name", "task": "Go to Billing.", "expected": "click 417 left"}
+{"page": "[620] input Street\n[621] input ZIP code\n[622] select Country\n[623] checkbox Same billing address\n[625] button Place order", "task": "Click Place order.", "expected": "click 625 left"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[256] button Cart\n[259] input Search products", "task": "Navigate to https://store.example.net/p/1234#reviews.", "expected": "navigate https://store.example.net/p/1234#reviews"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Go left 25 on the page.", "expected": "scroll left 25"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[256] button Cart\n[259] input Search products", "task": "Go right 2 on the page.", "expected": "scroll right 2"}
+{"page": "[101] link Docs\n[103] link Blog\n[104] button Get started\n[107] input Search docs\n[108] button Dark mode", "task": "Set Search docs to blue jeans.", "expected": "type 107 blue jeans"}
+{"page": "[333] link Maps\n[334] link Images\n[336] link News\n[338] input Query\n[339] button Go", "task": "Open the News page.", "expected": "click 336 left"}
+{"page": "[505] input Phone\n[506] input Company\n[507] input Job title\n[510] button Request demo\n[511] link Contact sales", "task": "Set Phone to release notes.", "expected": "type 505 release notes"}
+{"page": "[333] link Maps\n[334] link Images\n[337] link News\n[338] input Query\n[340] button Go", "task": "Put +1 555 0100 in Query.", "expected": "type 338 +1 555 0100"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Now press the right arrow key (ArrowRight).", "expected": "key ArrowRight"}
+{"page": "[207] input Username\n[208] input Passcode\n[209] checkbox Stay signed in\n[210] button Continue\n[211] link Create account", "task": "Click Continue.", "expected": "click 210 left"}
+{"page": "[141] button Play\n[143] button Pause\n[144] button Next track\n[147] input Volume\n[148] link Playlist", "task": "Open the Playlist page.", "expected": "click 148 left"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[64] link Report", "task": "I want to use Post.", "expected": "click 59 left"}
+{"page": "[505] input Phone\n[506] input Company\n[509] input Job title\n[510] button Request demo\n[512] link Contact sales", "task": "Press the ArrowDown key.", "expected": "key ArrowDown"}
+{"page": "[312] link Orders\n[314] link Wishlist\n[315] button Checkout\n[316] select Quantity\n[319] button Remove item", "task": "Focus the Quantity selector.", "expected": "click 316 left"}
+{"page": "[333] link Maps\n[334] link Images\n[336] link News\n[338] input Query\n[339] button Go", "task": "Open the Images page.", "expected": "click 334 left"}
+{"page": "[141] button Play\n[144] button Pause\n[146] button Next track\n[148] input Volume\n[149] link Playlist", "task": "Go down 5 on the page.", "expected": "scroll down 5"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Press Tab to go to the next field.", "expected": "key Tab"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[98] button Publish\n[99] button Save draft", "task": "Click Publish.", "expected": "click 98 left"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[63] link Report", "task": "Put 42 in Comment.", "expected": "type 58 42"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[63] link Report", "task": "Follow the Report link.", "expected": "click 63 left"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[257] button Cart\n[260] input Search products", "task": "Press Cart.", "expected": "click 257 left"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Browse to https://arxiv.org/abs/2302.01318.", "expected": "navigate https://arxiv.org/abs/2302.01318"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Press Escape.", "expected": "key Escape"}
+{"page": "[312] link Orders\n[315] link Wishlist\n[316] button Checkout\n[318] select Quantity\n[319] button Remove item", "task": "Press Checkout.", "expected": "click 316 left"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[421] button Cancel\n[422] input Display name", "task": "Hit the Save changes button.", "expected": "click 418 left"}
+{"page": "[505] input Phone\n[506] input Company\n[509] input Job title\n[510] button Request demo\n[512] link Contact sales", "task": "Move the page down by 12.", "expected": "scroll down 12"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Scroll left 12 units.", "expected": "scroll left 12"}
+{"page": "[415] link Settings\n[416] link Billing\n[417] button Save changes\n[418] button Cancel\n[419] input Display name", "task": "Press the right arrow key (ArrowRight).", "expected": "key ArrowRight"}
+{"page": "[141] button Play\n[144] button Pause\n[146] button Next track\n[148] input Volume\n[149] link Playlist", "task": "Navigate to https://news.ycombinator.com/newest.", "expected": "navigate https://news.ycombinator.com/newest"}
+{"page": "[253] link Men\n[255] link Women\n[256] link Sale\n[257] button Cart\n[258] input Search products", "task": "Click Cart.", "expected": "click 257 left"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[18] link Privacy policy\n[21] button Manage options", "task": "Hit the Reject all button.", "expected": "click 15 left"}
+{"page": "[18] input Card number\n[19] input Expiry\n[20] input CVC\n[21] button Pay now\n[24] link Back to cart", "task": "Move the page down by 3.", "expected": "scroll down 3"}
+{"page": "[207] input Username\n[208] input Passcode\n[210] checkbox Stay signed in\n[213] button Continue\n[216] link Create account", "task": "Go to Create account.", "expected": "click 216 left"}
+{"page": "[18] input Card number\n[19] input Expiry\n[21] input CVC\n[22] button Pay now\n[25] link Back to cart", "task": "Put 4111 1111 1111 1111 in Expiry.", "expected": "type 19 4111 1111 1111 1111"}
+{"page": "[729] link Courses\n[730] link Certificates\n[732] button Enroll\n[733] button Resume\n[734] link Help center", "task": "Click Resume.", "expected": "click 733 left"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[11] link Sent\n[13] button Compose\n[14] input Search mail", "task": "Open Compose in a new tab with the middle button.", "expected": "click 13 middle"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[17] link Privacy policy\n[20] button Manage options", "task": "Press Reject all.", "expected": "click 15 left"}
+{"page": "[333] link Maps\n[334] link Images\n[337] link News\n[338] input Query\n[340] button Go", "task": "Follow the News link.", "expected": "click 337 left"}
+{"page": "[253] link Men\n[255] link Women\n[256] link Sale\n[257] button Cart\n[258] input Search products", "task": "Take me to Sale.", "expected": "click 256 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Press the Delete key.", "expected": "key Delete"}
+{"page": "[207] input Username\n[208] input Passcode\n[209] checkbox Stay signed in\n[210] button Continue\n[211] link Create account", "task": "Check the box labelled Stay signed in.", "expected": "click 209 left"}
+{"page": "[33] input From\n[34] input To\n[37] input Date\n[38] button Find flights\n[40] link Manage booking", "task": "Follow the Manage booking link.", "expected": "click 40 left"}
+{"page": "[312] link Orders\n[314] link Wishlist\n[315] button Checkout\n[316] select Quantity\n[319] button Remove item", "task": "I want to use Remove item.", "expected": "click 319 left"}
+{"page": "[33] input From\n[35] input To\n[38] input Date\n[39] button Find flights\n[41] link Manage booking", "task": "Scroll up 25 units.", "expected": "scroll up 25"}
+{"page": "[253] link Men\n[255] link Women\n[256] link Sale\n[257] button Cart\n[258] input Search products", "task": "Go to Men.", "expected": "click 253 left"}
+{"page": "[18] input Card number\n[19] input Expiry\n[21] input CVC\n[22] button Pay now\n[25] link Back to cart", "task": "Take me to Back to cart.", "expected": "click 25 left"}
+{"page": "[101] link Docs\n[103] link Blog\n[104] button Get started\n[107] input Search docs\n[108] button Dark mode", "task": "I want to use Get started.", "expected": "click 104 left"}
+{"page": "[870] link Overview\n[871] link Issues\n[872] link Pull requests\n[875] button Fork\n[876] button Star", "task": "Go to Pull requests.", "expected": "click 872 left"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[17] link Privacy policy\n[20] button Manage options", "task": "Follow the Privacy policy link.", "expected": "click 17 left"}
+{"page": "[141] button Play\n[144] button Pause\n[145] button Next track\n[146] input Volume\n[148] link Playlist", "task": "Go to Playlist.", "expected": "click 148 left"}
+{"page": "[870] link Overview\n[871] link Issues\n[872] link Pull requests\n[875] button Fork\n[876] button Star", "task": "Press Star.", "expected": "click 876 left"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[16] link Privacy policy\n[18] button Manage options", "task": "Go up 15 on the page.", "expected": "scroll up 15"}
+{"page": "[505] input Phone\n[506] input Company\n[507] input Job title\n[510] button Request demo\n[511] link Contact sales", "task": "Click Request demo.", "expected": "click 510 left"}
+{"page": "[18] input Card number\n[19] input Expiry\n[21] input CVC\n[22] button Pay now\n[25] link Back to cart", "task": "Middle-click Pay now.", "expected": "click 22 middle"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[70] button Next\n[73] button Previous\n[76] input Filter", "task": "Press Next.", "expected": "click 70 left"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[70] button Next\n[73] button Previous\n[76] input Filter", "task": "Press Download PDF.", "expected": "click 67 left"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[68] button Next\n[69] button Previous\n[71] input Filter", "task": "Enter Lena in the Filter field.", "expected": "type 71 Lena"}
+{"page": "[729] link Courses\n[731] link Certificates\n[732] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Now press the Delete key.", "expected": "key Delete"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Now press the ArrowDown key.", "expected": "key ArrowDown"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Now press the Page Down key.", "expected": "key PageDown"}
+{"page": "[620] input Street\n[623] input ZIP code\n[624] select Country\n[627] checkbox Same billing address\n[629] button Place order", "task": "Check the box labelled Same billing address.", "expected": "click 627 left"}
+{"page": "[18] input Card number\n[21] input Expiry\n[24] input CVC\n[25] button Pay now\n[26] link Back to cart", "task": "Fill in CVC with +1 555 0100.", "expected": "type 24 +1 555 0100"}
+{"page": "[66] table Invoices\n[67] button Download PDF\n[70] button Next\n[73] button Previous\n[76] input Filter", "task": "Enter Hello there in the Filter field.", "expected": "type 76 Hello there"}
+{"page": "[207] input Username\n[209] input Passcode\n[210] checkbox Stay signed in\n[212] button Continue\n[215] link Create account", "task": "Press the PageUp key.", "expected": "key PageUp"}
+{"page": "[141] button Play\n[143] button Pause\n[144] button Next track\n[147] input Volume\n[148] link Playlist", "task": "I want to use Pause.", "expected": "click 143 left"}
+{"page": "[18] input Card number\n[21] input Expiry\n[24] input CVC\n[25] button Pay now\n[26] link Back to cart", "task": "Open the context menu for Pay now.", "expected": "click 25 right"}
+{"page": "[207] input Username\n[208] input Passcode\n[209] checkbox Stay signed in\n[210] button Continue\n[211] link Create account", "task": "Enter 4111 1111 1111 1111 in the Passcode field.", "expected": "type 208 4111 1111 1111 1111"}
+{"page": "[141] button Play\n[143] button Pause\n[144] button Next track\n[147] input Volume\n[148] link Playlist", "task": "Press Play.", "expected": "click 141 left"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Press Home.", "expected": "key Home"}
+{"page": "[870] link Overview\n[872] link Issues\n[873] link Pull requests\n[874] button Fork\n[875] button Star", "task": "Hit the Star button.", "expected": "click 875 left"}
+{"page": "[333] link Maps\n[334] link Images\n[337] link News\n[338] input Query\n[340] button Go", "task": "Open Maps in a new tab with the middle button.", "expected": "click 333 middle"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[63] link Share\n[65] link Report", "task": "Scroll right by 8 to see the rest.", "expected": "scroll right 8"}
+{"page": "[58] textarea Comment\n[59] button Post\n[60] button Like\n[61] link Share\n[63] link Report", "task": "Hit the Post button.", "expected": "click 59 left"}
+{"page": "[33] input From\n[35] input To\n[37] input Date\n[39] button Find flights\n[41] link Manage booking", "task": "Fill in From with great product, fast delivery.", "expected": "type 33 great product, fast delivery"}
+{"page": "[333] link Maps\n[334] link Images\n[337] link News\n[338] input Query\n[340] button Go", "task": "I want to use Go.", "expected": "click 340 left"}
+{"page": "[729] link Courses\n[730] link Certificates\n[732] button Enroll\n[733] button Resume\n[734] link Help center", "task": "Go to Help center.", "expected": "click 734 left"}
+{"page": "[7] link Inbox\n[8] link Drafts\n[9] link Sent\n[11] button Compose\n[13] input Search mail", "task": "Right-click Drafts.", "expected": "click 8 right"}
+{"page": "[14] button Accept all\n[15] button Reject all\n[17] link Privacy policy\n[20] button Manage options", "task": "Hit the Manage options button.", "expected": "click 20 left"}
+{"page": "[92] input Title\n[95] textarea Description\n[96] select Category\n[97] button Publish\n[98] button Save draft", "task": "Hit the Publish button.", "expected": "click 97 left"}
+{"page": "[870] link Overview\n[872] link Issues\n[873] link Pull requests\n[874] button Fork\n[875] button Star", "task": "Right-click Pull requests.", "expected": "click 873 right"}
+{"page": "[207] input Username\n[208] input Passcode\n[209] checkbox Stay signed in\n[210] button Continue\n[211] link Create account", "task": "Open the context menu for Create account.", "expected": "click 211 right"}
+{"page": "[505] input Phone\n[506] input Company\n[507] input Job title\n[510] button Request demo\n[511] link Contact sales", "task": "Go to Contact sales.", "expected": "click 511 left"}
+{"page": "[729] link Courses\n[731] link Certificates\n[732] button Enroll\n[735] button Resume\n[736] link Help center", "task": "Now press the End key.", "expected": "key End"}
+{"page": "[253] link Men\n[254] link Women\n[255] link Sale\n[257] button Cart\n[260] input Search products", "task": "Set Search products to s3cret-pass.", "expected": "type 260 s3cret-pass"}
+{"page": "[207] input Username\n[208] input Passcode\n[210] checkbox Stay signed in\n[213] button Continue\n[216] link Create account", "task": "I want to use Continue.", "expected": "click 213 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Visit https://localhost:8080/admin.", "expected": "navigate https://localhost:8080/admin"}
+{"page": "[620] input Street\n[623] input ZIP code\n[625] select Country\n[626] checkbox Same billing address\n[628] button Place order", "task": "Navigate to https://www.bbc.com/news.", "expected": "navigate https://www.bbc.com/news"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[421] button Cancel\n[422] input Display name", "task": "Follow the Settings link.", "expected": "click 415 left"}
+{"page": "[620] input Street\n[621] input ZIP code\n[622] select Country\n[623] checkbox Same billing address\n[625] button Place order", "task": "Type john.smith@mail.org into Street.", "expected": "type 620 john.smith@mail.org"}
+{"page": "[870] link Overview\n[871] link Issues\n[872] link Pull requests\n[875] button Fork\n[876] button Star", "task": "Click Fork.", "expected": "click 875 left"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[107] button Dark mode", "task": "Scroll right by 1 to see the rest.", "expected": "scroll right 1"}
+{"page": "[101] link Docs\n[102] link Blog\n[105] button Get started\n[106] input Search docs\n[109] button Dark mode", "task": "Put 2026-03-14 in Search docs.", "expected": "type 106 2026-03-14"}
+{"page": "[7] link Inbox\n[10] link Drafts\n[13] link Sent\n[14] button Compose\n[16] input Search mail", "task": "Now press Escape.", "expected": "key Escape"}
+{"page": "[207] input Username\n[208] input Passcode\n[210] checkbox Stay signed in\n[213] button Continue\n[216] link Create account", "task": "Middle-click Stay signed in.", "expected": "click 210 middle"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[421] button Cancel\n[422] input Display name", "task": "Press Cancel.", "expected": "click 421 left"}
+{"page": "[415] link Settings\n[417] link Billing\n[418] button Save changes\n[419] button Cancel\n[421] input Display name", "task": "Hit the Save changes button.", "expected": "click 418 left"}
+{"page": "[505] input Phone\n[506] input Company\n[508] input Job title\n[509] button Request demo\n[510] link Contact sales", "task": "Right-click Contact sales.", "expected": "click 510 right"}
+{"page": "[18] input Card number\n[21] input Expiry\n[24] input CVC\n[25] button Pay now\n[26] link Back to cart", "task": "Take me to Back to cart.", "expected": "click 26 left"}
+{"page": "[92] input Title\n[94] textarea Description\n[95] select Category\n[96] button Publish\n[97] button Save draft", "task": "Then hit the Enter key.", "expected": "key Enter"}
