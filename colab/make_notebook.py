@@ -76,7 +76,7 @@ code("""
 # 5. Run the experiments. Each job starts a server, runs the benchmarks, stops the server.
 #    Failed jobs are recorded in results/exp-batch-a-gpu-status.json and the run continues.
 import subprocess
-args = ["python3", "-u", "colab/run_batch_a.py"] + (["--include-vllm"] if with_vllm and cc < 8.0 else [])
+args = ["python3", "-u", "colab/run_batch_a.py", "--skip-existing"] + (["--include-vllm"] if with_vllm and cc < 8.0 else [])
 p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 for line in p.stdout:
     print(line, end="")
@@ -123,11 +123,13 @@ code("""
 #    an environment variable for one command, and is never saved in the notebook, the repo or the git config.
 #    Delete the token on GitHub afterwards.
 import getpass, os, subprocess
-os.environ["LFQLM_GITHUB_TOKEN"] = getpass.getpass("GitHub token (hidden, leave empty to skip): ")
-if os.environ["LFQLM_GITHUB_TOKEN"]:
-    r = subprocess.run(["python3", "colab/push_results.py"], capture_output=True, text=True)
-    print(r.stdout, r.stderr)
-del os.environ["LFQLM_GITHUB_TOKEN"]
+try:
+    os.environ["LFQLM_GITHUB_TOKEN"] = getpass.getpass("GitHub token (hidden, leave empty to skip): ")
+    if os.environ["LFQLM_GITHUB_TOKEN"]:
+        r = subprocess.run(["python3", "colab/push_results.py"], capture_output=True, text=True)
+        print(r.stdout, r.stderr)
+finally:
+    os.environ.pop("LFQLM_GITHUB_TOKEN", None)
 """)
 
 nb = {
