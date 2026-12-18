@@ -1,0 +1,9 @@
+target/
+models/
+*.gguf
+*.safetensors
+*.bin
+.work/
+__pycache__/
+*.pyc
+.venv/
