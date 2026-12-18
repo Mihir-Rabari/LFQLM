@@ -52,8 +52,10 @@ pub fn parse_line(line: &str) -> Vec<Event> {
 }
 
 /// Prompt-side numbers from a chunk: `(prompt_tokens, cached_tokens)`.
-/// `prompt_tokens` is the OpenAI `usage.prompt_tokens`; `cached_tokens` is
-/// llama.cpp's `timings.cache_n` (prompt tokens reused from the slot cache).
+/// `prompt_tokens` is the OpenAI `usage.prompt_tokens`. `cached_tokens` is
+/// llama.cpp's `timings.cache_n` when the server sends it. llama-server b6000
+/// does not; it sends `timings.prompt_n` (prompt tokens it actually evaluated),
+/// so the cached count is `prompt_tokens - prompt_n`.
 pub fn parse_prompt_info(line: &str) -> (Option<u64>, Option<u64>) {
     let Some(data) = line.trim_end_matches(['\r', '\n']).strip_prefix("data:") else {
         return (None, None);
@@ -61,10 +63,13 @@ pub fn parse_prompt_info(line: &str) -> (Option<u64>, Option<u64>) {
     let Ok(v) = serde_json::from_str::<Value>(data.trim()) else {
         return (None, None);
     };
-    (
-        v.pointer("/usage/prompt_tokens").and_then(Value::as_u64),
-        v.pointer("/timings/cache_n").and_then(Value::as_u64),
-    )
+    let prompt = v.pointer("/usage/prompt_tokens").and_then(Value::as_u64);
+    let evaluated = v.pointer("/timings/prompt_n").and_then(Value::as_u64);
+    let cached = v
+        .pointer("/timings/cache_n")
+        .and_then(Value::as_u64)
+        .or_else(|| Some(prompt?.saturating_sub(evaluated?)));
+    (prompt, cached)
 }
 
 #[cfg(test)]
@@ -114,5 +119,8 @@ mod tests {
         assert_eq!(parse_prompt_info(": x"), (None, None));
         let no_timings = r#"data: {"usage":{"prompt_tokens":5}}"#;
         assert_eq!(parse_prompt_info(no_timings), (Some(5), None));
+        // b6000 shape: no cache_n, cached = prompt_tokens - timings.prompt_n.
+        let b6000 = r#"data: {"usage":{"completion_tokens":2,"prompt_tokens":56},"timings":{"prompt_n":1}}"#;
+        assert_eq!(parse_prompt_info(b6000), (Some(56), Some(55)));
     }
 }
