@@ -1,0 +1,457 @@
+{
+  "target": "http://127.0.0.1:8181",
+  "format": "line",
+  "grammar": true,
+  "tasks": 40,
+  "request_errors": 0,
+  "valid_rate": 1.0,
+  "exact_rate": 0.975,
+  "completion_tokens": {
+    "n": 40,
+    "mean": 6.075,
+    "min": 3.0,
+    "p50": 6.0,
+    "p95": 9.049999999999997,
+    "max": 14.0
+  },
+  "total_ms": {
+    "n": 40,
+    "mean": 792.3837068000001,
+    "min": 399.030997,
+    "p50": 693.2012159999999,
+    "p95": 1502.5514331499996,
+    "max": 1594.948013
+  },
+  "ttft_ms": {
+    "n": 40,
+    "mean": 324.83640277499995,
+    "min": 104.884055,
+    "p50": 252.93469149999999,
+    "p95": 777.7373068999999,
+    "max": 807.936511
+  },
+  "by_verb": {
+    "click": [
+      17,
+      18
+    ],
+    "key": [
+      5,
+      5
+    ],
+    "navigate": [
+      4,
+      4
+    ],
+    "scroll": [
+      5,
+      5
+    ],
+    "type": [
+      8,
+      8
+    ]
+  },
+  "results": [
+    {
+      "task": "Open the sign in form.",
+      "expected": "click 3 left",
+      "output": "click 3 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 104.884055,
+      "total_ms": 459.918743
+    },
+    {
+      "task": "Go to the pricing page by clicking its link.",
+      "expected": "click 2 left",
+      "output": "click 2 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 264.92555600000003,
+      "total_ms": 631.903729
+    },
+    {
+      "task": "Type 'wireless mouse' into the search box.",
+      "expected": "type 4 wireless mouse",
+      "output": "type 4 wireless mouse",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 269.238092,
+      "total_ms": 743.984155
+    },
+    {
+      "task": "Open the Home link in a context menu.",
+      "expected": "click 1 right",
+      "output": "click 1 left",
+      "valid": true,
+      "exact": false,
+      "completion_tokens": 5,
+      "ttft_ms": 266.55544100000003,
+      "total_ms": 694.757458
+    },
+    {
+      "task": "Submit the search.",
+      "expected": "click 5 left",
+      "output": "click 5 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 218.937824,
+      "total_ms": 573.007642
+    },
+    {
+      "task": "Enter the email alice@example.com.",
+      "expected": "type 10 alice@example.com",
+      "output": "type 10 alice@example.com",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 8,
+      "ttft_ms": 807.936511,
+      "total_ms": 1433.365416
+    },
+    {
+      "task": "Enter the password hunter2.",
+      "expected": "type 11 hunter2",
+      "output": "type 11 hunter2",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 7,
+      "ttft_ms": 218.053091,
+      "total_ms": 766.9956930000001
+    },
+    {
+      "task": "Tick the remember me box.",
+      "expected": "click 12 left",
+      "output": "click 12 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 237.796018,
+      "total_ms": 681.0315380000001
+    },
+    {
+      "task": "Press the log in button.",
+      "expected": "click 13 left",
+      "output": "click 13 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 247.687601,
+      "total_ms": 742.729145
+    },
+    {
+      "task": "I forgot my password, open the recovery link.",
+      "expected": "click 14 left",
+      "output": "click 14 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 267.559512,
+      "total_ms": 706.721155
+    },
+    {
+      "task": "Add the item to the cart.",
+      "expected": "click 21 left",
+      "output": "click 21 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 774.166275,
+      "total_ms": 1214.745281
+    },
+    {
+      "task": "Open the reviews.",
+      "expected": "click 24 left",
+      "output": "click 24 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 213.80760400000003,
+      "total_ms": 666.018847
+    },
+    {
+      "task": "Open the product photo in a new tab with a middle click.",
+      "expected": "click 23 middle",
+      "output": "click 23 middle",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 276.246894,
+      "total_ms": 726.170662
+    },
+    {
+      "task": "Buy the item immediately.",
+      "expected": "click 25 left",
+      "output": "click 25 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 223.42264500000002,
+      "total_ms": 671.8167900000001
+    },
+    {
+      "task": "Scroll down by 5 to read the description.",
+      "expected": "scroll down 5",
+      "output": "scroll down 5",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 258.374127,
+      "total_ms": 615.505658
+    },
+    {
+      "task": "Scroll back up by 2.",
+      "expected": "scroll up 2",
+      "output": "scroll up 2",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 258.97677200000004,
+      "total_ms": 634.797513
+    },
+    {
+      "task": "Navigate to https://news.ycombinator.com.",
+      "expected": "navigate https://news.ycombinator.com",
+      "output": "navigate https://news.ycombinator.com",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 10,
+      "ttft_ms": 793.5541969999999,
+      "total_ms": 1594.948013
+    },
+    {
+      "task": "Open the website https://www.wikipedia.org.",
+      "expected": "navigate https://www.wikipedia.org",
+      "output": "navigate https://www.wikipedia.org",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 7,
+      "ttft_ms": 258.181782,
+      "total_ms": 805.704169
+    },
+    {
+      "task": "Go to https://example.com/docs/intro.",
+      "expected": "navigate https://example.com/docs/intro",
+      "output": "navigate https://example.com/docs/intro",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 9,
+      "ttft_ms": 322.28051800000003,
+      "total_ms": 1211.033962
+    },
+    {
+      "task": "Open https://github.com/ggml-org/llama.cpp.",
+      "expected": "navigate https://github.com/ggml-org/llama.cpp",
+      "output": "navigate https://github.com/ggml-org/llama.cpp",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 14,
+      "ttft_ms": 354.964779,
+      "total_ms": 1592.0325440000001
+    },
+    {
+      "task": "Click the News link.",
+      "expected": "click 33 left",
+      "output": "click 33 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 229.988822,
+      "total_ms": 694.145051
+    },
+    {
+      "task": "Write 'see you at noon' in the message box.",
+      "expected": "type 41 see you at noon",
+      "output": "type 41 see you at noon",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 9,
+      "ttft_ms": 776.9048389999999,
+      "total_ms": 1497.841901
+    },
+    {
+      "task": "Send the message.",
+      "expected": "click 42 left",
+      "output": "click 42 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 231.341129,
+      "total_ms": 683.041934
+    },
+    {
+      "task": "Write 'thanks a lot' in the message box.",
+      "expected": "type 41 thanks a lot",
+      "output": "type 41 thanks a lot",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 8,
+      "ttft_ms": 277.964174,
+      "total_ms": 895.107445
+    },
+    {
+      "task": "Go back to the inbox.",
+      "expected": "click 44 left",
+      "output": "click 44 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 236.426121,
+      "total_ms": 697.462225
+    },
+    {
+      "task": "Press the Escape key to close the dialog.",
+      "expected": "key Escape",
+      "output": "key Escape",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 3,
+      "ttft_ms": 278.02334,
+      "total_ms": 475.47438600000004
+    },
+    {
+      "task": "Press Enter.",
+      "expected": "key Enter",
+      "output": "key Enter",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 3,
+      "ttft_ms": 200.847693,
+      "total_ms": 437.222087
+    },
+    {
+      "task": "Press the Tab key to move focus.",
+      "expected": "key Tab",
+      "output": "key Tab",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 3,
+      "ttft_ms": 229.409255,
+      "total_ms": 399.030997
+    },
+    {
+      "task": "Press the Backspace key.",
+      "expected": "key Backspace",
+      "output": "key Backspace",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 4,
+      "ttft_ms": 220.249932,
+      "total_ms": 485.48033499999997
+    },
+    {
+      "task": "Go to the next page of results.",
+      "expected": "click 52 left",
+      "output": "click 52 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 764.310374,
+      "total_ms": 1208.090841
+    },
+    {
+      "task": "Go to the previous page of results.",
+      "expected": "click 53 left",
+      "output": "click 53 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 233.686156,
+      "total_ms": 676.021548
+    },
+    {
+      "task": "Scroll down 10 to see more rows.",
+      "expected": "scroll down 10",
+      "output": "scroll down 10",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 279.17370800000003,
+      "total_ms": 712.601862
+    },
+    {
+      "task": "Scroll right by 4 to see more columns.",
+      "expected": "scroll right 4",
+      "output": "scroll right 4",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 263.06073499999997,
+      "total_ms": 617.244737
+    },
+    {
+      "task": "Export the results as CSV.",
+      "expected": "click 54 left",
+      "output": "click 54 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 232.80056599999998,
+      "total_ms": 717.176166
+    },
+    {
+      "task": "Scroll left by 1.",
+      "expected": "scroll left 1",
+      "output": "scroll left 1",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 5,
+      "ttft_ms": 238.356579,
+      "total_ms": 586.958745
+    },
+    {
+      "task": "Fill the first name with Maria.",
+      "expected": "type 61 Maria",
+      "output": "type 61 Maria",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 773.855804,
+      "total_ms": 1210.764005
+    },
+    {
+      "task": "Fill the last name with Garcia.",
+      "expected": "type 62 Garcia",
+      "output": "type 62 Garcia",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 222.97631,
+      "total_ms": 692.257381
+    },
+    {
+      "task": "Fill the city with Berlin.",
+      "expected": "type 63 Berlin",
+      "output": "type 63 Berlin",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 214.393085,
+      "total_ms": 662.949362
+    },
+    {
+      "task": "Submit the form.",
+      "expected": "click 64 left",
+      "output": "click 64 left",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 6,
+      "ttft_ms": 223.978328,
+      "total_ms": 659.711458
+    },
+    {
+      "task": "Press the Page Down key.",
+      "expected": "key PageDown",
+      "output": "key PageDown",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 4,
+      "ttft_ms": 228.159867,
+      "total_ms": 519.577693
+    }
+  ]
+}

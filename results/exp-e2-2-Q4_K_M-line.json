@@ -1,0 +1,44 @@
+{
+  "target": "http://127.0.0.1:8181",
+  "model": "default",
+  "prompt": "You control a browser. Reply with exactly one action and nothing else, in this exact format, for example: click 42 left\nTask: click element 17 with the left mouse button.",
+  "max_tokens": 32,
+  "warmup": 1,
+  "summary": {
+    "runs": 10,
+    "ttft_ms": {
+      "n": 10,
+      "mean": 86.3019099,
+      "min": 82.607856,
+      "p50": 85.84746200000001,
+      "p95": 90.36533535000001,
+      "max": 91.91585400000001
+    },
+    "total_ms": {
+      "n": 10,
+      "mean": 520.3070384,
+      "min": 500.634522,
+      "p50": 511.42291150000005,
+      "p95": 554.7607419000001,
+      "max": 563.9603880000001
+    },
+    "decode_tps": {
+      "n": 10,
+      "mean": 11.541096788481148,
+      "min": 10.592220944983973,
+      "p50": 11.743990584657944,
+      "p95": 12.011998414764811,
+      "max": 12.053757569798927
+    },
+    "completion_tokens": {
+      "n": 10,
+      "mean": 6.0,
+      "min": 6.0,
+      "p50": 6.0,
+      "p95": 6.0,
+      "max": 6.0
+    },
+    "action_ok_rate": 1.0
+  },
+  "errors": 0
+}
