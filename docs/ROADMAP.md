@@ -33,7 +33,7 @@ The user will provide a GPU and wants limited GPU time fully used. Rules:
 
 ## Suggested GPU batches
 
-- **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download.
+- **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download. Command list: `GPU_BATCH_A.md`.
 - **Batch B**: E9 fine-tune (needs traces from earlier phases) then re-run E3.
 - **Batch C**: E8 / E13 speculation with the fine-tuned model.
 

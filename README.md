@@ -7,8 +7,8 @@ Goal: make ~4B open models (primary: Qwen3-4B-Instruct-2507, Apache-2.0; seconda
 ## Status
 
 - Research and licence notes: done (FEAT-001), see `docs/`.
-- Rust benchmark workspace and action-format crate: planned (FEAT-002).
-- No experiments run on real models yet. No performance numbers are claimed anywhere without an entry in `docs/EXPERIMENT_LOG.md`.
+- Rust workspace with action codecs (`lfqlm-actions`) and a streaming benchmark CLI (`lfqlm-bench`): done (FEAT-002).
+- CPU baseline measured with llama.cpp on Qwen3-4B Q4_K_M, see `docs/EXPERIMENT_LOG.md`. No GPU experiments yet. No performance numbers are claimed anywhere without an entry in that log.
 - GPU experiments will run in prepared batches when the user provides a GPU (see `docs/ROADMAP.md`).
 
 ## Layout
@@ -21,7 +21,10 @@ docs/research/action-format.md    JSON vs compact action formats, measured token
 docs/ROADMAP.md                   ranked experiments and the GPU working agreement
 docs/EXPERIMENT_LOG.md            results template and log
 scripts/count_action_tokens.py    token counting for action formats
-crates/ (planned)                 lfqlm-bench, action-format
+crates/lfqlm-actions              Action type, verbose JSON, compact JSON and line codecs
+crates/lfqlm-bench                CLI: run (HTTP benchmark), actions (codec bench), mock (fake server)
+scripts/setup_llama_cpp.sh etc.   build llama.cpp, download GGUF, start server (weights are gitignored)
+docs/GPU_BATCH_A.md               prepared GPU command list (not run)
 ```
 
 ## Key findings so far
