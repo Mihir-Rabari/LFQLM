@@ -1,0 +1,84 @@
+{
+ "natural_end_run": {
+  "prompt": "traces/lookup-copy.txt",
+  "n_predict": 400,
+  "draft_max_1": {
+   "decoded_tokens": 179,
+   "chars": 3517,
+   "sha256": "270bfc506860a86d5d1f0078d2a40ffcd9312746881711efb70aac869a5059a7"
+  },
+  "draft_max_8": {
+   "decoded_tokens": 179,
+   "chars": 3517,
+   "sha256": "270bfc506860a86d5d1f0078d2a40ffcd9312746881711efb70aac869a5059a7"
+  },
+  "identical": true
+ },
+ "n160_runs": {
+  "copy": {
+   "d1_r1": {
+    "chars": 3449,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d1_r2": {
+    "chars": 3449,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d8_r1": {
+    "chars": 3483,
+    "equal_to_d1_r1": false,
+    "d1_r1_is_prefix": true
+   },
+   "d8_r2": {
+    "chars": 3483,
+    "equal_to_d1_r1": false,
+    "d1_r1_is_prefix": true
+   },
+   "d16_r1": {
+    "chars": 3491,
+    "equal_to_d1_r1": false,
+    "d1_r1_is_prefix": true
+   },
+   "d16_r2": {
+    "chars": 3491,
+    "equal_to_d1_r1": false,
+    "d1_r1_is_prefix": true
+   }
+  },
+  "free": {
+   "d1_r1": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d1_r2": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d8_r1": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d8_r2": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d16_r1": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   },
+   "d16_r2": {
+    "chars": 816,
+    "equal_to_d1_r1": true,
+    "d1_r1_is_prefix": true
+   }
+  }
+ },
+ "note": "Text = stdout of llama-lookup with the \" - draft candidate: token=N\" debug lines removed."
+}
