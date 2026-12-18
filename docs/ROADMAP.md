@@ -33,7 +33,7 @@ The user will provide a GPU and wants limited GPU time fully used. Rules:
 
 ## CPU status
 
-Measured on the sandbox CPU, see `EXPERIMENT_LOG.md`: E1 (EXP-E1-1 Qwen, EXP-E1-2 Gemma tokenizer), E2 (EXP-E2-1, EXP-E2-2), E3 (EXP-E3-1), E4 (EXP-E4-1, EXP-E4-2 output equality, `llama-lookup` only), E5 CPU part (EXP-E5-1, EXP-E5-2 with cache hit counts), E6 CPU part (EXP-E6-1), E11 (EXP-E11-1: speed and E3; EXP-E1-2: tokenizer counts; E5 and E6 on Gemma not run), E7 CPU-sized needle check only (EXP-E7-2, up to 5.9K tokens; the real E7 needs the GPU). Not run: E7 full, E8 to E10, E12, E13 (GPU batches).
+Measured on the sandbox CPU, see `EXPERIMENT_LOG.md`: E1 (EXP-E1-1 Qwen, EXP-E1-2 Gemma tokenizer), E2 (EXP-E2-1, EXP-E2-2), E3 (EXP-E3-1 on 40 tasks, EXP-E3-2 on 185 tasks), E4 (EXP-E4-1, EXP-E4-2 output equality, EXP-E4-3 agent prompts, EXP-E4-4 draft-max 1 explained; `llama-lookup` only, draft-model `-md` not run), E5 CPU part (EXP-E5-1, EXP-E5-2 with cache hit counts, EXP-E5-3 Gemma), E6 CPU part (EXP-E6-1, EXP-E6-3 on 185 tasks, EXP-E6-2 Gemma), E11 (EXP-E11-1: speed and E3; EXP-E1-2: tokenizer counts; E5 and E6 on Gemma in EXP-E5-3 and EXP-E6-2), E7 CPU-sized needle check only (EXP-E7-2, up to 5.9K tokens; the real E7 needs the GPU). Not run: E7 full, E8 to E10, E12, E13 (GPU batches).
 
 ## Suggested GPU batches
 
