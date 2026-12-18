@@ -271,3 +271,97 @@ By verb on Gemma, mean tokens verbose / compact / line: click 15.93 / 13.93 / 4.
 - Raw results files: `results/exp-e7-2-needle-cpu-f16.json`, `results/exp-e7-2-needle-cpu-q8.json`.
 - Observations and limits: 18 requests in total across both variants, one needle type (a short passcode) and one run per cell. Contexts are at most 5.9K true tokens, far below the 32K to 64K that motivates E7. A 100% pass rate at this length gives little power to see a quality loss from KV quantisation. The CPU slow-down comes from the CPU flash-attention path with a quantised cache and says nothing about GPU speed. No accuracy eval (E3) was run with quantised KV.
 - Conclusion / next step: q8_0 KV halves KV memory and did not break retrieval at 5.9K tokens on CPU. The real E7 (long context, speed, accuracy) stays in GPU Batch A.
+
+## CPU follow-up 2 (E5 and E6 on Gemma, larger E3 set, E4 on agent prompts, n_drafted explained)
+
+Same hardware and software as the CPU batches above (8 vCPUs, shared VM, llama.cpp b6000 CPU build, `-t 8 -np 1`, `-c 4096`, temperature 0), Qwen3-4B-Instruct-2507 Q4_K_M and Gemma 3 4B it Q4_K_M (files as in EXP-E2-1 and EXP-E11-1). Dates are the sandbox clock, 2026-12-18. Repo commit before these runs: f6ad8b5. The VM load average was about 9 during the runs (our own 8 threads), and latencies drift between sessions (see EXP-E3-2), so compare numbers only within one entry.
+
+### EXP-E6-2: grammar-constrained line format on Gemma 3 4B (40-task eval)
+- Roadmap ID: E6 / E11 (CPU part).
+- Workload: `eval/actions.jsonl` (40 tasks), line format, `grammars/line.gbnf`, same prompts as EXP-E11-1. Single run.
+- Command: `lfqlm-bench eval --url http://127.0.0.1:8181 --action-format line --max-tokens 64 --grammar-file grammars/line.gbnf` (script `.work/body_g56.sh`, Gemma server).
+- Metrics (n=40; unconstrained numbers from EXP-E11-1):
+
+| Variant | Parses | Exact match | Mean completion tokens | Mean total ms | p95 total ms |
+|---|---|---|---|---|---|
+| unconstrained | 85% | 77.5% | 6.15 | 745 | 1429 |
+| grammar | 100% | 92.5% | 6.275 | 753 | 1459 |
+
+Exact match by verb (correct / tasks), grammar vs unconstrained: click 16/18 vs 10/18, type 7/8 vs 7/8, navigate 4/4, scroll 5/5, key 5/5.
+- Raw results file: `results/gemma/exp-e6-2-eval-line-grammar.json`.
+- Observations: the grammar forces a button after the id, which removes the missing-button outputs (`click 13`) that caused most of the Gemma line failures. 6 more tasks became correct, all clicks. The remaining wrong outputs are `click 1 middle` (expected right), `type 10 hunter2` (wrong id) and `navigate 44` for a click task. Decode steps per action are unchanged (6.275 vs 6.15 tokens), latency is 8 ms (1.2%) higher, inside the spread of a single run. n=40 and one run per variant.
+- Conclusion / next step: on Gemma, the grammar takes the line format from 77.5% to 92.5% exact, mostly by fixing a missing field that a prompt change might also fix. Qwen is in EXP-E6-1 and EXP-E6-3.
+
+### EXP-E5-3: prefix cache on a 20-turn trace, Gemma 3 4B Q4_K_M
+- Roadmap ID: E5 (CPU part) / E11.
+- Workload and command: as EXP-E5-2 (`traces/browser-20turn.json`, `--max-tokens 16`, warm pass then cold pass with `cache_prompt: false`), `-c 4096`. The Gemma chat template adds BOS and a different wrapper, so prompt lengths differ (1043 to 1804 tokens).
+- Metrics (turns 2 to 20, n=19; Qwen EXP-E5-2 in brackets):
+  - warm: TTFT mean 612 ms (809), p50 665 (888), p95 742 (938), min 393 (496), max 750 (952). `cached_tokens` 1049 to 1770 of 1078 to 1804 prompt tokens; new tokens per turn 29 to 44, mean 36.1 (35.9); 97.5% of prompt tokens from cache (97.4%).
+  - cold: TTFT mean 16090 ms (20034), p50 16117, p95 20094, min 11649, max 20435; `cached_tokens` 0 on all turns.
+  - ratio cold / warm mean: 26.3x (24.8x). Turn 1: 11243 ms warm pass (5 tokens of 1043 cached, from the shared start of the earlier run's prompt), 11254 ms cold pass.
+- Raw results file: `results/gemma/exp-e5-3-trace.json`.
+- Observations: prefix caching works on Gemma 3 in llama-server b6000 with the same pattern as Qwen: only the 29 to 44 new tokens are evaluated per turn. Absolute TTFTs are lower than Qwen's here because Gemma's prefill ran at about 90 tokens/s against about 72 for Qwen in EXP-E5-1 (mean cold TTFT per prompt token 11.2 ms vs 14.3 ms; the Qwen run may also have been slowed by other load on the shared VM, not checked). Gemma 3 uses sliding-window attention layers, and the cache hits were still full-prefix, so on this build and `-c 4096` the window did not force re-evaluation. One run, one trace, 4096 context only.
+- Conclusion / next step: E5 holds on both models on CPU (about 25x to 26x mean TTFT cut over turns 2 to 20).
+
+### EXP-E3-2: larger action eval (185 tasks), Qwen3-4B Q4_K_M, three formats
+- Roadmap ID: E3.
+- Workload: `eval/actions-large.jsonl`, 185 tasks written by `scripts/gen_eval_large.py` (fixed seed): 102 click (22% right or middle button), 28 type, 27 key, 16 scroll, 12 navigate; 18 page layouts (4 to 5 elements with ids from 7 to 625), 4 to 5 wordings per verb. None of the 6 few-shot examples and none of the 40 original task strings is reused (`eval/actions.jsonl` is unchanged so EXP-E3-1 stays reproducible). Same system prompt and the same 6 few-shot turns as EXP-E3-1. Single run per format.
+- Command: `lfqlm-bench eval --url http://127.0.0.1:8181 --eval-file eval/actions-large.jsonl --action-format <line|compact-json|verbose-json> --max-tokens 64` (script `.work/body_e3b.sh`).
+- Metrics (n=185; EXP-E3-1 n=40 in brackets):
+
+| Format | Parses | Exact match | Mean completion tokens | Mean total ms | p95 total ms |
+|---|---|---|---|---|---|
+| line | 98.9% (97.5%) | 97.8% (95.0%) | 7.41 (6.1) | 1361 (778) | 2175 (1446) |
+| compact JSON | 70.3% (75.0%) | 69.2% (72.5%) | 14.75 (13.7) | 2083 (1498) | 3083 (2231) |
+| verbose JSON | 79.5% (87.5%) | 78.4% (85.0%) | 17.11 (16.2) | 2292 (1720) | 3186 (2384) |
+
+Exact match by verb, correct / tasks (line, compact, verbose): click 101/102, 46/102, 63/102; type 28/28 in all three; navigate 12/12 in all three; scroll 16/16 in all three; key 24/27, 26/27, 26/27.
+- Raw results files: `results/exp-e3-2-{line,compact-json,verbose-json}.json`.
+- Observations: every JSON parse failure is a click without the `button` field (compact 55 of 102 click tasks, verbose 38 of 102); no other JSON verb failed to parse. The line format missed 4 tasks: 3 key tasks (`type 419 backspace`, `key right arrow`, `key Page Down` instead of `key PageDown`) and one wrong id (`click 422 middle` for `click 421 left`). With n=185 the binomial standard error of the line exact rate is about 1.1 points (95% interval roughly 95.6% to 99.9%), of compact JSON about 3.4 points. The gaps between line and JSON (19 to 29 points) are far outside that, the 2.8-point gap to the 40-task line number is not. Latencies are 1.5x to 1.7x higher than in EXP-E3-1 for the same formats and similar token counts, so the VM was slower in this session (other load, not investigated); token counts are the reliable comparison. Mean completion tokens for the line format rose from 6.1 to 7.4 because this set has more type, key and navigate tasks with longer payloads.
+- Conclusion / next step: the earlier result holds on a set 4.6x larger: the line format is both the most accurate and the shortest, and JSON loses on a missing default field rather than on the model's understanding. Testing a prompt that states the default button is still open.
+
+### EXP-E6-3: line grammar on the 185-task set (Qwen3-4B Q4_K_M)
+- Roadmap ID: E6.
+- Workload and command: as EXP-E3-2 line format with `--grammar-file grammars/line.gbnf`, same server session, single run.
+- Metrics (n=185; unconstrained line from EXP-E3-2):
+
+| Variant | Parses | Exact match | Mean completion tokens | Mean total ms | p95 total ms |
+|---|---|---|---|---|---|
+| unconstrained | 98.9% | 97.8% | 7.41 | 1361 | 2175 |
+| grammar | 100% | 98.4% | 7.41 | 1371 | 2224 |
+
+- Raw results file: `results/exp-e6-3-line-grammar-large.json`.
+- Observations: the grammar removed both parse failures (181 to 182 exact, 183 to 185 valid; one task changed from wrong to right). Remaining wrong: `type 419 backspace`, `key rightarrow` (grammar allows any single word, the expected value is `ArrowRight`), `click 422 middle`. Tokens per action are identical and latency is 10 ms (0.7%) higher, inside single-run spread. The grammar cannot fix wrong ids or wrong key names.
+- Conclusion / next step: constrained decoding costs about nothing on CPU here and guarantees parseable output, but its accuracy effect on Qwen is one task out of 185.
+
+### EXP-E4-3: prompt lookup on multi-turn agent prompts, with a draft-max 0 control
+- Roadmap ID: E4.
+- Workload: four raw Qwen chat-format prompts generated by `scripts/gen_lookup_traces.py` (system prompt with tool schemas, earlier assistant `<tool_call>` turns, tool results as `<tool_response>` user turns, deterministic content). `traces/lookup-agent-web-answer.txt` (2117 prompt tokens, snapshot of two shop pages, ask for a list with names, prices and links copied from them), `lookup-agent-web-action.txt` (2094, same snapshots, ask to add the cheapest Aero laptop to the cart), `lookup-agent-code-edit.txt` (842, a 55-line Python file, ask for an `edit_file` call), `lookup-agent-api-triage.txt` (1354, a JSON list of 12 issues, ask for a triage list with ids and urls). The content is synthetic but the structure follows real tool-calling transcripts. They are not logs of a real deployed agent.
+- Command: `llama-lookup -m models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -t 8 -c 4096 -b 4096 -f traces/<prompt>.txt -n 300 --temp 0 --top-k 1 --draft-max <0|1|8|16> --seed 1`, 2 runs each (32 runs, `.work/e43.sh`). `-b 4096` is needed because the default batch size 2048 aborts on prompts above 2048 tokens (assertion `n_tokens_all <= n_batch`). `--draft-max 0` is a true no-speculation baseline (no drafts are ever proposed). Parsed with `scripts/parse_lookup.py`.
+- Metrics (decode tok/s, mean of 2 runs, speed-up against draft-max 0; run to run spread was under 0.5 tok/s except api-triage draft-max 1, 9.96 to 10.54):
+
+| Prompt | draft-max 0 | draft-max 1 | draft-max 8 | draft-max 16 |
+|---|---|---|---|---|
+| web-answer (copy names, prices, links) | 8.97 | 9.38 (1.05x) | 14.60 (1.63x) | 13.21 (1.47x) |
+| web-action (short tool call after reasoning) | 9.04 | 9.03 (1.00x) | 10.73 (1.19x) | 9.19 (1.02x) |
+| code-edit (`edit_file` with copied code) | 10.41 | 11.59 (1.11x) | 16.35 (1.57x) | 13.98 (1.34x) |
+| api-triage (ids, titles, urls from JSON) | 9.80 | 10.25 (1.05x) | 14.03 (1.43x) | 13.22 (1.35x) |
+
+Draft acceptance (n_accept / n_drafted) at draft-max 8 / 16: web-answer 196/427 = 45.9% and 204/581 = 35.1%; web-action 105/352 = 29.8% and 107/533 = 20.1%; code-edit 118/271 = 43.5% and 123/422 = 29.1%; api-triage 166/350 = 47.4% and 174/511 = 34.1%.
+- Output check against the draft-max 0 text (generated part only, at temperature 0):
+  - code-edit and api-triage: identical until the end of the answer; the speculative runs differ only in the last 4 characters after the `-n` limit or end-of-turn (`llama-lookup` verifies whole draft batches and can emit a token or two past the end). For code-edit draft-max 1 equals the baseline except for a trailing newline.
+  - web-answer: draft-max 8 and 16 byte-identical (667 characters); draft-max 1 diverged at character 410 and ended earlier (224 tokens vs 282).
+  - web-action: all draft-max 1, 8 and 16 runs diverged from the baseline at character 107 (second sentence of the reasoning: "Looking at the results on page 2" instead of "From the second page results"), and the three speculative settings agree with each other except for the end. Both versions end with a valid `browser_click` call, but with different element ids (baseline 51, speculative 50), neither of which was checked against the page.
+  - The runs repeat exactly (the two runs per setting have the same hash), so this is deterministic, not run-to-run noise.
+- Raw results file: `results/exp-e4-3-agent-traces.json` (per run: tokens, seconds, tok/s, n_drafted, n_accept, equality flags, first differing character).
+- Observations: on agent prompts where the answer copies ids, urls and code from the tool results, prompt lookup gave 1.4x to 1.6x at draft-max 8, less than the 2.8x on the log copy prompt of EXP-E4-1, because only part of each answer is copy (the model also writes its own reasoning and markup) and acceptance falls to 30% to 47%. Draft-max 8 beat 16 on every prompt. When the answer is mostly new text (web-action) the gain is 1.19x, and a bare action line of 5 to 10 tokens leaves little to speculate on. Output equality does not hold in general: with a quantised model on this CPU the logits of a multi-token verification batch differ slightly from single-token decoding, and when two candidate tokens are close the greedy choice flips. This was not checked at the logit level; it is the inference from deterministic divergence that appears only with drafting. EXP-E4-2's byte equality was on prompts with a sharp, copy-dominated output.
+- Conclusion / next step: prompt lookup is a 1.2x to 1.6x gain on agent turns that quote tool output and about nothing for short actions, and it may change the text of free-form reasoning. Not available in `llama-server` b6000. The draft-model variant (`-md` with a small Qwen3 GGUF) was not run.
+
+### EXP-E4-4: why `n_drafted` was 74 at `--draft-max 1` (EXP-E4-1, EXP-E4-2)
+- Roadmap ID: E4 (investigation).
+- Source reading (`examples/lookup/lookup.cpp`, `common/ngram-cache.cpp` in b6000): the loop drafts up to `--draft-max` tokens from the n-gram cache after every accepted token (`common_ngram_cache_draft(..., n_draft, ...)`), then verifies the whole draft in one `llama_decode`. `--draft-max 1` therefore means 1 drafted token per step, not "no drafting". `n_drafted` adds `draft.size() - 1` each step. The repeated-text prompt gives n-gram matches nearly every step.
+- Controlled run: `llama-lookup` on `traces/lookup-copy.txt`, `-n 160`, `--draft-max 0` (no drafts), 2 runs: n_drafted 0, decode 9.81 and 9.86 tok/s, 160 target runs. Earlier draft-max 1 runs on the same prompt: n_drafted 74, n_accept 72 (97.3%), decode 11.51 and 11.50 tok/s, only 14 single-token target runs in the tool's own `eval time` line (the rest are 2-token batches, which `llama_perf` counts as prompt eval, so the line looks like 14 tokens decoded).
+- Results (draft-max 0 / 1 / 8 / 16, tok/s mean of 2): 9.84 / 11.51 / 27.61 / 26.07, so speed-ups over the true baseline are 1.17x / 2.81x / 2.65x. EXP-E4-1 used draft-max 1 as its baseline and reported 2.4x and 2.3x for draft-max 8 and 16; those numbers understated the gain over no speculation. The free-text prompt is not affected: its draft-max 1 runs had n_drafted 3 and 0 accepted, so they were already close to plain decoding (11.48 tok/s).
+- Output check on the copy prompt against draft-max 0: identical at draft-max 1; at draft-max 8 and 16 identical up to the `-n 160` limit and different only in the 2 to 8 characters that the final draft batch adds beyond it.
+- Raw results file: `results/exp-e4-3-copy-draft0.json`.
+- Conclusion: explained. The 74 drafted tokens are real drafts (one per step with a 97% hit rate), not a counter bug. The "baseline" in EXP-E4-1 was a 1-token speculation run that happened to equal the server's decode speed (11.5 tok/s). The server figure itself differs between sessions (here 9.8 for a 1.5K-token context, 9.0 to 10.4 on the agent prompts), so speed-ups are only valid within one run set.
