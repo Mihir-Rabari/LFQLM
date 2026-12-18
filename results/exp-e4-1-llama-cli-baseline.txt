@@ -1,0 +1,5 @@
+llama_perf_context_print:        load time =     930.63 ms
+llama_perf_context_print: prompt eval time =   19653.04 ms /  1493 tokens (   13.16 ms per token,    75.97 tokens per second)
+llama_perf_context_print:        eval time =   16678.94 ms /   159 runs   (  104.90 ms per token,     9.53 tokens per second)
+llama_perf_context_print:       total time =   36459.20 ms /  1652 tokens
+llama_perf_context_print:    graphs reused =          0

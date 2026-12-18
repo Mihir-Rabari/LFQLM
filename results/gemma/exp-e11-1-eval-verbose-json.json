@@ -1,0 +1,457 @@
+{
+  "target": "http://127.0.0.1:8181",
+  "format": "verbose_json",
+  "grammar": false,
+  "tasks": 40,
+  "request_errors": 0,
+  "valid_rate": 0.95,
+  "exact_rate": 0.9,
+  "completion_tokens": {
+    "n": 40,
+    "mean": 16.625,
+    "min": 12.0,
+    "p50": 17.0,
+    "p95": 20.049999999999997,
+    "max": 25.0
+  },
+  "total_ms": {
+    "n": 40,
+    "mean": 1707.1606149250001,
+    "min": 1186.409032,
+    "p50": 1667.8524815,
+    "p95": 2358.9696099,
+    "max": 2536.124323
+  },
+  "ttft_ms": {
+    "n": 40,
+    "mean": 285.11514259999996,
+    "min": 94.887967,
+    "p50": 218.0795205,
+    "p95": 661.934774,
+    "max": 789.416863
+  },
+  "by_verb": {
+    "click": [
+      16,
+      18
+    ],
+    "key": [
+      4,
+      5
+    ],
+    "navigate": [
+      4,
+      4
+    ],
+    "scroll": [
+      5,
+      5
+    ],
+    "type": [
+      7,
+      8
+    ]
+  },
+  "results": [
+    {
+      "task": "Open the sign in form.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":3,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":3,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 94.887967,
+      "total_ms": 1447.344019
+    },
+    {
+      "task": "Go to the pricing page by clicking its link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":2,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":2,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 244.94692500000002,
+      "total_ms": 1600.2779070000001
+    },
+    {
+      "task": "Type 'wireless mouse' into the search box.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":4,\"text\":\"wireless mouse\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":4,\"text\":\"wireless mouse\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 232.885385,
+      "total_ms": 1654.405941
+    },
+    {
+      "task": "Open the Home link in a context menu.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":1,\"button\":\"right\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":1,\"button\":\"right\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 309.42431799999997,
+      "total_ms": 1664.892714
+    },
+    {
+      "task": "Submit the search.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":5,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":5,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 191.338579,
+      "total_ms": 1548.3009490000002
+    },
+    {
+      "task": "Enter the email alice@example.com.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":10,\"text\":\"alice@example.com\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":10,\"text\":\"alice@example.com\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 21,
+      "ttft_ms": 661.618024,
+      "total_ms": 2448.095416
+    },
+    {
+      "task": "Enter the password hunter2.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":11,\"text\":\"hunter2\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":10,\"text\":\"hunter2\"}}",
+      "valid": true,
+      "exact": false,
+      "completion_tokens": 18,
+      "ttft_ms": 187.946134,
+      "total_ms": 1712.025059
+    },
+    {
+      "task": "Tick the remember me box.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":12,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":12,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 219.002707,
+      "total_ms": 1670.8122489999998
+    },
+    {
+      "task": "Press the log in button.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":13,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":13,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 198.713038,
+      "total_ms": 1688.700189
+    },
+    {
+      "task": "I forgot my password, open the recovery link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":14,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":14,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 229.957203,
+      "total_ms": 1785.489503
+    },
+    {
+      "task": "Add the item to the cart.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":21,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":21}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 789.416863,
+      "total_ms": 1879.013081
+    },
+    {
+      "task": "Open the reviews.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":24,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":24,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 201.945789,
+      "total_ms": 1620.960258
+    },
+    {
+      "task": "Open the product photo in a new tab with a middle click.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":23,\"button\":\"middle\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":23,\"button\":\"middle\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 247.23758700000002,
+      "total_ms": 1697.4521579999998
+    },
+    {
+      "task": "Buy the item immediately.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":25,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 203.408938,
+      "total_ms": 1646.466124
+    },
+    {
+      "task": "Scroll down by 5 to read the description.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":5}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":5}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 232.185645,
+      "total_ms": 1676.365098
+    },
+    {
+      "task": "Scroll back up by 2.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":2}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"up\",\"amount\":2}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 211.131008,
+      "total_ms": 1579.078066
+    },
+    {
+      "task": "Navigate to https://news.ycombinator.com.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://news.ycombinator.com\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://news.ycombinator.com\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 20,
+      "ttft_ms": 642.990879,
+      "total_ms": 2354.278778
+    },
+    {
+      "task": "Open the website https://www.wikipedia.org.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.wikipedia.org\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://www.wikipedia.org\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 18,
+      "ttft_ms": 238.69912,
+      "total_ms": 1768.458756
+    },
+    {
+      "task": "Go to https://example.com/docs/intro.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://example.com/docs/intro\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://example.com/docs/intro\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 20,
+      "ttft_ms": 291.084118,
+      "total_ms": 1979.558756
+    },
+    {
+      "task": "Open https://github.com/ggml-org/llama.cpp.",
+      "expected": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://github.com/ggml-org/llama.cpp\"}}",
+      "output": "{\"action\":\"navigate\",\"arguments\":{\"url\":\"https://github.com/ggml-org/llama.cpp\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 25,
+      "ttft_ms": 310.637833,
+      "total_ms": 2536.124323
+    },
+    {
+      "task": "Click the News link.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":33,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":33,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 200.08435,
+      "total_ms": 1650.805878
+    },
+    {
+      "task": "Write 'see you at noon' in the message box.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":41,\"text\":\"see you at noon\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":41,\"text\":\"see you at noon\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 20,
+      "ttft_ms": 598.320882,
+      "total_ms": 2302.8884860000003
+    },
+    {
+      "task": "Send the message.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":42,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":42,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 191.79205,
+      "total_ms": 1592.767018
+    },
+    {
+      "task": "Write 'thanks a lot' in the message box.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":41,\"text\":\"thanks a lot\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":41,\"text\":\"thanks a lot\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 19,
+      "ttft_ms": 237.714484,
+      "total_ms": 1871.023606
+    },
+    {
+      "task": "Go back to the inbox.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":44,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":44,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 202.14896800000002,
+      "total_ms": 1718.002636
+    },
+    {
+      "task": "Press the Escape key to close the dialog.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Escape\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 229.954519,
+      "total_ms": 1214.736668
+    },
+    {
+      "task": "Press Enter.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Enter\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 189.881294,
+      "total_ms": 1197.5515480000001
+    },
+    {
+      "task": "Press the Tab key to move focus.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Tab\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 209.16048600000002,
+      "total_ms": 1186.409032
+    },
+    {
+      "task": "Press the Backspace key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Backspace\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 12,
+      "ttft_ms": 190.515869,
+      "total_ms": 1198.879471
+    },
+    {
+      "task": "Go to the next page of results.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":52,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":52}}",
+      "valid": false,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 647.392746,
+      "total_ms": 1724.854245
+    },
+    {
+      "task": "Go to the previous page of results.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":53,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":53,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 213.694092,
+      "total_ms": 1681.429836
+    },
+    {
+      "task": "Scroll down 10 to see more rows.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":10}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"down\",\"amount\":10}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 232.227721,
+      "total_ms": 1757.7730379999998
+    },
+    {
+      "task": "Scroll right by 4 to see more columns.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":4}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"right\",\"amount\":4}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 236.01556300000001,
+      "total_ms": 1631.925508
+    },
+    {
+      "task": "Export the results as CSV.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":54,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":54,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 217.15633400000002,
+      "total_ms": 1661.2118649999998
+    },
+    {
+      "task": "Scroll left by 1.",
+      "expected": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":1}}",
+      "output": "{\"action\":\"scroll\",\"arguments\":{\"direction\":\"left\",\"amount\":1}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 16,
+      "ttft_ms": 197.698385,
+      "total_ms": 1529.939905
+    },
+    {
+      "task": "Fill the first name with Maria.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":61,\"text\":\"Maria\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":61,\"text\":\"Maria\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 667.953024,
+      "total_ms": 2100.649907
+    },
+    {
+      "task": "Fill the last name with Garcia.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":62,\"text\":\"Garcia\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":62,\"text\":\"Garcia\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 213.10665500000002,
+      "total_ms": 1656.611305
+    },
+    {
+      "task": "Fill the city with Berlin.",
+      "expected": "{\"action\":\"type\",\"arguments\":{\"id\":63,\"text\":\"Berlin\"}}",
+      "output": "{\"action\":\"type\",\"arguments\":{\"id\":63,\"text\":\"Berlin\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 191.93914900000001,
+      "total_ms": 1692.15268
+    },
+    {
+      "task": "Submit the form.",
+      "expected": "{\"action\":\"click\",\"arguments\":{\"id\":64,\"button\":\"left\"}}",
+      "output": "{\"action\":\"click\",\"arguments\":{\"id\":64,\"button\":\"left\"}}",
+      "valid": true,
+      "exact": true,
+      "completion_tokens": 17,
+      "ttft_ms": 189.472195,
+      "total_ms": 1635.438553
+    },
+    {
+      "task": "Press the Page Down key.",
+      "expected": "{\"action\":\"key\",\"arguments\":{\"name\":\"PageDown\"}}",
+      "output": "{\"action\":\"key\",\"arguments\":{\"name\":\"Page Down\"}}",
+      "valid": true,
+      "exact": false,
+      "completion_tokens": 13,
+      "ttft_ms": 208.918878,
+      "total_ms": 1323.274068
+    }
+  ]
+}

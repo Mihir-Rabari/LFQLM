@@ -1,0 +1,122 @@
+[
+ {
+  "workload": "copy",
+  "draft_max": 1,
+  "run": 1,
+  "decoded_tokens": 161,
+  "decode_s": 13.987,
+  "tok_s": 11.511,
+  "n_drafted": 74,
+  "accept_pct": 97.297
+ },
+ {
+  "workload": "copy",
+  "draft_max": 1,
+  "run": 2,
+  "decoded_tokens": 161,
+  "decode_s": 13.999,
+  "tok_s": 11.501,
+  "n_drafted": 74,
+  "accept_pct": 97.297
+ },
+ {
+  "workload": "copy",
+  "draft_max": 8,
+  "run": 1,
+  "decoded_tokens": 166,
+  "decode_s": 6.007,
+  "tok_s": 27.635,
+  "n_drafted": 149,
+  "accept_pct": 90.604
+ },
+ {
+  "workload": "copy",
+  "draft_max": 8,
+  "run": 2,
+  "decoded_tokens": 166,
+  "decode_s": 6.017,
+  "tok_s": 27.586,
+  "n_drafted": 149,
+  "accept_pct": 90.604
+ },
+ {
+  "workload": "copy",
+  "draft_max": 16,
+  "run": 1,
+  "decoded_tokens": 170,
+  "decode_s": 6.458,
+  "tok_s": 26.325,
+  "n_drafted": 219,
+  "accept_pct": 66.21
+ },
+ {
+  "workload": "copy",
+  "draft_max": 16,
+  "run": 2,
+  "decoded_tokens": 170,
+  "decode_s": 6.586,
+  "tok_s": 25.814,
+  "n_drafted": 219,
+  "accept_pct": 66.21
+ },
+ {
+  "workload": "free",
+  "draft_max": 1,
+  "run": 1,
+  "decoded_tokens": 161,
+  "decode_s": 14.019,
+  "tok_s": 11.484,
+  "n_drafted": 3,
+  "accept_pct": 0.0
+ },
+ {
+  "workload": "free",
+  "draft_max": 1,
+  "run": 2,
+  "decoded_tokens": 161,
+  "decode_s": 14.447,
+  "tok_s": 11.145,
+  "n_drafted": 3,
+  "accept_pct": 0.0
+ },
+ {
+  "workload": "free",
+  "draft_max": 8,
+  "run": 1,
+  "decoded_tokens": 161,
+  "decode_s": 14.223,
+  "tok_s": 11.32,
+  "n_drafted": 24,
+  "accept_pct": 0.0
+ },
+ {
+  "workload": "free",
+  "draft_max": 8,
+  "run": 2,
+  "decoded_tokens": 161,
+  "decode_s": 14.357,
+  "tok_s": 11.214,
+  "n_drafted": 24,
+  "accept_pct": 0.0
+ },
+ {
+  "workload": "free",
+  "draft_max": 16,
+  "run": 1,
+  "decoded_tokens": 161,
+  "decode_s": 14.479,
+  "tok_s": 11.12,
+  "n_drafted": 48,
+  "accept_pct": 0.0
+ },
+ {
+  "workload": "free",
+  "draft_max": 16,
+  "run": 2,
+  "decoded_tokens": 161,
+  "decode_s": 14.753,
+  "tok_s": 10.913,
+  "n_drafted": 48,
+  "accept_pct": 0.0
+ }
+]

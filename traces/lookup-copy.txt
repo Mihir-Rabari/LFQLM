@@ -1,0 +1,50 @@
+<|im_start|>user
+Here is a service log:
+2025-03-14T10:00:13Z INFO payment-gateway cache hit for key user:676
+2025-03-14T10:01:47Z INFO mail-worker request completed in 384 ms
+2025-03-14T10:02:15Z INFO mail-worker request completed in 48 ms
+2025-03-14T10:03:15Z WARN cart-api retrying upstream call, attempt 256
+2025-03-14T10:04:46Z ERROR cart-api connection refused by db-856.internal:5432
+2025-03-14T10:05:47Z INFO payment-gateway job 652 finished
+2025-03-14T10:06:13Z INFO mail-worker job 416 finished
+2025-03-14T10:07:18Z INFO auth-service job 889 finished
+2025-03-14T10:08:17Z INFO cart-api request completed in 563 ms
+2025-03-14T10:09:53Z ERROR search-index failed to parse payload at offset 845
+2025-03-14T10:10:50Z INFO auth-service job 594 finished
+2025-03-14T10:11:55Z INFO search-index request completed in 570 ms
+2025-03-14T10:12:23Z INFO mail-worker request completed in 643 ms
+2025-03-14T10:13:30Z WARN mail-worker slow query took 805 ms
+2025-03-14T10:14:29Z WARN mail-worker slow query took 380 ms
+2025-03-14T10:15:25Z INFO payment-gateway job 808 finished
+2025-03-14T10:16:41Z INFO mail-worker cache hit for key user:547
+2025-03-14T10:17:14Z INFO cart-api cache hit for key user:633
+2025-03-14T10:18:58Z INFO mail-worker cache hit for key user:178
+2025-03-14T10:19:12Z INFO payment-gateway cache hit for key user:441
+2025-03-14T10:20:30Z INFO mail-worker job 818 finished
+2025-03-14T10:21:47Z INFO search-index job 518 finished
+2025-03-14T10:22:27Z WARN auth-service retrying upstream call, attempt 977
+2025-03-14T10:23:54Z WARN auth-service retrying upstream call, attempt 758
+2025-03-14T10:24:38Z INFO mail-worker job 851 finished
+2025-03-14T10:25:11Z INFO cart-api job 365 finished
+2025-03-14T10:26:17Z WARN search-index retrying upstream call, attempt 635
+2025-03-14T10:27:28Z WARN auth-service retrying upstream call, attempt 796
+2025-03-14T10:28:41Z INFO payment-gateway cache hit for key user:410
+2025-03-14T10:29:45Z INFO payment-gateway cache hit for key user:421
+2025-03-14T10:30:45Z INFO payment-gateway cache hit for key user:894
+2025-03-14T10:31:34Z INFO cart-api cache hit for key user:709
+2025-03-14T10:32:19Z INFO payment-gateway request completed in 190 ms
+2025-03-14T10:33:47Z INFO payment-gateway request completed in 506 ms
+2025-03-14T10:34:19Z INFO search-index cache hit for key user:14
+2025-03-14T10:35:46Z WARN mail-worker slow query took 634 ms
+2025-03-14T10:36:42Z INFO payment-gateway job 889 finished
+2025-03-14T10:37:59Z ERROR auth-service timeout after 931 ms waiting for lock
+2025-03-14T10:38:35Z ERROR cart-api timeout after 418 ms waiting for lock
+2025-03-14T10:39:13Z INFO cart-api job 420 finished
+2025-03-14T10:40:20Z INFO auth-service request completed in 461 ms
+2025-03-14T10:41:16Z INFO search-index job 63 finished
+2025-03-14T10:42:16Z INFO mail-worker request completed in 559 ms
+2025-03-14T10:43:23Z INFO mail-worker request completed in 82 ms
+2025-03-14T10:44:26Z ERROR cart-api connection refused by db-659.internal:5432
+
+Copy every ERROR line from the log exactly as written, one per line, and write nothing else.<|im_end|>
+<|im_start|>assistant
