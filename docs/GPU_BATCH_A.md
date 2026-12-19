@@ -1,6 +1,21 @@
-# GPU Batch A: command list (prepared, not run)
+# GPU Batch A: command list (llama.cpp part run on a Colab T4, vLLM part not run)
 
-Status: **ready, not run.** All CPU prep items below are done (checked at the end of the CPU batch, see `EXPERIMENT_LOG.md`). The user plans to use Google Colab, so a notebook and runner are prepared (section "Run it on Google Colab" below); they have only been tested on CPU against the mock server. The sections after that (Needs, Commands) are the manual path for a machine with a 24 GB GPU.
+Status: **llama.cpp part done on 2026-12-19** on a Colab Tesla T4 (15360 MiB, cc 7.5, driver 580.82.07, CUDA 13.0.88). 4 jobs and 18 tasks all `ok`. Results are in `results/` and logged as EXP-BATCHA-1, EXP-E10-1, EXP-E7-3, EXP-E7-4, EXP-E5-4 and EXP-E6-4 in `EXPERIMENT_LOG.md`.
+
+| Part | State |
+|---|---|
+| E10 llama.cpp Q4_K_M and Q8_0 | ran (bench and 185-task eval) |
+| E7 llama.cpp KV f16, q8_0, q4_0 (needle, eval, bench) | ran (needle at 8.6K, 17.2K, 30K true tokens) |
+| E5 trace on llama.cpp | ran |
+| E6 grammar on llama.cpp | ran |
+| vLLM bf16 baseline, prefix cache on and off | not run (T4: no bf16, no FlashAttention-2) |
+| vLLM FP8 weights, FP8 KV, AWQ | not run (T4 has no FP8; needs L4, A100 or H100) |
+| E6 with XGrammar in vLLM | not part of the runner, not run |
+| E8 EAGLE or Medusa, E13 draft model, E9 LoRA, E12 | not part of Batch A, not run |
+
+The text below is the original plan and was written before the run. Flags that the T4 run exercised and that worked with b6000: `-ngl 99 -fa -np 1 -c 34816`, `-ctk/-ctv q8_0` and `q4_0`, `--grammar-file`. The Colab notebook, `setup_colab.sh`, the CUDA build of b6000 with toolkit 13.0 and the results push to a `colab-results-*` branch all worked. Not exercised: everything vLLM. Things the run did not record: KV buffer sizes, free VRAM, the llama.cpp commit hash, the VM CPU. Expected runtime turned out to be about 17 minutes for the T4 plan (status timestamps), excluding setup.
+
+Original status before the run: all CPU prep items below are done (checked at the end of the CPU batch, see `EXPERIMENT_LOG.md`). The user plans to use Google Colab, so a notebook and runner are prepared (section "Run it on Google Colab" below); they have only been tested on CPU against the mock server. The sections after that (Needs, Commands) are the manual path for a machine with a 24 GB GPU.
 
 Experiments: E5 (prefix caching, GPU part), E6 (grammar-constrained decoding, GPU part), E7 (KV cache quantisation), E10 (weight quantisation).
 
@@ -40,7 +55,7 @@ Bench JSON comes from the same `lfqlm-bench` commands as the manual path below, 
 
 ### Expected runtime
 
-Unknown. Nothing has been timed on a GPU. The notebook prints the seconds per task, so the first run will show it.
+Measured on the T4: 1001 s (16.7 min) for the four jobs from the status file timestamps. Tasks: needle 193.5 to 199.9 s per KV type, eval 37 to 45 s, trace 23.7 s, bench 3 to 59 s. Setup (build and downloads) was not timed in the status file.
 
 ### Flag verification (checked against current docs with network access, not on a GPU)
 
