@@ -368,3 +368,113 @@ Draft acceptance (n_accept / n_drafted) at draft-max 8 / 16: web-answer 196/427 
 
 ### Note: Colab path for GPU Batch A prepared (not measured)
 - A Colab notebook and runner were added under `colab/` (see `docs/GPU_BATCH_A.md`). They were dry-run on CPU against the mock server only. Nothing here is a GPU measurement.
+
+## GPU Batch A on Colab T4 (llama.cpp only: E10 weights, E7 KV, E5, E6)
+
+Common setup for EXP-BATCHA-1 and the five entries after it. Dates are 2026-12-19, 10:19 to 10:36 UTC (run time from `started_unix` and `finished_unix` in the status file; the result commit is ec3baaa, 11:03 UTC). The user ran `colab/lfqlm_gpu_batch_a.ipynb` on Google Colab and the notebook pushed the results to branch `colab-results-20261219-110332`. I did not run anything on the GPU; the numbers below were computed from the raw files in `results/`.
+- GPU: Tesla T4, 15360 MiB, compute capability 7.5, driver 580.82.07, CUDA toolkit nvcc 13.0.88 (`cuda_13.0.r13.0/compiler.36424714_0`). Python 3.13.18 on the Colab VM (the VM CPU and RAM are not recorded in the status file).
+- Software: llama.cpp tag b6000 built from source with CUDA (arch 75, as reported by the user; the exact commit hash is not recorded in the status file), `llama-server -ngl 99 -fa -np 1`, temperature 0. Repo commit used by the notebook: 70a6b68. Clients: `lfqlm-bench` from that commit.
+- Model: Qwen3-4B-Instruct-2507, Q4_K_M and Q8_0 GGUF (files as in EXP-E2-1 and EXP-E2-2).
+- Four jobs: `llama-q4-kvf16` (`-c 34816`), `llama-q4-kvq8_0` (`-c 34816 -ctk q8_0 -ctv q8_0`), `llama-q4-kvq4_0` (`-c 34816 -ctk q4_0 -ctv q4_0`), `llama-q8_0-kvf16` (`-c 8192`).
+- Limits that apply to every entry: one run of each task, one GPU, one server session per job, llama.cpp only (no vLLM, no FP8, no AWQ, no speculation, no LoRA). The jobs ran in sequence, so GPU clock or thermal drift between jobs is not separable from the variant effect (see EXP-E10-1 and EXP-E7-3).
+
+### EXP-BATCHA-1: run status and integrity check
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E5, E6, E7, E10 (GPU part).
+- Raw results file: `results/exp-batch-a-gpu-status.json`.
+- Metrics: 4 of 4 jobs `ok`, 18 of 18 tasks `ok` (job `llama-q4-kvf16`: 8 tasks, `llama-q4-kvq8_0` and `llama-q4-kvq4_0`: bench_line, eval_line and needle each, `llama-q8_0-kvf16`: bench_free, bench_line, bench_verbose, eval_line; the longest task is the needle at 193.5 to 199.9 s). Whole batch 1001 s (16.7 min) wall time from the status timestamps, not counting setup. `errors` is 0 in every bench file, `request_errors` is 0 in every eval file (185 tasks each), and all 27 needle requests returned an answer. The final server log tail of each job shows `truncated = 0` and a normal shutdown. No failed task, no skipped task inside a job, no `.json.failed` file in `results/`. The run plan skipped vLLM on purpose (`capabilities.vllm` false on cc 7.5: "no bf16, no FP8, no FlashAttention-2").
+- Observations on the data:
+  - Three eval files are byte-identical copies of one measurement (md5 4e8f90a7508bb6f8e3b517fc47e13f9d): `exp-e10-1-llama-Q4_K_M-eval_line.json`, `exp-e7-1-llama-kvf16-eval_line.json` and `exp-e6-3-gpu-llama-nogrammar-eval_line.json`. The runner copies one measurement to every experiment that needs it (`colab/run_batch_a.py`). They are not three independent runs, so their equal accuracy says nothing about run to run repeatability. The same holds for the Q4_K_M `bench_*` files, which serve as both the E10 baseline and the kvf16 baseline (there is no separate `exp-e7-1-llama-kvf16-bench_line.json`).
+  - KV buffer sizes are not in the result files (the status file keeps only the last lines of each server log), so no KV memory was measured on the GPU. EXP-E7-3 gives sizes computed from the per-token cost.
+  - Real needle prompt lengths were 8.6K, 17.2K and 30.0K tokens (not the nominal 12K, 24K, 42K and not 9K, 18K, 32K). The needle script's nominal length is about 0.7x in true tokens.
+  - The `-fa` flag was passed on every job, including the f16 baseline.
+
+### EXP-E10-1: weight quant on GPU, Q4_K_M against Q8_0 (T4, llama.cpp b6000)
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E10 (GGUF part only; vLLM FP8 and AWQ not run).
+- Hardware, software, model: as in the section header. KV f16, `-fa`, `-ngl 99`, `-np 1`. Q4_K_M server `-c 34816`, Q8_0 server `-c 8192`.
+- Workload: `lfqlm-bench run` with 3 warmup requests and 20 measured runs per task. Free text: "Write a short paragraph about fast inference.", max_tokens 128. Line action and verbose JSON action: the same prompts as EXP-E2-1, max_tokens 32 and 64.
+- Metrics (mean of 20 runs, min to max in brackets; CPU from EXP-E2-2 for comparison; errors 0 in all six files):
+
+| Quant | Free text decode tok/s | Free text TTFT ms | Line action total ms (tokens) | Verbose JSON total ms (tokens) |
+|---|---|---|---|---|
+| Q4_K_M GPU | 51.70 (49.58 to 53.76) | 22.5 (20.6 to 28.3) | 122.1 (6) | 342.7 (17) |
+| Q8_0 GPU | 35.24 (32.76 to 37.65) | 30.8 (27.8 to 35.8) | 160.6 (6) | 444.6 (17) |
+| Q4_K_M CPU, 8 threads | 11.5 | 88.8 | 520 | 1483 |
+| Q8_0 CPU, 8 threads | 9.3 | 106.2 | 633 | 1838 |
+
+  Decode tok/s for the action prompts: Q4_K_M line 51.36, verbose 50.00; Q8_0 line 38.68, verbose 38.47. Free text completions were 98 tokens (Q4_K_M) and 90 tokens (Q8_0) in every run. `action_ok_rate` is 1.0 for both formats and both quants.
+- Ratios (computed): GPU against CPU decode 4.50x for Q4_K_M and 3.79x for Q8_0; TTFT 3.9x lower for Q4_K_M (22.5 vs 88.8 ms) and 3.4x for Q8_0; line action total time 4.26x lower and verbose JSON 4.33x lower (Q4_K_M). Q8_0 against Q4_K_M on the GPU: 1.47x slower decode (35.24 vs 51.70), against 1.23x on the CPU, with a file size ratio of 1.71x.
+- Raw results files: `results/exp-e10-1-llama-{Q4_K_M,Q8_0}-{bench_free,bench_line,bench_verbose}.json`.
+- Observations: on the T4 the Q8_0 slowdown (1.47x) is closer to the file-size ratio (1.71x) than on the CPU (1.23x). That fits a decode speed that depends more on weight bytes on the GPU, but this was not tested (no profiler run). The CPU numbers come from a different day and VM session (decode drifted from 9.0 to 11.5 tok/s between CPU sessions, see EXP-E4-4), so the GPU/CPU ratios are approximate within about 10%. The prompts are 16 to 60 tokens, so TTFT here is a short-prompt number. A single request carries about 20 ms of fixed overhead before the first token (TTFT 21 to 25 ms for every prompt), and for a 6-token action the TTFT is a fifth of the 122 ms total.
+- Conclusion / next step: GGUF Q4_K_M decodes about 4.5x faster on a T4 than on the 8-thread CPU and Q8_0 is 32% lower in tok/s than Q4_K_M. The accuracy side of the Q4_K_M and Q8_0 comparison is in EXP-E7-4. vLLM FP8 and AWQ need another GPU (cc 8.0 or higher) and are untouched.
+
+### EXP-E7-3: needle-in-a-haystack and speed at long context, KV f16, q8_0 and q4_0 (T4)
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E7.
+- Hardware, software, model: as in the section header. Q4_K_M weights, `-fa`, `-c 34816`, `-np 1`; KV variants `f16` (default), `-ctk q8_0 -ctv q8_0` and `-ctk q4_0 -ctv q4_0`.
+- Workload: `scripts/needle.py --lengths 12000,24000,42000` with depths 0.1, 0.5 and 0.9: 9 requests per KV type, one passcode per request (the same 9 needles and answers in all three KV types). Each request returns about 8 tokens.
+- Metrics, needle: 9 of 9 passed for f16, 9 of 9 for q8_0 and 9 of 9 for q4_0 (`pass_rate` 1.0 in all three files; every answer was the exact expected passcode). True prompt lengths: 8604 to 8667 (nominal 12K), 17123 to 17272 (nominal 24K), 29933 to 30033 (nominal 42K) tokens.
+- Metrics, request time in seconds (mean over the 3 depths; per request values are in the files; resolution 0.1 s; time includes prefill and about 8 generated tokens):
+
+| True prompt length | f16 | q8_0 (vs f16) | q4_0 (vs f16) |
+|---|---|---|---|
+| about 8.6K | 7.10 | 7.33 (+3.2%) | 7.23 (+1.9%) |
+| about 17.2K | 17.60 | 17.97 (+2.1%) | 17.93 (+1.9%) |
+| about 30.0K | 39.77 | 41.27 (+3.8%) | 41.00 (+3.1%) |
+
+  Prefill rate at 30K from the server log of the q8_0 and q4_0 jobs (last request, 29990 tokens): 738.6 and 742.3 tok/s; decode of the 8 answer tokens at that depth: 13.03 tok/s (q8_0) and 14.27 tok/s (q4_0) (8 tokens, one sample each, no f16 value because the f16 job's log tail ends at a later task). The f16 request times imply about 754 tok/s overall at 30K, 1212 at 8.6K and 982 at 17.2K. For comparison, decode on the short action prompt was 51.4 tok/s (f16), 46.2 (q8_0) and 46.8 (q4_0) (`bench_line`, 20 runs each, same line prompt, errors 0). CPU for reference: prefill about 46 tok/s at 5.9K tokens (EXP-E7-2, f16: 128 to 130 s), so the T4 handled 30K tokens in 40 s, where the CPU rate of about 46 tok/s would imply roughly 11 minutes if it held at 30K (not measured, and CPU speed falls as context grows).
+- KV memory (computed, not measured on the GPU): per token 144 KiB at f16 (576 MiB at 4096 context in EXP-E2-1, 1152 MiB at 8192 in EXP-E7-2). q8_0 uses 34 bytes per 32 values (0.531x, matches 612 MiB / 1152 MiB on the CPU in EXP-E7-2) and q4_0 18 bytes per 32 values (0.281x). Per token count used (MiB): at 8.6K tokens 1210 f16, 643 q8_0, 340 q4_0; at 17.2K 2417, 1284, 680; at 30.0K 4223, 2244, 1188. The server allocates the whole `-c 34816` buffer up front: 4896, 2601 and 1377 MiB. The q4_0 values assume the same per-token layout; the real allocation was not read from the log.
+- Raw results files: `results/exp-e7-1-llama-kv{f16,q8_0,q4_0}-needle.json`, `results/exp-e7-1-llama-kv{q8_0,q4_0}-bench_line.json`, `results/exp-e10-1-llama-Q4_K_M-bench_line.json` (f16 bench), `results/exp-batch-a-gpu-status.json` (server log tails).
+- Observations and limits: the needle test is saturated (27 of 27) and cannot separate the KV types; one needle style (a 9-character passcode), one run per cell, 3 depths, at most 30K tokens (not 64K). A 100% pass rate over 9 cells leaves a one-sided 95% lower bound of about 72% on the true pass rate for each KV type, so this says only that no large failure was seen. KV quantisation slowed the long requests by 2% to 4% and the short decode by about 9% to 10%, but the f16 job ran first and the T4 may have lowered its clocks later (the grammar bench in EXP-E6-4 ran on the f16 server after the f16 bench and also shows 46 tok/s), so the short-decode drop is not attributable to KV quantisation without a repeat in a different order. No VRAM reading (`nvidia-smi`) was taken. That the 15 GB card holds a 34816-token context is shown only by the servers starting and answering all requests (with KV f16 for the f16 job); free VRAM was not recorded.
+- Conclusion / next step: on this test and card, q8_0 and q4_0 KV needed 0.53x and 0.28x of the f16 cache memory (computed), passed all 27 needle requests and cost 2% to 4% request time at 8.6K to 30K tokens. The accuracy effect on action tasks is in EXP-E7-4, where q4_0 KV lost 6 tasks. A harder retrieval test (several needles, multi-hop, 64K) and a run of the f16 job again at the end of the session are the open items.
+
+### EXP-E5-4: prefix cache on a 20-turn trace on GPU (Qwen3-4B Q4_K_M, T4)
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E5 (GPU part, llama.cpp only; the file is named `exp-e5-3-gpu-llama-trace.json` because the runner prefix `exp-e5-3` was fixed before the Gemma CPU entry took EXP-E5-3).
+- Workload and command: `lfqlm-bench trace` on `traces/browser-20turn.json`, `--max-tokens 16`, warm pass then cold pass with `cache_prompt: false`, as EXP-E5-2. Server of job `llama-q4-kvf16` (`-c 34816`, KV f16). Prompt lengths 995 to 1770 tokens.
+- Metrics (turns 2 to 20, n=19; CPU values from EXP-E5-2 in brackets):
+  - warm TTFT: mean 65.7 ms (809), p50 64.9 (888), p95 78.8 (938), min 47.1, max 81.8.
+  - cold TTFT: mean 886.7 ms (20034), p50 892.9, p95 1114.8, min 643.4, max 1180.3.
+  - ratio cold / warm mean: 13.5x (24.8x on CPU).
+  - cache: 97.4% of prompt tokens served from the cache on turns 2 to 20 (97.4% on CPU), mean 35.9 new tokens per turn (35.9). Turn 1: 609.6 ms warm (1 token cached) and 608.5 ms cold (995 tokens).
+- Raw results file: `results/exp-e5-3-gpu-llama-trace.json`.
+- Observations: cache behaviour is the same as on CPU (same hit share and same 35.9 new tokens per turn). The absolute gain shrinks because the GPU prefills fast: the cold TTFT is already 887 ms (23x lower than on the CPU), and the warm TTFT of 66 ms is 12x lower than on the CPU. About 20 ms of that is fixed request overhead (see EXP-E10-1). One run, one trace, one 4B model, KV f16, no concurrency (`-np 1`), so this says nothing about cache eviction under several sessions.
+- Conclusion / next step: prefix caching still pays on a GPU (13.5x TTFT cut here), but a cold start costs under a second instead of 20 s, so on a GPU the cache matters less for the first turn than for the CPU. vLLM prefix caching was not run.
+
+### EXP-E6-4: grammar-constrained line format on GPU (185 tasks, Qwen3-4B Q4_K_M, T4)
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E6 (GPU part, llama.cpp GBNF; XGrammar in vLLM or SGLang not run; the file prefix is `exp-e6-3-gpu`).
+- Workload and command: `lfqlm-bench eval --eval-file eval/actions-large.jsonl --action-format line` with and without `--grammar-file grammars/line.gbnf`, same server as EXP-E5-4 (KV f16), plus `bench_line_grammar` (20 runs, 3 warmup, max_tokens 32). Single run each.
+- Metrics (n=185; CPU EXP-E3-2 and EXP-E6-3 in brackets):
+
+| Variant | Parses | Exact match | Mean completion tokens | Mean total ms | p95 total ms | Mean TTFT ms |
+|---|---|---|---|---|---|---|
+| no grammar GPU | 98.9% (98.9%) | 98.4%, 182 of 185 (97.8%, 181) | 7.39 (7.41) | 198.6 (1361) | 393.7 (2175) | 66.8 |
+| grammar GPU | 100% (100%) | 98.9%, 183 of 185 (98.4%, 182) | 7.38 (7.41) | 208.6 (1371) | 400.3 (2224) | 69.0 |
+
+  Short bench prompt (line action, 6 tokens, 20 runs): no grammar 122.1 ms total and 51.36 tok/s; grammar 134.9 ms and 45.83 tok/s (+10.5% total time). Errors 0.
+  Wrong or unparseable outputs without grammar: `key right arrow` (expected `key ArrowRight`), `key Page Down` (expected `key PageDown`), `click 422 middle` (expected `click 421 left`). With grammar: `key right` (expected `key ArrowRight`) and the same `click 422 middle`. Only 2 of the 185 outputs differ between the two variants: the grammar fixed `key Page Down` to `key PageDown` and changed `key right arrow` (unparseable) into `key right` (parseable but wrong).
+- Raw results files: `results/exp-e6-3-gpu-llama-nogrammar-eval_line.json`, `results/exp-e6-3-gpu-llama-eval_line_grammar.json`, `results/exp-e6-3-gpu-llama-bench_line_grammar.json`.
+- Observations: the grammar again gives 100% parseable output and shifts the exact count by one task (182 to 183), which is inside the noise of 185 tasks. The grammar costs 5% of mean total time in the eval (208.6 vs 198.6 ms) and 10.5% on the short bench, against under 1% on CPU. The 10% bench figure shares the drift confound of EXP-E7-3 (same server, but run after other tasks), so the real grammar cost on GPU is between 0 and about 10%; I could not separate them. The no-grammar eval file is a copy of the E10 eval file (EXP-BATCHA-1).
+- Conclusion / next step: constrained decoding is still a parse guarantee with at most one task of accuracy gain here. On CPU the grammar was free, on GPU it may cost up to 10% of an action's latency, which is worth a repeat in the reverse order before relying on it.
+
+### EXP-E7-4: action accuracy across KV types and weight quants (185 tasks, T4)
+- Date (UTC): 2026-12-19.
+- Roadmap ID: E7 (accuracy), E10 (accuracy).
+- Workload and command: `lfqlm-bench eval --eval-file eval/actions-large.jsonl --action-format line --max-tokens 64` (no grammar), one run per variant, 185 tasks, `request_errors` 0 everywhere.
+- Metrics:
+
+| Variant | Parses | Exact match | click | key | other verbs | Mean total ms | Mean TTFT ms |
+|---|---|---|---|---|---|---|---|
+| Q4_K_M, KV f16 | 183 (98.9%) | 182 (98.4%) | 101/102 | 25/27 | 56/56 | 198.6 | 66.8 |
+| Q4_K_M, KV q8_0 | 183 (98.9%) | 182 (98.4%) | 101/102 | 25/27 | 56/56 | 215.7 | 70.7 |
+| Q4_K_M, KV q4_0 | 181 (97.8%) | 176 (95.1%) | 98/102 | 22/27 | 56/56 | 212.7 | 70.3 |
+| Q8_0, KV f16 | 184 (99.5%) | 184 (99.5%) | 102/102 | 26/27 | 56/56 | 239.4 | 70.8 |
+| (CPU Q4_K_M, KV f16, EXP-E3-2) | 183 | 181 (97.8%) | 101/102 | 24/27 | 56/56 | 1361 | - |
+
+  Output differences against Q4_K_M f16 (outputs compared as strings): KV q8_0 differs on 0 of 185 tasks (all 185 outputs identical). KV q4_0 differs on 8 tasks: it broke `click 624 left` and `click 622 left` (missing button), a `key Backspace` task (answered `type 419 ""`), `click 336 left` (id 338), `key ArrowLeft` (answered `key left arrow`), and changed two already wrong outputs (`key right arrow` to `key right`, `click 422 middle` to `click 422 left`, still wrong), and turned the correct `key ArrowRight` into `key right`, net 6 more wrong tasks (9 wrong against 3). Q8_0 differs on 2 tasks, both fixed: `click 422 middle` became the correct `click 421 left` and `key right arrow` became `key ArrowRight`. The `key Page Down` task stays wrong in all variants except the grammar run.
+  Wilson 95% interval of the exact rate for n=185: Q4_K_M f16 95.3% to 99.4%, q4_0 KV 91.0% to 97.4%.
+- Raw results files: `results/exp-e10-1-llama-{Q4_K_M,Q8_0}-eval_line.json`, `results/exp-e7-1-llama-kv{f16,q8_0,q4_0}-eval_line.json`, `results/exp-e6-3-gpu-llama-nogrammar-eval_line.json`.
+- Observations: q8_0 KV changed no output on 185 tasks, so on this eval it is not distinguishable from f16. q4_0 KV lost 3.2 points (6 tasks); the interval overlaps with the f16 one, so n=185 and one run cannot confirm it, but the wrong outputs include new failure types (missing button, wrong verb, wrong id), not only the key-name aliases that Q4_K_M already got wrong. Q8_0 weights gained 2 tasks (3 errors down to 1), which is inside the noise of a single run. The CPU run of the same weights, same eval and same prompts scored 181 and the GPU run 182 (the CPU answered `type 419 backspace` for the Backspace task, the GPU `key Backspace`; the other 184 outputs are identical), so CPU and GPU numerics are not bit-identical and one task of difference is the cross-device noise floor. The three f16 files are one measurement (EXP-BATCHA-1), so run to run repeatability on the GPU was not tested.
+- Conclusion / next step: for action accuracy, KV q8_0 is free on this set and KV q4_0 is not (95.1% against 98.4%); Q8_0 weights are at most 1.1 points better than Q4_K_M and 32% slower. The remaining errors are key-name aliases (`Page Down`, `right arrow`), which a prompt or the E9 fine-tune can address.
