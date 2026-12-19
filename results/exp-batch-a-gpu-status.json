@@ -1,0 +1,366 @@
+{
+ "gpu": {
+  "name": "Tesla T4",
+  "vram_mib": 15360,
+  "cc": 7.5,
+  "driver": "580.82.07"
+ },
+ "capabilities": {
+  "llama": true,
+  "llama_q8_weights": true,
+  "bf16": false,
+  "fp8_weights_native": false,
+  "vllm": false,
+  "vllm_fp8_weights": false,
+  "vllm_fp8_kv": false,
+  "notes": [
+   "compute capability < 8.0: no bf16, no FP8, no FlashAttention-2",
+   "vLLM runs skipped by default on this GPU; E10 is covered by GGUF Q4_K_M vs Q8_0"
+  ]
+ },
+ "versions": {
+  "git_commit": "70a6b68ddbafb26335f00953cb47fe83469c0538",
+  "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+  "python": "Python 3.13.18",
+  "llama_cpp_tag": "b6000"
+ },
+ "dry_run": false,
+ "started_unix": 1797675581,
+ "jobs": [
+  {
+   "job": "llama-q4-kvf16",
+   "engine": "llama",
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-c",
+    "34816",
+    "-fa",
+    "-np",
+    "1"
+   ],
+   "tasks": {
+    "bench_free": {
+     "ok": true,
+     "seconds": 43.6,
+     "file": "exp-e10-1-llama-Q4_K_M-bench_free.json"
+    },
+    "bench_line": {
+     "ok": true,
+     "seconds": 2.8,
+     "file": "exp-e10-1-llama-Q4_K_M-bench_line.json"
+    },
+    "bench_verbose": {
+     "ok": true,
+     "seconds": 7.9,
+     "file": "exp-e10-1-llama-Q4_K_M-bench_verbose.json"
+    },
+    "eval_line": {
+     "ok": true,
+     "seconds": 37.1,
+     "file": "exp-e7-1-llama-kvf16-eval_line.json"
+    },
+    "needle": {
+     "ok": true,
+     "seconds": 193.5,
+     "file": "exp-e7-1-llama-kvf16-needle.json"
+    },
+    "trace": {
+     "ok": true,
+     "seconds": 23.7,
+     "file": "exp-e5-3-gpu-llama-trace.json"
+    },
+    "bench_line_grammar": {
+     "ok": true,
+     "seconds": 3.1,
+     "file": "exp-e6-3-gpu-llama-bench_line_grammar.json"
+    },
+    "eval_line_grammar": {
+     "ok": true,
+     "seconds": 39.0,
+     "file": "exp-e6-3-gpu-llama-eval_line_grammar.json"
+    }
+   },
+   "state": "ok",
+   "server_log_tail": [
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 6542 | processing task",
+    "slot update_slots: id  0 | task 6542 | new prompt, n_ctx_slot = 34816, n_keep = 0, n_prompt_tokens = 399",
+    "slot update_slots: id  0 | task 6542 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 6542 | prompt processing progress, n_past = 399, n_tokens = 54, progress = 0.135338",
+    "slot update_slots: id  0 | task 6542 | prompt done, n_past = 399, n_tokens = 54",
+    "slot      release: id  0 | task 6542 | stop processing: n_past = 405, truncated = 0",
+    "slot print_timing: id  0 | task 6542 | ",
+    "prompt eval time =      51.55 ms /    54 tokens (    0.95 ms per token,  1047.57 tokens per second)",
+    "       eval time =     130.84 ms /     7 tokens (   18.69 ms per token,    53.50 tokens per second)",
+    "      total time =     182.39 ms /    61 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 6550 | processing task",
+    "slot update_slots: id  0 | task 6550 | new prompt, n_ctx_slot = 34816, n_keep = 0, n_prompt_tokens = 399",
+    "slot update_slots: id  0 | task 6550 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 6550 | prompt processing progress, n_past = 399, n_tokens = 54, progress = 0.135338",
+    "slot update_slots: id  0 | task 6550 | prompt done, n_past = 399, n_tokens = 54",
+    "slot      release: id  0 | task 6550 | stop processing: n_past = 404, truncated = 0",
+    "slot print_timing: id  0 | task 6550 | ",
+    "prompt eval time =      51.23 ms /    54 tokens (    0.95 ms per token,  1053.97 tokens per second)",
+    "       eval time =     111.60 ms /     6 tokens (   18.60 ms per token,    53.76 tokens per second)",
+    "      total time =     162.83 ms /    60 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 6557 | processing task",
+    "slot update_slots: id  0 | task 6557 | new prompt, n_ctx_slot = 34816, n_keep = 0, n_prompt_tokens = 393",
+    "slot update_slots: id  0 | task 6557 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 6557 | prompt processing progress, n_past = 393, n_tokens = 48, progress = 0.122137",
+    "slot update_slots: id  0 | task 6557 | prompt done, n_past = 393, n_tokens = 48",
+    "slot      release: id  0 | task 6557 | stop processing: n_past = 395, truncated = 0",
+    "slot print_timing: id  0 | task 6557 | ",
+    "prompt eval time =      44.12 ms /    48 tokens (    0.92 ms per token,  1087.97 tokens per second)",
+    "       eval time =      40.42 ms /     3 tokens (   13.47 ms per token,    74.21 tokens per second)",
+    "      total time =      84.54 ms /    51 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv    operator(): operator(): cleaning up before exit..."
+   ]
+  },
+  {
+   "job": "llama-q4-kvq8_0",
+   "engine": "llama",
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-c",
+    "34816",
+    "-fa",
+    "-np",
+    "1",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+   ],
+   "tasks": {
+    "bench_line": {
+     "ok": true,
+     "seconds": 3.2,
+     "file": "exp-e7-1-llama-kvq8_0-bench_line.json"
+    },
+    "eval_line": {
+     "ok": true,
+     "seconds": 40.3,
+     "file": "exp-e7-1-llama-kvq8_0-eval_line.json"
+    },
+    "needle": {
+     "ok": true,
+     "seconds": 199.9,
+     "file": "exp-e7-1-llama-kvq8_0-needle.json"
+    }
+   },
+   "state": "ok",
+   "server_log_tail": [
+    "slot update_slots: id  0 | task 1853 | new prompt, n_ctx_slot = 34816, n_keep = 0, n_prompt_tokens = 29996",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [6, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 2054, n_tokens = 2048, progress = 0.068276",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [2054, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 4102, n_tokens = 2048, progress = 0.136552",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [4102, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 6150, n_tokens = 2048, progress = 0.204827",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [6150, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 8198, n_tokens = 2048, progress = 0.273103",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [8198, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 10246, n_tokens = 2048, progress = 0.341379",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [10246, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 12294, n_tokens = 2048, progress = 0.409655",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [12294, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 14342, n_tokens = 2048, progress = 0.477930",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [14342, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 16390, n_tokens = 2048, progress = 0.546206",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [16390, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 18438, n_tokens = 2048, progress = 0.614482",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [18438, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 20486, n_tokens = 2048, progress = 0.682758",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [20486, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 22534, n_tokens = 2048, progress = 0.751033",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [22534, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 24582, n_tokens = 2048, progress = 0.819309",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [24582, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 26630, n_tokens = 2048, progress = 0.887585",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [26630, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 28678, n_tokens = 2048, progress = 0.955861",
+    "slot update_slots: id  0 | task 1853 | kv cache rm [28678, end)",
+    "slot update_slots: id  0 | task 1853 | prompt processing progress, n_past = 29996, n_tokens = 1318, progress = 0.999800",
+    "slot update_slots: id  0 | task 1853 | prompt done, n_past = 29996, n_tokens = 1318",
+    "slot      release: id  0 | task 1853 | stop processing: n_past = 30003, truncated = 0",
+    "slot print_timing: id  0 | task 1853 | ",
+    "prompt eval time =   40605.26 ms / 29990 tokens (    1.35 ms per token,   738.57 tokens per second)",
+    "       eval time =     614.11 ms /     8 tokens (   76.76 ms per token,    13.03 tokens per second)",
+    "      total time =   41219.36 ms / 29998 tokens",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv  update_slots: all slots are idle",
+    "srv    operator(): operator(): cleaning up before exit..."
+   ]
+  },
+  {
+   "job": "llama-q4-kvq4_0",
+   "engine": "llama",
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-c",
+    "34816",
+    "-fa",
+    "-np",
+    "1",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0"
+   ],
+   "tasks": {
+    "bench_line": {
+     "ok": true,
+     "seconds": 3.1,
+     "file": "exp-e7-1-llama-kvq4_0-bench_line.json"
+    },
+    "eval_line": {
+     "ok": true,
+     "seconds": 39.7,
+     "file": "exp-e7-1-llama-kvq4_0-eval_line.json"
+    },
+    "needle": {
+     "ok": true,
+     "seconds": 198.6,
+     "file": "exp-e7-1-llama-kvq4_0-needle.json"
+    }
+   },
+   "state": "ok",
+   "server_log_tail": [
+    "slot update_slots: id  0 | task 1852 | new prompt, n_ctx_slot = 34816, n_keep = 0, n_prompt_tokens = 29996",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [6, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 2054, n_tokens = 2048, progress = 0.068276",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [2054, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 4102, n_tokens = 2048, progress = 0.136552",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [4102, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 6150, n_tokens = 2048, progress = 0.204827",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [6150, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 8198, n_tokens = 2048, progress = 0.273103",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [8198, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 10246, n_tokens = 2048, progress = 0.341379",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [10246, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 12294, n_tokens = 2048, progress = 0.409655",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [12294, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 14342, n_tokens = 2048, progress = 0.477930",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [14342, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 16390, n_tokens = 2048, progress = 0.546206",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [16390, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 18438, n_tokens = 2048, progress = 0.614482",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [18438, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 20486, n_tokens = 2048, progress = 0.682758",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [20486, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 22534, n_tokens = 2048, progress = 0.751033",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [22534, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 24582, n_tokens = 2048, progress = 0.819309",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [24582, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 26630, n_tokens = 2048, progress = 0.887585",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [26630, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 28678, n_tokens = 2048, progress = 0.955861",
+    "slot update_slots: id  0 | task 1852 | kv cache rm [28678, end)",
+    "slot update_slots: id  0 | task 1852 | prompt processing progress, n_past = 29996, n_tokens = 1318, progress = 0.999800",
+    "slot update_slots: id  0 | task 1852 | prompt done, n_past = 29996, n_tokens = 1318",
+    "slot      release: id  0 | task 1852 | stop processing: n_past = 30003, truncated = 0",
+    "slot print_timing: id  0 | task 1852 | ",
+    "prompt eval time =   40400.05 ms / 29990 tokens (    1.35 ms per token,   742.33 tokens per second)",
+    "       eval time =     560.45 ms /     8 tokens (   70.06 ms per token,    14.27 tokens per second)",
+    "      total time =   40960.49 ms / 29998 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv    operator(): operator(): cleaning up before exit..."
+   ]
+  },
+  {
+   "job": "llama-q8_0-kvf16",
+   "engine": "llama",
+   "model": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-fa",
+    "-np",
+    "1"
+   ],
+   "tasks": {
+    "bench_free": {
+     "ok": true,
+     "seconds": 59.0,
+     "file": "exp-e10-1-llama-Q8_0-bench_free.json"
+    },
+    "bench_line": {
+     "ok": true,
+     "seconds": 3.7,
+     "file": "exp-e10-1-llama-Q8_0-bench_line.json"
+    },
+    "bench_verbose": {
+     "ok": true,
+     "seconds": 10.3,
+     "file": "exp-e10-1-llama-Q8_0-bench_verbose.json"
+    },
+    "eval_line": {
+     "ok": true,
+     "seconds": 44.7,
+     "file": "exp-e10-1-llama-Q8_0-eval_line.json"
+    }
+   },
+   "state": "ok",
+   "server_log_tail": [
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 4237 | processing task",
+    "slot update_slots: id  0 | task 4237 | new prompt, n_ctx_slot = 8192, n_keep = 0, n_prompt_tokens = 399",
+    "slot update_slots: id  0 | task 4237 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 4237 | prompt processing progress, n_past = 399, n_tokens = 54, progress = 0.135338",
+    "slot update_slots: id  0 | task 4237 | prompt done, n_past = 399, n_tokens = 54",
+    "slot      release: id  0 | task 4237 | stop processing: n_past = 405, truncated = 0",
+    "slot print_timing: id  0 | task 4237 | ",
+    "prompt eval time =      52.75 ms /    54 tokens (    0.98 ms per token,  1023.70 tokens per second)",
+    "       eval time =     159.22 ms /     7 tokens (   22.75 ms per token,    43.96 tokens per second)",
+    "      total time =     211.97 ms /    61 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 4245 | processing task",
+    "slot update_slots: id  0 | task 4245 | new prompt, n_ctx_slot = 8192, n_keep = 0, n_prompt_tokens = 399",
+    "slot update_slots: id  0 | task 4245 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 4245 | prompt processing progress, n_past = 399, n_tokens = 54, progress = 0.135338",
+    "slot update_slots: id  0 | task 4245 | prompt done, n_past = 399, n_tokens = 54",
+    "slot      release: id  0 | task 4245 | stop processing: n_past = 404, truncated = 0",
+    "slot print_timing: id  0 | task 4245 | ",
+    "prompt eval time =      52.78 ms /    54 tokens (    0.98 ms per token,  1023.17 tokens per second)",
+    "       eval time =     134.42 ms /     6 tokens (   22.40 ms per token,    44.64 tokens per second)",
+    "      total time =     187.19 ms /    60 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv  params_from_: Chat format: Content-only",
+    "slot launch_slot_: id  0 | task 4252 | processing task",
+    "slot update_slots: id  0 | task 4252 | new prompt, n_ctx_slot = 8192, n_keep = 0, n_prompt_tokens = 393",
+    "slot update_slots: id  0 | task 4252 | kv cache rm [345, end)",
+    "slot update_slots: id  0 | task 4252 | prompt processing progress, n_past = 393, n_tokens = 48, progress = 0.122137",
+    "slot update_slots: id  0 | task 4252 | prompt done, n_past = 393, n_tokens = 48",
+    "slot      release: id  0 | task 4252 | stop processing: n_past = 395, truncated = 0",
+    "slot print_timing: id  0 | task 4252 | ",
+    "prompt eval time =      47.22 ms /    48 tokens (    0.98 ms per token,  1016.63 tokens per second)",
+    "       eval time =      49.75 ms /     3 tokens (   16.58 ms per token,    60.30 tokens per second)",
+    "      total time =      96.96 ms /    51 tokens",
+    "srv  update_slots: all slots are idle",
+    "srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200",
+    "srv    operator(): operator(): cleaning up before exit..."
+   ]
+  }
+ ],
+ "finished_unix": 1797676582
+}

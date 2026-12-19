@@ -1,0 +1,86 @@
+{
+ "pass_rate": 1.0,
+ "runs": [
+  {
+   "target_tokens": 12000,
+   "depth": 0.1,
+   "prompt_tokens": 8667,
+   "expected": "3201-SAGE",
+   "answer": "3201-SAGE",
+   "pass": true,
+   "seconds": 7.4
+  },
+  {
+   "target_tokens": 12000,
+   "depth": 0.5,
+   "prompt_tokens": 8604,
+   "expected": "9380-REED",
+   "answer": "9380-REED",
+   "pass": true,
+   "seconds": 7.3
+  },
+  {
+   "target_tokens": 12000,
+   "depth": 0.9,
+   "prompt_tokens": 8617,
+   "expected": "7286-MOSS",
+   "answer": "7286-MOSS",
+   "pass": true,
+   "seconds": 7.3
+  },
+  {
+   "target_tokens": 24000,
+   "depth": 0.1,
+   "prompt_tokens": 17123,
+   "expected": "9284-FERN",
+   "answer": "9284-FERN",
+   "pass": true,
+   "seconds": 17.8
+  },
+  {
+   "target_tokens": 24000,
+   "depth": 0.5,
+   "prompt_tokens": 17187,
+   "expected": "2871-KELP",
+   "answer": "2871-KELP",
+   "pass": true,
+   "seconds": 18.0
+  },
+  {
+   "target_tokens": 24000,
+   "depth": 0.9,
+   "prompt_tokens": 17272,
+   "expected": "3340-MOSS",
+   "answer": "3340-MOSS",
+   "pass": true,
+   "seconds": 18.1
+  },
+  {
+   "target_tokens": 42000,
+   "depth": 0.1,
+   "prompt_tokens": 29933,
+   "expected": "8048-SAGE",
+   "answer": "8048-SAGE",
+   "pass": true,
+   "seconds": 41.0
+  },
+  {
+   "target_tokens": 42000,
+   "depth": 0.5,
+   "prompt_tokens": 30033,
+   "expected": "9853-REED",
+   "answer": "9853-REED",
+   "pass": true,
+   "seconds": 41.4
+  },
+  {
+   "target_tokens": 42000,
+   "depth": 0.9,
+   "prompt_tokens": 29996,
+   "expected": "8538-KELP",
+   "answer": "8538-KELP",
+   "pass": true,
+   "seconds": 41.4
+  }
+ ]
+}
