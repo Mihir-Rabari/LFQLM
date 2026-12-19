@@ -9,7 +9,7 @@ Goal: make ~4B open models (primary: Qwen3-4B-Instruct-2507, Apache-2.0; seconda
 - Research and licence notes: done (FEAT-001), see `docs/`.
 - Rust workspace with action codecs (`lfqlm-actions`) and a benchmark CLI (`lfqlm-bench`: `run`, `trace`, `eval`, `actions`, `mock`): done (FEAT-002; trace, eval and grammar option added in task-cpu-experiments).
 - CPU experiments measured with llama.cpp on Qwen3-4B (Q4_K_M and Q8_0) and Gemma 3 4B: E1 (both tokenizers), E2, E3, E4, E5, E6, E11 (speed, accuracy, tokens), plus a limited E7 CPU run. Numbers and caveats are in `docs/EXPERIMENT_LOG.md`; no number is claimed anywhere without an entry there.
-- GPU Batch A is prepared (`docs/GPU_BATCH_A.md`). Two paths: a Google Colab notebook (`colab/lfqlm_gpu_batch_a.ipynb`, T4 free tier up to H100, run plan chosen per GPU) or a manual 24 GB GPU. The Colab path was only tested on CPU against the mock server. No GPU experiments have been run.
+- GPU Batch A (`docs/GPU_BATCH_A.md`) ran on a Colab Tesla T4 on 2026-12-19, llama.cpp only: E10 (Q4_K_M and Q8_0), E7 (KV f16, q8_0, q4_0), E5 trace, E6 grammar. All 18 tasks finished. Not run: every vLLM experiment (FP8, AWQ, vLLM prefix cache, XGrammar), E8, E9, E12, E13. A before and after table is in `docs/RESULTS_SUMMARY.md`.
 
 ## Layout
 
@@ -29,11 +29,17 @@ grammars/line.gbnf                GBNF grammar for the line action format
 crates/lfqlm-actions              Action type, verbose JSON, compact JSON and line codecs
 crates/lfqlm-bench                CLI: run (HTTP benchmark), trace (cache replay), eval (action accuracy), actions (codec bench), mock (fake server)
 scripts/setup_llama_cpp.sh etc.   build llama.cpp, download GGUF, start server (weights are gitignored)
-docs/GPU_BATCH_A.md               prepared GPU command list and Colab steps (ready, not run)
+docs/GPU_BATCH_A.md               GPU command list and Colab steps (llama.cpp part run on a T4)
+docs/RESULTS_SUMMARY.md           before and after table, measured numbers only
 colab/                            Colab notebook, runner, setup and optional push scripts
 ```
 
-## Key findings so far (all measured on CPU, see the log for caveats)
+## Key findings so far (CPU unless marked GPU, see the log for caveats)
+
+- GPU (Colab Tesla T4, llama.cpp b6000, one run each, EXP-E10-1): Q4_K_M decodes 51.7 tok/s against 11.5 on the 8-thread CPU (4.5x); Q8_0 35.2 against 9.3. A 6-token line action takes 122 ms total against 520 ms.
+- GPU prefix cache (EXP-E5-4): warm TTFT 66 ms, cold 887 ms (13.5x), 97.4% of prompt tokens cached. On CPU it was 809 ms and 20034 ms.
+- GPU KV cache quantisation (EXP-E7-3, EXP-E7-4): needle 27 of 27 for f16, q8_0 and q4_0 at up to 30K tokens, 2% to 4% slower requests with quantised KV. On the 185 action tasks q8_0 KV matched f16 (98.4%), q4_0 KV fell to 95.1%. KV memory is computed (0.53x and 0.28x), not read from the GPU.
+- GPU grammar and weights (EXP-E6-4, EXP-E7-4): line grammar 100% parse, 98.9% exact against 98.4%; Q8_0 weights 99.5% exact. Differences of 1 to 2 tasks are inside the noise of one run.
 
 - Prefix cache on Gemma 3 4B (EXP-E5-3): same pattern, mean TTFT for turns 2 to 20 was 612 ms warm and 16090 ms cold (26.3x), 97.5% of prompt tokens cached.
 - Prefix cache (E5): on a 20-turn trace with a ~1000 token stable prefix, mean TTFT for turns 2 to 20 was 785 ms with the cache and 20084 ms without (25.6x), because only about 36 new tokens are processed per turn (cache hits are now read from the server response: 97.4% of prompt tokens cached, EXP-E5-2: 809 vs 20034 ms, 24.8x).
