@@ -184,6 +184,7 @@ def main():
     ap.add_argument("--skip-existing", action="store_true", help="accepted for symmetry; existing files are always skipped")
     ap.add_argument("--only", help="comma list of job names")
     ap.add_argument("--results-dir", default=str(ROOT / "results"))
+    ap.add_argument("--needle-repeats", type=int, default=2, help="needle2 files per job, new seed each")
     ap.add_argument("--mirror-dir", help="copy every result here (Google Drive) and restore from it first")
     a = ap.parse_args()
 
@@ -194,6 +195,7 @@ def main():
         gpu = R.simulated_gpu("T4")
     if gpu["vram_mib"] / 1024 < 12 and not (a.plan_only or a.dry_run):
         sys.exit(f"{gpu['name']} has too little memory for a 34816-token context with this plan")
+    REPEATS["needle2"] = a.needle_repeats
     jobs = build_plan()
     if a.only:
         jobs = [j for j in jobs if j["name"] in set(a.only.split(","))]

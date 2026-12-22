@@ -117,7 +117,7 @@ def main():
         warmup_steps=5, logging_steps=5, save_steps=a.save_steps, save_total_limit=2,
         eval_strategy="steps", eval_steps=a.save_steps if not a.tiny else 2, fp16=fp16, bf16=False,
         optim="adamw_torch" if a.tiny else "paged_adamw_8bit", report_to="none", remove_unused_columns=False,
-        gradient_checkpointing=not a.tiny, gradient_checkpointing_kwargs={"use_reentrant": False},
+        activation_checkpointing=not a.tiny, activation_checkpointing_kwargs={"use_reentrant": False},
         use_cpu=a.tiny, seed=9001)
     trainer = Trainer(model=model, args=args, train_dataset=tr, eval_dataset=va, data_collator=Collate(tok.pad_token_id))
 
