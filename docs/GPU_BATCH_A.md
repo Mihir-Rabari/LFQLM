@@ -146,3 +146,7 @@ Flags were checked against `llama-server --help` of the pinned tag b6000 (CPU bu
 ## After the session
 
 Log every run in `EXPERIMENT_LOG.md` with hardware (GPU model, VRAM, driver), exact command and engine version. Then release the GPU and plan Batch B on CPU.
+
+## Batch A2 and E9
+
+The follow-up T4 batch and the E9 fine-tune notebooks are described in `docs/COLAB_T4_BATCHES.md`.

@@ -51,10 +51,16 @@ Still open from Batch A: all vLLM runs (bf16 baseline, prefix cache on and off, 
 ## Suggested GPU batches
 
 - **Batch A** (after E1 to E6 done on CPU): E7 + E10 + E5 (GPU part) + E6 (GPU part), all serving-engine runs on one model download. Command list and Colab path (notebook in `colab/`, plan per GPU from T4 to H100): `GPU_BATCH_A.md`. **Done for llama.cpp on a Colab T4 (2026-12-19).** The vLLM part (FP8, AWQ, prefix cache on vLLM, XGrammar) did not run on the T4 and needs a GPU with cc 8.0 or higher.
-- **Batch A2 (small, optional)**: on the T4, repeat the f16 job after the quantised jobs to measure drift, read the KV buffer sizes from the server log, and run a harder long-context test (several needles, 64K impossible at `-c 34816`). Needs the same Colab notebook with `--only`.
+- **Batch A2 (small, optional; notebook ready, not run)**: see `docs/COLAB_T4_BATCHES.md`. Original plan:: on the T4, repeat the f16 job after the quantised jobs to measure drift, read the KV buffer sizes from the server log, and run a harder long-context test (several needles, 64K impossible at `-c 34816`). Needs the same Colab notebook with `--only`.
 - **Batch B**: E9 fine-tune (needs traces from earlier phases) then re-run E3.
 - **Batch C**: E8 / E13 speculation with the fine-tuned model.
 
 ## Done when
 
 A documented configuration for Q with measured tokens/s, TTFT, action latency, action accuracy and context length, each reproducible from the log.
+
+## Ready-to-run Colab notebooks (free T4, not yet run)
+
+- Batch A2: [open](https://colab.research.google.com/github/Mihir-Rabari/LFQLM/blob/main/colab/lfqlm_gpu_batch_a2.ipynb). Repeats, f16 last, real KV sizes and free VRAM, harder needle test.
+- E9 QLoRA: [open](https://colab.research.google.com/github/Mihir-Rabari/LFQLM/blob/main/colab/lfqlm_e9_qlora.ipynb). Fine-tune for the line format, before/after exact match and prompt-token saving.
+- Steps, estimated runtimes and what is untested: `docs/COLAB_T4_BATCHES.md`.
